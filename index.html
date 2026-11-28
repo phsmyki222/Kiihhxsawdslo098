@@ -817,6 +817,8 @@ button{color:inherit}
 <body>
 <main id="tv">
 
+  <audio id="broadcast-audio" src="/loveyou.mp3" preload="auto" loop playsinline></audio>
+
   <div id="world">
     <div class="world-light"></div>
     <div class="grid"></div>
@@ -924,8 +926,8 @@ button{color:inherit}
    PHRINUSOMYIS TV CONFIGURATION
 
    SOUNDTRACK:
-   Tries ./loveyou.mp3 in your repo first, then falls back
-   to https://phrinusomyis.com/lovely.mp3 if needed.
+   Uses HTML5 <audio id="broadcast-audio" src="/loveyou.mp3">
+   paired with Web Audio API gain routing.
 
    VIDEO:
    Add direct MP4, WebM or HLS .m3u8 video URLs.
@@ -936,10 +938,7 @@ button{color:inherit}
    ========================================================= */
 
 const CONFIG = {
-  songURLs: [
-    "./loveyou.mp3",
-    "https://phrinusomyis.com/lovely.mp3"
-  ],
+  songURL: "/loveyou.mp3",
   songVolume: 0.85,
   presentationRepeat: true,
 
@@ -1041,12 +1040,7 @@ const videoStage = $("video-stage");
 const video = $("programme-video");
 const message = $("message");
 const ticker = $("upcoming-ticker");
-
-const soundtrack = new Audio();
-
-soundtrack.preload = "auto";
-soundtrack.loop = true;
-soundtrack.volume = CONFIG.songVolume;
+const soundtrack = $("broadcast-audio");
 
 let hls = null;
 let presentationRunning = false;
@@ -1055,7 +1049,10 @@ let programmeActive = false;
 let activeProgrammeKey = null;
 let messageTimer = null;
 let failedProgrammeKey = null;
-let songCandidateIndex = 0;
+
+let audioCtx = null;
+let gainNode = null;
+let audioGraphReady = false;
 
 
 /* =========================================================
@@ -1099,13 +1096,6 @@ function hideMessage(){
 
 function isPlaceholder(url,token){
   return !url || url.includes(token);
-}
-
-function getSongCandidates(){
-  const list = Array.isArray(CONFIG.songURLs)
-    ? CONFIG.songURLs
-    : (CONFIG.songURL ? [CONFIG.songURL] : []);
-  return list.map(u => String(u || "").trim()).filter(Boolean);
 }
 
 function formatUTCTime(timestamp){
@@ -1614,20 +1604,42 @@ function checkSchedule(){
 
 
 /* =========================================================
-   SOUND CONTROLS
+   HTML5 AUDIO + WEB AUDIO API ENGINE
    ========================================================= */
 
-function setSongSourceForIndex(idx){
-  const candidates = getSongCandidates();
-  if(!candidates.length) return false;
-  const safeIdx = ((idx % candidates.length) + candidates.length) % candidates.length;
-  songCandidateIndex = safeIdx;
-  const resolved = new URL(candidates[safeIdx], window.location.href).href;
-  if(soundtrack.src !== resolved){
-    soundtrack.src = resolved;
-    soundtrack.load();
+function initWebAudio(){
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if(!Ctx) return;
+
+  if(!audioCtx){
+    audioCtx = new Ctx();
   }
-  return true;
+
+  if(!audioGraphReady){
+    try{
+      const source = audioCtx.createMediaElementSource(soundtrack);
+      gainNode = audioCtx.createGain();
+      gainNode.gain.value = Number($("volume").value) || CONFIG.songVolume;
+      source.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+      audioGraphReady = true;
+    }catch(e){
+      // Fallback to native HTMLMediaElement output if already connected
+    }
+  }
+
+  if(audioCtx.state === "suspended"){
+    audioCtx.resume().catch(() => {});
+  }
+}
+
+function setBroadcastGain(v){
+  const clamped = Math.max(0, Math.min(1, Number(v) || 0));
+  soundtrack.volume = clamped;
+  video.volume = clamped;
+  if(gainNode && audioCtx){
+    gainNode.gain.setValueAtTime(clamped, audioCtx.currentTime);
+  }
 }
 
 function syncSoundUI(){
@@ -1648,8 +1660,37 @@ function syncSoundUI(){
        </svg>`;
 }
 
-async function tryPlaySongAtIndex(idx){
-  if(!setSongSourceForIndex(idx)) return false;
+soundtrack.addEventListener("play", syncSoundUI);
+soundtrack.addEventListener("pause", syncSoundUI);
+soundtrack.addEventListener("volumechange", syncSoundUI);
+
+async function startSong(interactive=false){
+  if(programmeActive) return false;
+
+  if(!soundtrack.getAttribute("src") && CONFIG.songURL){
+    soundtrack.setAttribute("src", CONFIG.songURL);
+    soundtrack.load();
+  }
+
+  let vol = Number($("volume").value);
+  if(vol <= 0 && interactive){
+    vol = CONFIG.songVolume;
+    $("volume").value = String(vol);
+  }
+
+  const targetVol = vol > 0 ? vol : CONFIG.songVolume;
+  soundtrack.muted = false;
+  setBroadcastGain(targetVol);
+
+  if(interactive){
+    initWebAudio();
+  }
+
+  if(!soundtrack.paused){
+    syncSoundUI();
+    return true;
+  }
+
   try{
     await soundtrack.play();
     syncSoundUI();
@@ -1658,45 +1699,6 @@ async function tryPlaySongAtIndex(idx){
     syncSoundUI();
     return false;
   }
-}
-
-soundtrack.addEventListener("error", () => {
-  const candidates = getSongCandidates();
-  if(songCandidateIndex + 1 < candidates.length){
-    tryPlaySongAtIndex(songCandidateIndex + 1);
-  }
-});
-
-soundtrack.addEventListener("play", syncSoundUI);
-soundtrack.addEventListener("pause", syncSoundUI);
-soundtrack.addEventListener("volumechange", syncSoundUI);
-
-async function startSong(interactive=false){
-  if(programmeActive) return false;
-  const candidates = getSongCandidates();
-  if(!candidates.length) return false;
-
-  let vol = Number($("volume").value);
-  if(vol <= 0 && interactive){
-    vol = CONFIG.songVolume;
-    $("volume").value = String(vol);
-  }
-  soundtrack.volume = vol > 0 ? vol : CONFIG.songVolume;
-  soundtrack.muted = false;
-
-  if(!soundtrack.paused){
-    syncSoundUI();
-    return true;
-  }
-
-  for(let offset = 0; offset < candidates.length; offset++){
-    const idx = (songCandidateIndex + offset) % candidates.length;
-    const ok = await tryPlaySongAtIndex(idx);
-    if(ok) return true;
-  }
-
-  syncSoundUI();
-  return false;
 }
 
 function stopSong(){
@@ -1713,12 +1715,9 @@ async function toggleSound(){
   if(programmeActive){
     if(video.muted || video.paused){
       video.muted = false;
-      if(volume === 0){
-        $("volume").value = String(CONFIG.songVolume);
-        video.volume = CONFIG.songVolume;
-      }else{
-        video.volume = volume;
-      }
+      const nextVol = volume > 0 ? volume : CONFIG.songVolume;
+      $("volume").value = String(nextVol);
+      video.volume = nextVol;
       await video.play().catch(() => {});
     }else{
       video.muted = true;
@@ -1727,13 +1726,13 @@ async function toggleSound(){
     return;
   }
 
+  initWebAudio();
+
   if(soundtrack.paused || soundtrack.muted){
     soundtrack.muted = false;
     const nextVol = volume > 0 ? volume : CONFIG.songVolume;
-    soundtrack.volume = nextVol;
-    if(volume === 0){
-      $("volume").value = String(nextVol);
-    }
+    $("volume").value = String(nextVol);
+    setBroadcastGain(nextVol);
     await startSong(true);
   }else{
     soundtrack.muted = true;
@@ -1744,19 +1743,19 @@ async function toggleSound(){
 async function changeVolume(e){
   const v = Number(e.target.value);
 
-  soundtrack.volume = v;
-  video.volume = v;
-
   if(v > 0){
     if(programmeActive){
       video.muted = false;
+      video.volume = v;
       if(video.paused){
         await video.play().catch(() => {});
       }
     }else{
+      initWebAudio();
       soundtrack.muted = false;
+      setBroadcastGain(v);
       if(soundtrack.paused){
-        await startSong(false);
+        await startSong(true);
       }
     }
   }else{
@@ -1764,6 +1763,7 @@ async function changeVolume(e){
       video.muted = true;
     }else{
       soundtrack.muted = true;
+      setBroadcastGain(0);
     }
   }
 
@@ -1816,14 +1816,20 @@ $("volume").addEventListener("change",changeVolume);
 $("fullscreen-button").addEventListener("click",toggleFullscreen);
 
 document.addEventListener("pointerdown", () => {
-  if(!programmeActive && soundtrack.paused){
-    startSong(false);
+  if(!programmeActive){
+    initWebAudio();
+    if(soundtrack.paused){
+      startSong(true);
+    }
   }
 }, { passive: true });
 
 document.addEventListener("keydown",e => {
-  if(!programmeActive && soundtrack.paused){
-    startSong(false);
+  if(!programmeActive){
+    initWebAudio();
+    if(soundtrack.paused){
+      startSong(true);
+    }
   }
 
   if(e.key.toLowerCase() === "m"){
