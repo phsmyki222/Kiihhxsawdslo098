@@ -225,7 +225,7 @@ button{color:inherit}
   opacity:0;
   transform:translateY(15px);
   transition:all 1s ease;
-  margin-bottom:14px
+  margin-bottom:16px
 }
 
 #eyebrow.show{
@@ -238,9 +238,9 @@ button{color:inherit}
   align-items:center;
   justify-content:center;
   flex-wrap:nowrap;
-  gap:clamp(3px,0.55vw,10px);
+  gap:clamp(4px,0.75vw,14px);
   max-width:100%;
-  padding:0 8px;
+  padding:0 10px;
   perspective:1200px
 }
 
@@ -250,8 +250,9 @@ button{color:inherit}
   align-items:center;
   justify-content:center;
   flex:0 0 auto;
+  padding:0 2px;
   font-family:"Barlow Condensed",Impact,sans-serif;
-  font-size:clamp(24px,6.8vw,108px);
+  font-size:clamp(22px,6.4vw,104px);
   line-height:1;
   font-weight:900;
   letter-spacing:0;
@@ -259,24 +260,14 @@ button{color:inherit}
   background:linear-gradient(180deg,#fff 0%,#c7c9d0 20%,#f6f6f8 35%,#747781 52%,#e5e5e9 67%,#555861 85%,#f7f7f7 100%);
   -webkit-background-clip:text;
   background-clip:text;
-  filter:drop-shadow(0 10px 12px rgba(0,0,0,.85));
+  filter:drop-shadow(4px 10px 6px rgba(98,8,17,.65)) drop-shadow(0 12px 12px rgba(0,0,0,.85));
   opacity:0
-}
-
-.letter:after{
-  content:attr(data-letter);
-  position:absolute;
-  left:4px;
-  top:6px;
-  color:#620811;
-  opacity:.75;
-  pointer-events:none
 }
 
 .letter-space{
   display:inline-block;
   flex:0 0 auto;
-  width:clamp(10px,2.5vw,34px)
+  width:clamp(12px,3vw,40px)
 }
 
 #letters.assemble .letter{
@@ -295,7 +286,7 @@ button{color:inherit}
   100%{
     opacity:1;
     transform:translate3d(0,0,0) rotateX(0) rotateY(0) rotateZ(0) scale(1);
-    filter:none
+    filter:drop-shadow(4px 10px 6px rgba(98,8,17,.65)) drop-shadow(0 12px 12px rgba(0,0,0,.85))
   }
 }
 
@@ -877,8 +868,8 @@ button{color:inherit}
 }
 
 @media(max-width:540px){
-  #letters{gap:clamp(2px,0.45vw,6px);padding:0 4px}
-  .letter{font-size:clamp(20px,6.2vw,42px)}
+  #letters{gap:clamp(3px,0.55vw,8px);padding:0 6px}
+  .letter{font-size:clamp(18px,5.6vw,38px);padding:0 1px}
   #network-mark{left:15px;top:16px;font-size:8px}
   #utc{right:15px;top:16px;font-size:8px}
   #bottom-mark{display:none}
@@ -1035,7 +1026,7 @@ button{color:inherit}
    PHRINUSOMYIS TV CONFIGURATION
 
    SOUNDTRACK:
-   Your original song is hosted at /loveyou.mp3
+   https://phrinusomyis.com/lovely.mp3
 
    VIDEO:
    Add direct MP4, WebM or HLS .m3u8 video URLs.
@@ -1046,7 +1037,7 @@ button{color:inherit}
    ========================================================= */
 
 const CONFIG = {
-  songURL: "/loveyou.mp3",
+  songURL: "https://phrinusomyis.com/lovely.mp3",
   songVolume: 0.85,
   presentationRepeat: true,
 
@@ -1288,7 +1279,6 @@ function buildWord(word){
     const el = document.createElement("span");
     el.className = "letter";
     el.textContent = ch;
-    el.dataset.letter = ch;
 
     const d = directions[n % directions.length];
 
@@ -1781,6 +1771,8 @@ function checkSchedule(){
 
     if(programmeActive){
       returnToPresentation();
+    }else if(!soundtrack.paused === false && soundtrack.paused){
+      startSong(false);
     }
   }
 
@@ -1802,12 +1794,6 @@ function ensureSongSource(){
   return true;
 }
 
-soundtrack.addEventListener("error", () => {
-  if(!programmeActive){
-    showMessage("AUDIO FILE NOT FOUND AT " + CONFIG.songURL + " — CHECK THAT THE FILE IS UPLOADED", 6000);
-  }
-});
-
 function updateSoundIcon(muted){
   $("sound-button").innerHTML = muted
     ? `<svg viewBox="0 0 24 24">
@@ -1822,27 +1808,32 @@ function updateSoundIcon(muted){
 }
 
 async function startSong(interactive=false){
-  if(!ensureSongSource() || programmeActive) return;
+  if(!ensureSongSource() || programmeActive) return false;
 
   const vol = Number($("volume").value);
-  soundtrack.volume = vol > 0 ? vol : CONFIG.songVolume;
   if(vol === 0 && interactive){
     soundtrack.volume = CONFIG.songVolume;
     $("volume").value = String(CONFIG.songVolume);
+  }else if(vol > 0){
+    soundtrack.volume = vol;
+  }else{
+    soundtrack.volume = CONFIG.songVolume;
   }
+
   soundtrack.muted = false;
+
+  if(!soundtrack.paused){
+    updateSoundIcon(soundtrack.volume === 0);
+    return true;
+  }
 
   try{
     await soundtrack.play();
     userUnlockedAudio = true;
     updateSoundIcon(soundtrack.muted || soundtrack.volume === 0);
-    hideMessage();
     return true;
   }catch(e){
     updateSoundIcon(true);
-    if(!userUnlockedAudio){
-      showMessage("TAP SCREEN OR SOUND BUTTON TO ENABLE BROADCAST AUDIO", 0);
-    }
     return false;
   }
 }
@@ -1875,10 +1866,7 @@ async function toggleSound(){
     return;
   }
 
-  if(!ensureSongSource()){
-    showMessage("ADD YOUR ORIGINAL SONG URL IN THE CONFIGURATION");
-    return;
-  }
+  if(!ensureSongSource()) return;
 
   if(soundtrack.paused){
     soundtrack.muted = false;
@@ -1889,10 +1877,7 @@ async function toggleSound(){
     try{
       await soundtrack.play();
       userUnlockedAudio = true;
-      hideMessage();
-    }catch(e){
-      showMessage("COULD NOT START AUDIO — CHECK THAT " + CONFIG.songURL + " EXISTS AND IS A VALID AUDIO FILE");
-    }
+    }catch(e){}
 
   }else{
     soundtrack.muted = !soundtrack.muted;
@@ -1922,7 +1907,6 @@ function changeVolume(e){
       if(soundtrack.paused && ensureSongSource()){
         soundtrack.play().then(() => {
           userUnlockedAudio = true;
-          hideMessage();
         }).catch(() => {});
       }
     }
@@ -1983,28 +1967,16 @@ $("volume").addEventListener("input",changeVolume);
 $("fullscreen-button").addEventListener("click",toggleFullscreen);
 
 document.addEventListener("pointerdown", () => {
-  if(!userUnlockedAudio && !programmeActive && soundtrack.paused){
+  if(!programmeActive && soundtrack.paused){
     startSong(true);
   }
 }, { passive: true });
 
-video.addEventListener("ended",returnToPresentation);
-
-video.addEventListener("error",() => {
-  if(programmeActive){
-    showMessage("PROGRAMME SIGNAL INTERRUPTED");
-
-    const key = activeProgrammeKey;
-
-    setTimeout(() => {
-      if(programmeActive && activeProgrammeKey === key){
-        failProgramme(key);
-      }
-    },2500);
-  }
-});
-
 document.addEventListener("keydown",e => {
+  if(!programmeActive && soundtrack.paused){
+    startSong(true);
+  }
+
   if(e.key === "Escape"){
     closeGuide();
   }
@@ -2024,18 +1996,48 @@ document.addEventListener("keydown",e => {
   }
 });
 
+video.addEventListener("ended",returnToPresentation);
+
+video.addEventListener("error",() => {
+  if(programmeActive){
+    showMessage("PROGRAMME SIGNAL INTERRUPTED");
+
+    const key = activeProgrammeKey;
+
+    setTimeout(() => {
+      if(programmeActive && activeProgrammeKey === key){
+        failProgramme(key);
+      }
+    },2500);
+  }
+});
+
 document.addEventListener("visibilitychange",() => {
   if(!document.hidden){
     checkSchedule();
 
-    if(!programmeActive && !presentationRunning){
-      runPresentation();
+    if(!programmeActive){
+      startSong(false);
+      if(!presentationRunning){
+        runPresentation();
+      }
     }
   }
 });
 
-window.addEventListener("online",checkSchedule);
-window.addEventListener("pageshow",checkSchedule);
+window.addEventListener("online",() => {
+  checkSchedule();
+  if(!programmeActive){
+    startSong(false);
+  }
+});
+
+window.addEventListener("pageshow",() => {
+  checkSchedule();
+  if(!programmeActive){
+    startSong(false);
+  }
+});
 
 
 /* =========================================================
