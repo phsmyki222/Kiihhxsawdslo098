@@ -2301,9 +2301,6 @@ input:focus-visible{
 const AUDIO_FILE =
   "./weederholic_machine-gun-kelly-ft-ester-dean-invincible-explicit.mp3";
 
-const CHANNEL_EPOCH_MS =
-  Date.UTC(2026, 0, 1, 0, 0, 0);
-
 const CONFIG = {
   establishedYear: 2032,
 
@@ -2530,13 +2527,6 @@ function wait(ms){
   );
 }
 
-function getChannelElapsedSec(){
-  return Math.max(
-    0,
-    (Date.now() - CHANNEL_EPOCH_MS) / 1000
-  );
-}
-
 function showMessage(
   text,
   duration=5000
@@ -2680,17 +2670,6 @@ function rotateTheme(){
 }
 
 function startThemeRotation(){
-  themeIndex =
-    Math.floor(
-      (Date.now() - CHANNEL_EPOCH_MS) /
-      CONFIG.themeIntervalMs
-    ) %
-    THEMES.length;
-
-  if(themeIndex < 0){
-    themeIndex += THEMES.length;
-  }
-
   applyTheme(
     themeIndex
   );
@@ -3596,38 +3575,6 @@ function activeMedia(){
     : soundtrack;
 }
 
-function getDesiredVolume(){
-  const selected =
-    Number(volumeSlider.value);
-
-  if(Number.isFinite(selected) && selected > 0){
-    return Math.min(1, selected);
-  }
-
-  return CONFIG.songVolume;
-}
-
-function seekSoundtrackToClock(force = false){
-  if(
-    !Number.isFinite(soundtrack.duration)
-    || soundtrack.duration <= 0
-  ){
-    return;
-  }
-
-  const targetSec =
-    getChannelElapsedSec() % soundtrack.duration;
-
-  if(
-    force
-    || Math.abs(soundtrack.currentTime - targetSec) > 1.5
-  ){
-    try{
-      soundtrack.currentTime = targetSec;
-    }catch(error){}
-  }
-}
-
 function updateAudioButton(){
   const media =
     activeMedia();
@@ -3700,12 +3647,25 @@ async function startSoundtrack(){
     return false;
   }
 
-  const selectedVolume =
-    getDesiredVolume();
+  let selectedVolume =
+    Number(
+      volumeSlider.value
+    );
 
-  if(Number(volumeSlider.value) <= 0){
+  if(
+    !Number.isFinite(
+      selectedVolume
+    )
+    ||
+    selectedVolume <= 0
+  ){
+    selectedVolume =
+      CONFIG.songVolume;
+
     volumeSlider.value =
-      String(selectedVolume);
+      String(
+        selectedVolume
+      );
   }
 
   soundtrack.loop =
@@ -3720,12 +3680,8 @@ async function startSoundtrack(){
   soundtrack.defaultMuted =
     false;
 
-  seekSoundtrackToClock(true);
-
   try{
     await soundtrack.play();
-
-    seekSoundtrackToClock(false);
 
     hideMessage();
 
@@ -3734,13 +3690,10 @@ async function startSoundtrack(){
     return true;
 
   }catch(error){
-    try{
-      soundtrack.muted =
-        true;
-
-      await soundtrack.play();
-
-    }catch(mutedError){}
+    console.error(
+      "Soundtrack playback failed:",
+      error
+    );
 
     updateAudioButton();
 
@@ -3770,12 +3723,21 @@ async function toggleSound(){
       false;
 
     media.volume =
-      getDesiredVolume();
+      Number(
+        volumeSlider.value
+      )
+      ||
+      CONFIG.songVolume;
 
     try{
       await media.play();
 
-    }catch(error){}
+    }catch(error){
+      console.error(
+        "Programme audio failed:",
+        error
+      );
+    }
 
     updateAudioButton();
 
@@ -3790,20 +3752,13 @@ async function toggleSound(){
     &&
     media.volume === 0
   ){
-    const targetVolume =
-      getDesiredVolume();
-
     media.volume =
-      targetVolume;
+      CONFIG.songVolume;
 
     volumeSlider.value =
       String(
-        targetVolume
+        CONFIG.songVolume
       );
-  }
-
-  if(!media.muted && media === soundtrack){
-    seekSoundtrackToClock(true);
   }
 
   updateAudioButton();
@@ -3852,15 +3807,16 @@ async function handleVolume(
     media.paused
   ){
     try{
-      if(media === soundtrack){
-        seekSoundtrackToClock(true);
-      }
-
       await media.play();
 
       hideMessage();
 
-    }catch(error){}
+    }catch(error){
+      console.error(
+        "Volume-start playback failed:",
+        error
+      );
+    }
   }
 
   updateAudioButton();
@@ -4152,7 +4108,11 @@ async function startProgramme(
       );
 
     video.volume =
-      getDesiredVolume();
+      Number(
+        volumeSlider.value
+      )
+      ||
+      CONFIG.songVolume;
 
     video.muted =
       false;
@@ -4354,8 +4314,6 @@ function returnToStandby(
       ? STATES.UPCOMING
       : STATES.STANDBY;
 
-  startSoundtrack();
-
   updateAudioButton();
 
   if(
@@ -4502,16 +4460,6 @@ function checkSchedule(){
           : STATES.STANDBY;
 
       if(
-        soundtrack.paused
-      ){
-        startSoundtrack();
-      }else if(
-        !soundtrack.muted
-      ){
-        seekSoundtrackToClock(false);
-      }
-
-      if(
         !presentationRunning
       ){
         runPresentation();
@@ -4624,13 +4572,6 @@ function bindEvents(){
       closeGuide
     );
 
-  soundtrack.addEventListener(
-    "loadedmetadata",
-    ()=>{
-      seekSoundtrackToClock(true);
-    }
-  );
-
   soundtrack
     .addEventListener(
       "play",
@@ -4712,26 +4653,6 @@ function bindEvents(){
       }
     }
   );
-
-  const silentGestureUnlock = ()=>{
-    if(
-      broadcastState !== STATES.ACTIVE
-      && broadcastState !== STATES.STARTING
-    ){
-      const targetVolume = getDesiredVolume();
-      soundtrack.volume = targetVolume;
-      soundtrack.muted = false;
-      soundtrack.defaultMuted = false;
-      seekSoundtrackToClock(true);
-      soundtrack.play().then(()=>{
-        updateAudioButton();
-      }).catch(()=>{});
-    }
-  };
-
-  ["pointerdown", "keydown", "touchstart"].forEach(evt=>{
-    window.addEventListener(evt, silentGestureUnlock, { passive: true });
-  });
 
   document.addEventListener(
     "keydown",
@@ -4875,7 +4796,6 @@ function initialise(){
     broadcastState !==
       STATES.STARTING
   ){
-    startSoundtrack();
     runPresentation();
   }
 
