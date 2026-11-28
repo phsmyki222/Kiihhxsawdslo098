@@ -943,21 +943,6 @@ button{color:inherit}
 </main>
 
 <script>
-/* =========================================================
-   PHRINUSOMYIS TV CONFIGURATION
-
-   SOUNDTRACK:
-   Uses HTML5 <audio id="broadcast-audio" src="/loveyou.mp3">
-   paired with Web Audio API gain routing.
-
-   VIDEO:
-   Add direct MP4, WebM or HLS .m3u8 video URLs.
-
-   SCHEDULE:
-   Use UTC timestamps ending in Z.
-   Set enabled:true when a programme is ready.
-   ========================================================= */
-
 const CONFIG = {
   songURL: "/loveyou.mp3",
   songVolume: 0.85,
@@ -972,7 +957,6 @@ const CONFIG = {
       end: "2026-12-01T19:30:00Z",
       enabled: false
     },
-
     {
       title: "VIKQUATHEL",
       description: "Flagship international competition coverage.",
@@ -981,7 +965,6 @@ const CONFIG = {
       end: "2026-12-01T21:00:00Z",
       enabled: false
     },
-
     {
       title: "INFLECTION SPORTS",
       description: "Analysis of the moments that changed the game.",
@@ -993,11 +976,6 @@ const CONFIG = {
   ]
 };
 
-
-/* =========================================================
-   PRESENTATION CONTENT
-   ========================================================= */
-
 const PRESENTATION = [
   {
     kicker:"THE INTERNATIONAL SPORTS ORGANISATION",
@@ -1007,7 +985,6 @@ const PRESENTATION = [
     duration:11000,
     camera:"push"
   },
-
   {
     kicker:"ORIGINAL SPORTS IDENTITY AND FORMATS",
     title:"ZEAVIQ SPORTS",
@@ -1016,7 +993,6 @@ const PRESENTATION = [
     duration:12000,
     camera:"left"
   },
-
   {
     kicker:"A FLAGSHIP SPORTING EVENT",
     title:"VIKQUATHEL",
@@ -1025,7 +1001,6 @@ const PRESENTATION = [
     duration:12000,
     camera:"right"
   },
-
   {
     kicker:"THE WEEKLY ALL-SPORTS PUBLICATION",
     title:"INFLECTION SPORTS",
@@ -1034,7 +1009,6 @@ const PRESENTATION = [
     duration:13000,
     camera:"push"
   },
-
   {
     kicker:"THE BROADCASTING PLATFORM",
     title:"PHRINUSOMYIS TV",
@@ -1044,11 +1018,6 @@ const PRESENTATION = [
     camera:"high"
   }
 ];
-
-
-/* =========================================================
-   ELEMENTS AND STATE
-   ========================================================= */
 
 const $ = id => document.getElementById(id);
 
@@ -1070,16 +1039,7 @@ let programmeActive = false;
 let activeProgrammeKey = null;
 let messageTimer = null;
 let failedProgrammeKey = null;
-
-let audioCtx = null;
-let gainNode = null;
-let audioGraphReady = false;
 let wakeLockSentinel = null;
-
-
-/* =========================================================
-   TV BROADCAST IDENTITY (MEDIA SESSION & WAKE LOCK)
-   ========================================================= */
 
 function updateTVBroadcastSession(nowPlayingTitle="PHRINUSOMYIS TV BROADCAST", isPlaying=true){
   if("mediaSession" in navigator){
@@ -1103,11 +1063,6 @@ async function requestTVScreenWakeLock(){
   }catch(e){}
 }
 
-
-/* =========================================================
-   LETTER ARRIVAL DIRECTIONS
-   ========================================================= */
-
 const directions = [
   {x:"-24vw",y:"-75vh",rx:"-65deg",ry:"30deg",rz:"-24deg"},
   {x:"-85vw",y:"-4vh",rx:"20deg",ry:"-75deg",rz:"-14deg"},
@@ -1119,11 +1074,6 @@ const directions = [
   {x:"90vw",y:"48vh",rx:"32deg",ry:"85deg",rz:"36deg"}
 ];
 
-
-/* =========================================================
-   GENERAL HELPERS
-   ========================================================= */
-
 function wait(ms){
   return new Promise(resolve => setTimeout(resolve,ms));
 }
@@ -1132,7 +1082,6 @@ function showMessage(text,duration=5000){
   clearTimeout(messageTimer);
   message.textContent = text;
   message.classList.add("show");
-
   if(duration > 0){
     messageTimer = setTimeout(hideMessage,duration);
   }
@@ -1156,11 +1105,6 @@ function formatUTCTime(timestamp){
   }).format(new Date(timestamp))+" UTC";
 }
 
-
-/* =========================================================
-   SCENE VISIBILITY
-   ========================================================= */
-
 function setStageMode(mode){
   cameraLayer.classList.toggle("hidden", mode !== "letters");
   story.classList.toggle("active", mode === "story");
@@ -1168,24 +1112,16 @@ function setStageMode(mode){
   videoStage.classList.toggle("active", mode === "video");
 }
 
-
-/* =========================================================
-   PARTICLES AND CAMERA
-   ========================================================= */
-
 function createParticles(){
   const layer = $("particles");
-
   for(let i=0;i<72;i++){
     const p = document.createElement("i");
-
     p.className = "particle";
     p.style.left = Math.random()*100+"%";
     p.style.top = Math.random()*100+"%";
     p.style.setProperty("--duration",14+Math.random()*28+"s");
     p.style.setProperty("--delay",-Math.random()*32+"s");
     p.style.setProperty("--drift",(Math.random()-.5)*190+"px");
-
     layer.appendChild(p);
   }
 }
@@ -1199,21 +1135,13 @@ function cameraMove(type){
     pull:"translate3d(0,0,-150px) scale(.94)",
     level:"translate3d(0,0,0) rotateX(0) rotateY(0)"
   };
-
   cameraRig.style.transform = moves[type] || moves.level;
 }
-
-
-/* =========================================================
-   BUILD THE ORGANISATION NAME LETTER BY LETTER
-   ========================================================= */
 
 function buildWord(word){
   lettersElement.innerHTML = "";
   lettersElement.classList.remove("assemble","complete");
-
   let n = 0;
-
   [...word].forEach(ch => {
     if(ch === " "){
       const s = document.createElement("span");
@@ -1222,145 +1150,95 @@ function buildWord(word){
       lettersElement.appendChild(s);
       return;
     }
-
     const el = document.createElement("span");
     el.className = "letter";
     el.textContent = ch;
-
     const d = directions[n % directions.length];
-
     Object.entries(d).forEach(([k,v]) => {
       el.style.setProperty("--"+k,v);
     });
-
     el.style.setProperty("--delay",n*.18+"s");
-
     lettersElement.appendChild(el);
     n++;
   });
-
   return n;
 }
 
 async function assembleWord(word,generation){
   const count = buildWord(word);
-
   await wait(180);
-
   if(generation !== presentationGeneration || programmeActive) return;
-
   lettersElement.classList.add("assemble");
   cameraMove("level");
-
   await wait(Math.max(count,1)*180+1750);
-
   if(generation !== presentationGeneration || programmeActive) return;
-
   lettersElement.classList.add("complete");
   $("brand-rule").classList.add("show");
 }
 
-
-/* =========================================================
-   PRESENTATION SLIDES
-   ========================================================= */
-
 async function showStorySlide(item,generation){
   if(generation !== presentationGeneration || programmeActive) return;
-
   setStageMode("story");
   updateTVBroadcastSession(item.title, !soundtrack.paused);
-
   $("story-kicker").textContent = item.kicker;
   $("story-title").textContent = item.title;
   $("story-description").textContent = item.description;
   $("story-footer").textContent = item.footer;
-
   cameraMove(item.camera);
-
   await wait(item.duration);
-
   if(generation === presentationGeneration && !programmeActive){
     story.classList.remove("active");
   }
-
   await wait(900);
 }
 
 async function showComingSoon(generation){
   if(generation !== presentationGeneration || programmeActive) return;
-
   cameraMove("pull");
-
   await wait(500);
-
   if(generation !== presentationGeneration || programmeActive) return;
-
   setStageMode("coming");
   updateTVBroadcastSession("PHRINUSOMYIS TV — COMING SOON", !soundtrack.paused);
-
   await wait(10000);
-
   if(generation === presentationGeneration && !programmeActive){
     comingSoon.classList.remove("active");
   }
-
   await wait(900);
 }
 
-
-/* =========================================================
-   REPEATING PRESENTATION
-   ========================================================= */
-
 async function runPresentation(){
   if(presentationRunning || programmeActive) return;
-
   presentationRunning = true;
-
   const generation = ++presentationGeneration;
-
   try{
     do{
       if(programmeActive || generation !== presentationGeneration) break;
-
       setStageMode("letters");
       updateTVBroadcastSession("PHRINUSOMYIS TV", !soundtrack.paused);
-
       $("network-mark").classList.remove("visible");
       $("eyebrow").classList.remove("show");
       $("subtitle").classList.remove("show");
       $("brand-rule").classList.remove("show");
-
       cameraMove("high");
-
       await wait(1200);
-
       await assembleWord("PHRINUSOMYIS",generation);
-
       if(programmeActive || generation !== presentationGeneration) break;
-
       $("eyebrow").classList.add("show");
       $("subtitle").classList.add("show");
       $("network-mark").classList.add("visible");
-
       await wait(4000);
-
       for(const item of PRESENTATION){
         if(programmeActive || generation !== presentationGeneration) break;
         await showStorySlide(item,generation);
       }
-
       if(!programmeActive && generation === presentationGeneration){
         await showComingSoon(generation);
       }
-
     }while(
       CONFIG.presentationRepeat &&
       !programmeActive &&
       generation === presentationGeneration
     );
-
   }finally{
     if(generation === presentationGeneration){
       presentationRunning = false;
@@ -1368,82 +1246,53 @@ async function runPresentation(){
   }
 }
 
-
-/* =========================================================
-   PROGRAMME SCHEDULING
-   ========================================================= */
-
 function getValidSchedule(){
   return CONFIG.schedule
     .filter(item => {
       if(!item.enabled) return false;
-
-      if(isPlaceholder(item.url,"PASTE_YOUR_VIDEO_URL_HERE")){
-        return false;
-      }
-
+      if(isPlaceholder(item.url,"PASTE_YOUR_VIDEO_URL_HERE")) return false;
       const s = Date.parse(item.start);
       const e = Date.parse(item.end);
-
-      return Number.isFinite(s) &&
-             Number.isFinite(e) &&
-             e > s;
+      return Number.isFinite(s) && Number.isFinite(e) && e > s;
     })
     .sort((a,b) => Date.parse(a.start)-Date.parse(b.start));
 }
 
 function findCurrentProgramme(){
   const now = Date.now();
-
   return getValidSchedule().find(item =>
-    now >= Date.parse(item.start) &&
-    now < Date.parse(item.end)
+    now >= Date.parse(item.start) && now < Date.parse(item.end)
   ) || null;
 }
 
 function findNextProgramme(){
   const now = Date.now();
-
-  return getValidSchedule().find(item =>
-    Date.parse(item.start) > now
-  ) || null;
+  return getValidSchedule().find(item => Date.parse(item.start) > now) || null;
 }
 
 function formatCountdown(ms){
   if(ms <= 0) return "STARTING NOW";
-
   const s = Math.floor(ms/1000);
   const d = Math.floor(s/86400);
   const h = Math.floor(s%86400/3600);
   const m = Math.floor(s%3600/60);
-
   if(d) return `IN ${d}D ${h}H`;
   if(h) return `IN ${h}H ${m}M`;
   if(m) return `IN ${m} MIN`;
-
   return "STARTING SOON";
 }
 
 function updateUpcomingTicker(){
   const next = findNextProgramme();
-
   if(!next){
     ticker.classList.remove("visible");
     return;
   }
-
   $("ticker-programme").textContent = next.title;
   $("ticker-time").textContent = formatUTCTime(Date.parse(next.start));
-  $("ticker-countdown").textContent =
-    formatCountdown(Date.parse(next.start)-Date.now());
-
+  $("ticker-countdown").textContent = formatCountdown(Date.parse(next.start)-Date.now());
   ticker.classList.add("visible");
 }
-
-
-/* =========================================================
-   VIDEO PLAYER AND HLS SUPPORT
-   ========================================================= */
 
 function destroyHLS(){
   if(hls){
@@ -1465,31 +1314,18 @@ function waitForVideoMetadata(timeoutMs=25000){
       resolve();
       return;
     }
-
     let settled = false;
-
     const finish = err => {
       if(settled) return;
-
       settled = true;
-
       clearTimeout(timer);
       video.removeEventListener("loadedmetadata",loaded);
       video.removeEventListener("error",failed);
-
       err ? reject(err) : resolve();
     };
-
     const loaded = () => finish();
-
-    const failed = () =>
-      finish(new Error("Media loading failed"));
-
-    const timer = setTimeout(
-      () => finish(new Error("Media loading timed out")),
-      timeoutMs
-    );
-
+    const failed = () => finish(new Error("Media loading failed"));
+    const timer = setTimeout(() => finish(new Error("Media loading timed out")), timeoutMs);
     video.addEventListener("loadedmetadata",loaded,{once:true});
     video.addEventListener("error",failed,{once:true});
   });
@@ -1499,47 +1335,31 @@ function programmeKey(item){
   return item.start+"|"+item.url;
 }
 
-
-/* =========================================================
-   START SCHEDULED PROGRAMME
-   ========================================================= */
-
 async function startProgramme(item){
   const key = programmeKey(item);
-
   if(programmeActive && activeProgrammeKey === key) return;
   if(failedProgrammeKey === key) return;
-
   programmeActive = true;
   activeProgrammeKey = key;
-
   presentationGeneration++;
   presentationRunning = false;
-
   stopSong();
-
   $("network-mark").classList.remove("visible");
-
   setStageMode("video");
   updateTVBroadcastSession(item.title, true);
   $("video-caption").textContent = item.title;
-
   clearVideo();
-
   try{
     const isHLS = /\.m3u8($|\?)/i.test(item.url);
-
     if(isHLS && window.Hls && Hls.isSupported()){
       hls = new Hls({
         enableWorker:true,
         lowLatencyMode:true,
         backBufferLength:30
       });
-
       hls.on(Hls.Events.ERROR,(event,data) => {
         if(data && data.fatal){
           showMessage("THE SCHEDULED STREAM IS UNAVAILABLE");
-
           setTimeout(() => {
             if(programmeActive && activeProgrammeKey === key){
               failProgramme(key);
@@ -1547,63 +1367,38 @@ async function startProgramme(item){
           },3500);
         }
       });
-
       hls.loadSource(item.url);
       hls.attachMedia(video);
-
     }else{
       video.src = item.url;
       video.load();
     }
-
     await waitForVideoMetadata();
-
     if(!programmeActive || activeProgrammeKey !== key) return;
-
-    const elapsed = Math.max(
-      0,
-      (Date.now()-Date.parse(item.start))/1000
-    );
-
+    const elapsed = Math.max(0, (Date.now()-Date.parse(item.start))/1000);
     if(Number.isFinite(video.duration) && elapsed < video.duration-1){
       try{
         video.currentTime = elapsed;
-      }catch(e){
-        console.warn("Could not seek to scheduled position",e);
-      }
+      }catch(e){}
     }
-
     video.volume = Number($("volume").value);
     video.muted = false;
-
     await video.play();
-
     if(!programmeActive || activeProgrammeKey !== key) return;
-
     syncSoundUI();
     hideMessage();
-
   }catch(error){
-    console.error("Programme playback error:",error);
     failProgramme(key);
   }
 }
 
-
-/* =========================================================
-   HANDLE PROGRAMME FAILURE AND RETURN TO PRESENTATION
-   ========================================================= */
-
 function failProgramme(key){
   if(!programmeActive || activeProgrammeKey !== key) return;
-
   failedProgrammeKey = key;
-
   showMessage(
     "PROGRAMME COULD NOT START — CHECK THE VIDEO URL, FORMAT AND PLAYBACK PERMISSION",
     4500
   );
-
   setTimeout(() => {
     if(programmeActive && activeProgrammeKey === key){
       returnToPresentation();
@@ -1613,84 +1408,31 @@ function failProgramme(key){
 
 function returnToPresentation(){
   if(!programmeActive) return;
-
   programmeActive = false;
   activeProgrammeKey = null;
-
   clearVideo();
-
   setStageMode("letters");
-
   hideMessage();
-
   startSong(false);
   runPresentation();
 }
 
-
-/* =========================================================
-   SCHEDULE MONITOR
-   ========================================================= */
-
 function checkSchedule(){
   const item = findCurrentProgramme();
-
   if(item){
     const key = programmeKey(item);
-
     if(key !== activeProgrammeKey && key !== failedProgrammeKey){
       startProgramme(item);
     }
-
   }else{
     failedProgrammeKey = null;
-
     if(programmeActive){
       returnToPresentation();
     }else if(soundtrack.paused){
       startSong(false);
     }
   }
-
   updateUpcomingTicker();
-}
-
-
-/* =========================================================
-   HTML5 AUDIO + WEB AUDIO API ENGINE
-   ========================================================= */
-
-function initWebAudio(){
-  const Ctx = window.AudioContext || window.webkitAudioContext;
-  if(!Ctx) return;
-
-  if(!audioCtx){
-    audioCtx = new Ctx();
-  }
-
-  if(!audioGraphReady){
-    try{
-      const source = audioCtx.createMediaElementSource(soundtrack);
-      gainNode = audioCtx.createGain();
-      gainNode.gain.value = Number($("volume").value) || CONFIG.songVolume;
-      source.connect(gainNode);
-      gainNode.connect(audioCtx.destination);
-      audioGraphReady = true;
-    }catch(e){}
-  }
-
-  if(audioCtx.state === "suspended"){
-    audioCtx.resume().catch(() => {});
-  }
-}
-
-function setBroadcastGain(v){
-  const clamped = Math.max(0, Math.min(1, Number(v) || 0));
-  soundtrack.volume = clamped;
-  video.volume = clamped;
-  if(gainNode && audioCtx){
-    gainNode.gain.setValueAtTime(clamped, audioCtx.currentTime);
-  }
 }
 
 function syncSoundUI(){
@@ -1725,30 +1467,18 @@ soundtrack.addEventListener("volumechange", syncSoundUI);
 
 async function startSong(interactive=false){
   if(programmeActive) return false;
-
   if(!soundtrack.getAttribute("src") && CONFIG.songURL){
     soundtrack.setAttribute("src", CONFIG.songURL);
     soundtrack.load();
   }
-
   let vol = Number($("volume").value);
   if(vol <= 0 && interactive){
     vol = CONFIG.songVolume;
     $("volume").value = String(vol);
   }
-
-  const targetVol = vol > 0 ? vol : CONFIG.songVolume;
+  const targetVol = Math.max(0, Math.min(1, vol > 0 ? vol : CONFIG.songVolume));
   soundtrack.muted = false;
-  setBroadcastGain(targetVol);
-
-  if(interactive){
-    initWebAudio();
-  }
-
-  if(!soundtrack.paused){
-    syncSoundUI();
-    return true;
-  }
+  soundtrack.volume = targetVol;
 
   try{
     await soundtrack.play();
@@ -1762,7 +1492,6 @@ async function startSong(interactive=false){
 
 function stopSong(){
   soundtrack.pause();
-
   try{
     soundtrack.currentTime = 0;
   }catch(e){}
@@ -1770,7 +1499,6 @@ function stopSong(){
 
 async function toggleSound(){
   const volume = Number($("volume").value);
-
   if(programmeActive){
     if(video.muted || video.paused){
       video.muted = false;
@@ -1785,13 +1513,11 @@ async function toggleSound(){
     return;
   }
 
-  initWebAudio();
-
   if(soundtrack.paused || soundtrack.muted){
     soundtrack.muted = false;
     const nextVol = volume > 0 ? volume : CONFIG.songVolume;
     $("volume").value = String(nextVol);
-    setBroadcastGain(nextVol);
+    soundtrack.volume = nextVol;
     await startSong(true);
   }else{
     soundtrack.muted = true;
@@ -1800,8 +1526,7 @@ async function toggleSound(){
 }
 
 async function changeVolume(e){
-  const v = Number(e.target.value);
-
+  const v = Math.max(0, Math.min(1, Number(e.target.value) || 0));
   if(v > 0){
     if(programmeActive){
       video.muted = false;
@@ -1810,9 +1535,8 @@ async function changeVolume(e){
         await video.play().catch(() => {});
       }
     }else{
-      initWebAudio();
       soundtrack.muted = false;
-      setBroadcastGain(v);
+      soundtrack.volume = v;
       if(soundtrack.paused){
         await startSong(true);
       }
@@ -1822,17 +1546,11 @@ async function changeVolume(e){
       video.muted = true;
     }else{
       soundtrack.muted = true;
-      setBroadcastGain(0);
+      soundtrack.volume = 0;
     }
   }
-
   syncSoundUI();
 }
-
-
-/* =========================================================
-   UTC CLOCK
-   ========================================================= */
 
 function updateClock(){
   const t = new Intl.DateTimeFormat("en-GB",{
@@ -1842,14 +1560,8 @@ function updateClock(){
     second:"2-digit",
     hour12:false
   }).format(new Date());
-
   $("utc").textContent = "UTC "+t;
 }
-
-
-/* =========================================================
-   FULLSCREEN
-   ========================================================= */
 
 async function toggleFullscreen(){
   try{
@@ -1863,40 +1575,26 @@ async function toggleFullscreen(){
   }
 }
 
-
-/* =========================================================
-   EVENT LISTENERS
-   ========================================================= */
-
 $("sound-button").addEventListener("click",toggleSound);
 $("volume").addEventListener("input",changeVolume);
 $("volume").addEventListener("change",changeVolume);
-
 $("fullscreen-button").addEventListener("click",toggleFullscreen);
 
 document.addEventListener("pointerdown", () => {
   requestTVScreenWakeLock();
-  if(!programmeActive){
-    initWebAudio();
-    if(soundtrack.paused){
-      startSong(true);
-    }
+  if(!programmeActive && soundtrack.paused){
+    startSong(true);
   }
 }, { passive: true });
 
 document.addEventListener("keydown",e => {
   requestTVScreenWakeLock();
-  if(!programmeActive){
-    initWebAudio();
-    if(soundtrack.paused){
-      startSong(true);
-    }
+  if(!programmeActive && soundtrack.paused){
+    startSong(true);
   }
-
   if(e.key.toLowerCase() === "m"){
     toggleSound();
   }
-
   if(e.key.toLowerCase() === "f"){
     toggleFullscreen();
   }
@@ -1907,9 +1605,7 @@ video.addEventListener("ended",returnToPresentation);
 video.addEventListener("error",() => {
   if(programmeActive){
     showMessage("PROGRAMME SIGNAL INTERRUPTED");
-
     const key = activeProgrammeKey;
-
     setTimeout(() => {
       if(programmeActive && activeProgrammeKey === key){
         failProgramme(key);
@@ -1922,7 +1618,6 @@ document.addEventListener("visibilitychange",() => {
   if(!document.hidden){
     requestTVScreenWakeLock();
     checkSchedule();
-
     if(!programmeActive){
       startSong(false);
       if(!presentationRunning){
@@ -1946,18 +1641,12 @@ window.addEventListener("pageshow",() => {
   }
 });
 
-
-/* =========================================================
-   START THE TV EXPERIENCE
-   ========================================================= */
-
 window.addEventListener("load",() => {
   createParticles();
   updateClock();
   updateUpcomingTicker();
   updateTVBroadcastSession("PHRINUSOMYIS TV", false);
   requestTVScreenWakeLock();
-
   checkSchedule();
   startSong(false);
   runPresentation();
@@ -1972,14 +1661,8 @@ document.addEventListener("fullscreenchange",() => {
   );
 });
 
-
-/* =========================================================
-   AUTOMATIC UPDATES
-   ========================================================= */
-
 setInterval(updateClock,1000);
 setInterval(checkSchedule,1000);
-
 </script>
 </body>
 </html>
