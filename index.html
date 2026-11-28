@@ -28,6 +28,11 @@
     content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
   >
 
+  <meta
+    name="bingbot"
+    content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  >
+
   <meta name="application-name" content="PHRINUSOMYIS TV">
   <meta name="author" content="PHRINUSOMYIS">
   <meta name="creator" content="PHRINUSOMYIS">
@@ -40,6 +45,8 @@
     rel="canonical"
     href="https://tv.phrinusomyis.com/"
   >
+
+  <!-- Social metadata -->
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PHRINUSOMYIS TV">
@@ -102,6 +109,8 @@
     content="PHRINUSOMYIS TV international sports television"
   >
 
+  <!-- Mobile/full-screen settings -->
+
   <meta name="apple-mobile-web-app-capable" content="yes">
 
   <meta
@@ -120,6 +129,8 @@
     rel="manifest"
     href='data:application/manifest+json,{"name":"PHRINUSOMYIS TV","short_name":"PHRINUSOMYIS TV","description":"International sports television service of PHRINUSOMYIS.","id":"https://tv.phrinusomyis.com/","start_url":"/","scope":"/","display":"fullscreen","orientation":"any","background_color":"#050507","theme_color":"#050507","categories":["sports","entertainment"]}'
   >
+
+  <!-- Television channel structured data -->
 
   <script type="application/ld+json">
   {
@@ -1170,10 +1181,10 @@
       z-index: 35;
       left: 50%;
       bottom: 88px;
-      width: min(360px, calc(100% - 40px));
+      width: min(380px, calc(100% - 40px));
       padding: 14px 18px;
-      background: rgba(0, 0, 0, 0.9);
-      border: 1px solid rgba(180, 30, 45, 0.5);
+      background: rgba(0, 0, 0, 0.92);
+      border: 1px solid rgba(180, 30, 45, 0.55);
       font-size: 10px;
       line-height: 1.6;
       letter-spacing: 0.12em;
@@ -1324,6 +1335,8 @@
     data-medium="television"
   >
 
+    <!-- Updated audio filename -->
+
     <audio
       id="broadcast-audio"
       preload="auto"
@@ -1331,7 +1344,7 @@
       playsinline
     >
       <source
-        src="./loveyou.mp3"
+        src="./weederholic_machine-gun-kelly-ft-ester-dean-invincible-explicit.mp3"
         type="audio/mpeg"
       >
     </audio>
@@ -1530,8 +1543,11 @@
   </main>
 
   <script>
+    const AUDIO_FILE =
+      "./weederholic_machine-gun-kelly-ft-ester-dean-invincible-explicit.mp3";
+
     const CONFIG = {
-      songURL: "./loveyou.mp3",
+      songURL: AUDIO_FILE,
       songVolume: 0.85,
       presentationRepeat: true,
 
@@ -2014,6 +2030,7 @@
 
           $("eyebrow").classList.add("show");
           $("subtitle").classList.add("show");
+
           $("network-mark").classList.add(
             "visible"
           );
@@ -2291,6 +2308,7 @@
               "error",
               () => {
                 clearTimeout(timeout);
+
                 reject(
                   new Error(
                     "Programme loading failed"
@@ -2366,7 +2384,7 @@
     }
 
     /* =====================================================
-       AUDIO PLAYER
+       UPDATED AUDIO PLAYER
        ===================================================== */
 
     soundtrack.loop = true;
@@ -2381,7 +2399,7 @@
           ? video
           : soundtrack;
 
-      const volume =
+      const mediaVolume =
         programmeActive
           ? video.volume
           : soundtrack.volume;
@@ -2389,7 +2407,7 @@
       const silent =
         media.paused ||
         media.muted ||
-        volume === 0;
+        mediaVolume === 0;
 
       soundButton.innerHTML =
         silent
@@ -2423,11 +2441,11 @@
       );
     }
 
-    function audioErrorText() {
+    function getAudioErrorMessage() {
       const error = soundtrack.error;
 
       if (!error) {
-        return "AUDIO ERROR — CHECK loveyou.mp3";
+        return "AUDIO ERROR — CHECK THE NEW MP3 FILE";
       }
 
       switch (error.code) {
@@ -2435,97 +2453,77 @@
           return "AUDIO LOADING WAS ABORTED";
 
         case 2:
-          return "AUDIO NETWORK ERROR — COULD NOT LOAD loveyou.mp3";
+          return "AUDIO NETWORK ERROR — THE NEW MP3 COULD NOT BE LOADED";
 
         case 3:
-          return "AUDIO DECODE ERROR — CHECK THE MP3 FILE";
+          return "AUDIO DECODE ERROR — THE NEW MP3 MAY BE CORRUPT";
 
         case 4:
-          return "AUDIO FILE NOT FOUND OR FORMAT NOT SUPPORTED";
+          return "NEW AUDIO FILE NOT FOUND OR FORMAT NOT SUPPORTED";
 
         default:
-          return "AUDIO ERROR — CHECK loveyou.mp3";
+          return "AUDIO ERROR — CHECK THE NEW MP3 FILE";
       }
     }
 
-    soundtrack.addEventListener(
-      "error",
-      () => {
-        const errorText =
-          audioErrorText();
-
-        showMessage(
-          errorText,
-          0
-        );
-
-        console.error(
-          "PHRINUSOMYIS TV audio error:",
-          {
-            code:
-              soundtrack.error
-                ? soundtrack.error.code
-                : null,
-
-            message:
-              soundtrack.error
-                ? soundtrack.error.message
-                : "",
-
-            source:
-              soundtrack.currentSrc
-          }
-        );
-
-        updateAudioButton();
-      }
-    );
-
-    soundtrack.addEventListener(
-      "canplay",
-      () => {
-        console.log(
-          "Audio is ready:",
-          soundtrack.currentSrc
-        );
-      }
-    );
-
     async function startBroadcastAudio() {
-      let volume =
+      let selectedVolume =
         Number(volumeSlider.value);
 
       if (
-        !Number.isFinite(volume) ||
-        volume <= 0
+        !Number.isFinite(selectedVolume) ||
+        selectedVolume <= 0
       ) {
-        volume = CONFIG.songVolume;
+        selectedVolume = CONFIG.songVolume;
 
         volumeSlider.value =
-          String(volume);
+          String(selectedVolume);
       }
 
       soundtrack.loop = true;
-      soundtrack.volume = volume;
+      soundtrack.volume = selectedVolume;
       soundtrack.muted = false;
       soundtrack.defaultMuted = false;
 
       try {
         await soundtrack.play();
 
+        /*
+          Do not show the sound-on icon until play()
+          has completed successfully.
+        */
+
         hideMessage();
         updateAudioButton();
+
+        console.log(
+          "PHRINUSOMYIS TV audio started:",
+          {
+            source: soundtrack.currentSrc,
+            paused: soundtrack.paused,
+            muted: soundtrack.muted,
+            volume: soundtrack.volume,
+            readyState: soundtrack.readyState,
+            networkState: soundtrack.networkState
+          }
+        );
 
         return true;
       } catch (error) {
         console.error(
-          "Audio play failed:",
-          error
+          "PHRINUSOMYIS TV audio failed:",
+          {
+            name: error.name,
+            message: error.message,
+            source: soundtrack.currentSrc,
+            mediaError:
+              soundtrack.error
+                ? soundtrack.error.code
+                : null
+          }
         );
 
-        if (
-          error.name === "NotAllowedError"
-        ) {
+        if (error.name === "NotAllowedError") {
           showMessage(
             "PRESS THE SPEAKER TO START BROADCAST AUDIO"
           );
@@ -2533,12 +2531,12 @@
           error.name === "NotSupportedError"
         ) {
           showMessage(
-            "AUDIO FORMAT NOT SUPPORTED — CHECK loveyou.mp3",
+            "NEW AUDIO FORMAT NOT SUPPORTED",
             0
           );
         } else {
           showMessage(
-            "AUDIO COULD NOT START — CHECK loveyou.mp3",
+            "AUDIO COULD NOT START — CHECK THE NEW MP3 FILE",
             0
           );
         }
@@ -2556,21 +2554,30 @@
 
         if (programmeActive) {
           if (video.paused) {
-            let volume =
+            let selectedVolume =
               Number(volumeSlider.value);
 
-            if (volume <= 0) {
-              volume = CONFIG.songVolume;
+            if (selectedVolume <= 0) {
+              selectedVolume =
+                CONFIG.songVolume;
+
               volumeSlider.value =
-                String(volume);
+                String(selectedVolume);
             }
 
-            video.volume = volume;
+            video.volume =
+              selectedVolume;
+
             video.muted = false;
             video.defaultMuted = false;
 
-            await video.play()
-              .catch(() => {});
+            try {
+              await video.play();
+            } catch (error) {
+              showMessage(
+                "PROGRAMME AUDIO COULD NOT START"
+              );
+            }
           } else {
             video.muted =
               !video.muted;
@@ -2592,10 +2599,18 @@
           return;
         }
 
+        /*
+          First speaker click starts the soundtrack.
+        */
+
         if (soundtrack.paused) {
           await startBroadcastAudio();
           return;
         }
+
+        /*
+          Once playing, speaker toggles mute.
+        */
 
         soundtrack.muted =
           !soundtrack.muted;
@@ -2618,7 +2633,7 @@
     async function handleVolume(event) {
       event.stopPropagation();
 
-      const volume =
+      const selectedVolume =
         Math.max(
           0,
           Math.min(
@@ -2628,17 +2643,23 @@
         );
 
       if (programmeActive) {
-        video.volume = volume;
+        video.volume =
+          selectedVolume;
 
-        if (volume === 0) {
+        if (selectedVolume === 0) {
           video.muted = true;
         } else {
           video.muted = false;
           video.defaultMuted = false;
 
           if (video.paused) {
-            await video.play()
-              .catch(() => {});
+            try {
+              await video.play();
+            } catch (error) {
+              showMessage(
+                "PROGRAMME AUDIO COULD NOT START"
+              );
+            }
           }
         }
 
@@ -2647,13 +2668,21 @@
         return;
       }
 
-      soundtrack.volume = volume;
+      soundtrack.volume =
+        selectedVolume;
 
-      if (volume === 0) {
+      if (selectedVolume === 0) {
         soundtrack.muted = true;
         updateAudioButton();
         return;
       }
+
+      /*
+        Moving the TV slider above zero:
+        1. removes mute;
+        2. applies the chosen volume;
+        3. starts the soundtrack.
+      */
 
       soundtrack.muted = false;
       soundtrack.defaultMuted = false;
@@ -2661,7 +2690,13 @@
       if (soundtrack.paused) {
         try {
           await soundtrack.play();
+
           hideMessage();
+
+          console.log(
+            "Audio started through volume control:",
+            soundtrack.currentSrc
+          );
         } catch (error) {
           console.error(
             "Volume could not start audio:",
@@ -2688,11 +2723,108 @@
     );
 
     soundtrack.addEventListener(
-      "play",
+      "loadstart",
+      () => {
+        console.log(
+          "Loading new TV audio:",
+          AUDIO_FILE
+        );
+      }
+    );
+
+    soundtrack.addEventListener(
+      "loadedmetadata",
+      () => {
+        console.log(
+          "Audio metadata loaded:",
+          {
+            source: soundtrack.currentSrc,
+            duration: soundtrack.duration
+          }
+        );
+      }
+    );
+
+    soundtrack.addEventListener(
+      "canplay",
+      () => {
+        console.log(
+          "New audio can play:",
+          soundtrack.currentSrc
+        );
+      }
+    );
+
+    soundtrack.addEventListener(
+      "playing",
       () => {
         hideMessage();
         updateAudioButton();
+
+        console.log(
+          "PLAYING EVENT CONFIRMED",
+          {
+            source: soundtrack.currentSrc,
+            currentTime: soundtrack.currentTime,
+            volume: soundtrack.volume,
+            muted: soundtrack.muted
+          }
+        );
       }
+    );
+
+    soundtrack.addEventListener(
+      "waiting",
+      () => {
+        showMessage(
+          "AUDIO IS BUFFERING"
+        );
+      }
+    );
+
+    soundtrack.addEventListener(
+      "stalled",
+      () => {
+        showMessage(
+          "AUDIO STALLED — CHECK THE NEW MP3 FILE",
+          0
+        );
+      }
+    );
+
+    soundtrack.addEventListener(
+      "error",
+      () => {
+        const audioError =
+          getAudioErrorMessage();
+
+        showMessage(
+          audioError,
+          0
+        );
+
+        console.error(
+          "PHRINUSOMYIS TV media error:",
+          {
+            code:
+              soundtrack.error
+                ? soundtrack.error.code
+                : null,
+            message:
+              soundtrack.error
+                ? soundtrack.error.message
+                : "",
+            source: soundtrack.currentSrc
+          }
+        );
+
+        updateAudioButton();
+      }
+    );
+
+    soundtrack.addEventListener(
+      "play",
+      updateAudioButton
     );
 
     soundtrack.addEventListener(
@@ -2765,6 +2897,10 @@
       "load",
       () => {
         createParticles();
+
+        /*
+          Load the new MP3 but do not autoplay.
+        */
 
         soundtrack.load();
 
