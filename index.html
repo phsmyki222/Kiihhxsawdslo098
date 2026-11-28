@@ -6,118 +6,926 @@
 <meta name="theme-color" content="#050507">
 <meta name="description" content="PHRINUSOMYIS TV — international sports broadcasting.">
 <title>PHRINUSOMYIS TV</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+
 <style>
-:root{--black:#050507;--red:#a20d19;--hot:#ed2638;--silver:#e4e5e9;--gold:#c9a646}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{width:100%;height:100%;overflow:hidden;background:var(--black);color:#fff;font-family:Inter,Arial,sans-serif}
-button,input{font:inherit}button{color:inherit}
-#tv{position:relative;width:100%;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 48%,#241116 0%,#100b10 36%,#050507 78%)}
-#world{position:absolute;inset:-15%;z-index:0;overflow:hidden;perspective:1200px;transform-style:preserve-3d;animation:worldDrift 28s ease-in-out infinite alternate}
-@keyframes worldDrift{to{transform:scale(1.13) translate3d(-1%,1%,0) rotateX(2deg)}}
-.world-light{position:absolute;width:min(90vw,1000px);aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(135,13,28,.22),rgba(82,8,20,.08) 35%,transparent 70%);filter:blur(30px);animation:lightPulse 8s ease-in-out infinite alternate}
-@keyframes lightPulse{to{opacity:1;transform:translate(-50%,-50%) scale(1.2)}}
-.grid{position:absolute;inset:0;opacity:.13;background-image:linear-gradient(rgba(210,190,190,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(210,190,190,.13) 1px,transparent 1px);background-size:65px 65px;transform:perspective(600px) rotateX(62deg) scale(1.8);transform-origin:center 75%;mask-image:linear-gradient(transparent,#000 35%,transparent 90%)}
-.horizon{position:absolute;left:-20%;right:-20%;top:50%;height:1px;background:linear-gradient(90deg,transparent,rgba(220,25,40,.8),transparent);box-shadow:0 0 35px rgba(220,25,40,.4)}
-.light-beam{position:absolute;width:30%;height:150%;top:-25%;left:-40%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent);filter:blur(12px);animation:beamTravel 13s linear infinite}
+:root{
+  --black:#050507;
+  --red:#a20d19;
+  --hot:#ed2638;
+  --silver:#e4e5e9;
+  --gold:#c9a646
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  -webkit-tap-highlight-color:transparent
+}
+
+html,body{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:var(--black);
+  color:#fff;
+  font-family:Inter,Arial,sans-serif
+}
+
+button,input{font:inherit}
+button{color:inherit}
+
+#tv{
+  position:relative;
+  width:100%;
+  height:100vh;
+  height:100svh;
+  overflow:hidden;
+  isolation:isolate;
+  background:radial-gradient(ellipse at 50% 48%,#241116 0%,#100b10 36%,#050507 78%)
+}
+
+#world{
+  position:absolute;
+  inset:-15%;
+  z-index:0;
+  overflow:hidden;
+  perspective:1200px;
+  transform-style:preserve-3d;
+  animation:worldDrift 28s ease-in-out infinite alternate
+}
+
+@keyframes worldDrift{
+  to{transform:scale(1.13) translate3d(-1%,1%,0) rotateX(2deg)}
+}
+
+.world-light{
+  position:absolute;
+  width:min(90vw,1000px);
+  aspect-ratio:1;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(135,13,28,.22),rgba(82,8,20,.08) 35%,transparent 70%);
+  filter:blur(30px);
+  animation:lightPulse 8s ease-in-out infinite alternate
+}
+
+@keyframes lightPulse{
+  to{opacity:1;transform:translate(-50%,-50%) scale(1.2)}
+}
+
+.grid{
+  position:absolute;
+  inset:0;
+  opacity:.13;
+  background-image:
+    linear-gradient(rgba(210,190,190,.13) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(210,190,190,.13) 1px,transparent 1px);
+  background-size:65px 65px;
+  transform:perspective(600px) rotateX(62deg) scale(1.8);
+  transform-origin:center 75%;
+  mask-image:linear-gradient(transparent,#000 35%,transparent 90%)
+}
+
+.horizon{
+  position:absolute;
+  left:-20%;
+  right:-20%;
+  top:50%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(220,25,40,.8),transparent);
+  box-shadow:0 0 35px rgba(220,25,40,.4)
+}
+
+.light-beam{
+  position:absolute;
+  width:30%;
+  height:150%;
+  top:-25%;
+  left:-40%;
+  transform:rotate(24deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent);
+  filter:blur(12px);
+  animation:beamTravel 13s linear infinite
+}
+
 @keyframes beamTravel{to{left:140%}}
-.clock-system{position:absolute;width:min(85vw,900px);aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid rgba(210,190,190,.16);border-radius:50%;opacity:.55;animation:clockRotate 65s linear infinite}
-.clock-system:before,.clock-system:after{content:"";position:absolute;border:1px solid rgba(210,190,190,.12);border-radius:50%}
-.clock-system:before{inset:8%}.clock-system:after{inset:19%}
-.clock-ticks{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(rgba(230,220,220,.6) 0deg .25deg,transparent .25deg 6deg);mask-image:radial-gradient(circle,transparent 67%,#000 67.2%,#000 68%,transparent 68.2%)}
-.clock-hand{position:absolute;width:50%;height:1px;left:50%;top:50%;transform-origin:left;background:linear-gradient(90deg,rgba(220,30,45,.9),transparent);animation:handRotate 12s linear infinite}
-@keyframes clockRotate{to{transform:translate(-50%,-50%) rotate(360deg)}}@keyframes handRotate{to{transform:rotate(360deg)}}
-.particle-layer{position:absolute;inset:0;overflow:hidden}.particle{position:absolute;width:2px;height:2px;border-radius:50%;background:#e5d6d6;box-shadow:0 0 9px rgba(255,255,255,.7);opacity:0;animation:particleFloat var(--duration) linear infinite;animation-delay:var(--delay)}
-@keyframes particleFloat{0%{transform:translate3d(0,35px,0) scale(.5);opacity:0}15%{opacity:.7}85%{opacity:.3}100%{transform:translate3d(var(--drift),-100vh,0) scale(1.5);opacity:0}}
-#camera{position:absolute;inset:0;z-index:3;display:grid;place-items:center;perspective:1200px;transform-style:preserve-3d}
-#camera-rig{position:relative;width:100%;height:100%;display:grid;place-items:center;transform-style:preserve-3d;transition:transform 1.8s cubic-bezier(.2,.7,.1,1)}
-#composition{width:min(96vw,1350px);text-align:center}
-#eyebrow{font-size:clamp(8px,1.2vw,12px);font-weight:600;letter-spacing:.45em;text-transform:uppercase;color:#c3b8b8;opacity:0;transform:translateY(15px);transition:all 1s ease}
-#eyebrow.show{opacity:1;transform:translateY(0)}
-#letters{display:flex;align-items:center;justify-content:center;white-space:nowrap;perspective:1200px;transform-style:preserve-3d}
-.letter{position:relative;display:inline-block;font-family:"Barlow Condensed",Impact,sans-serif;font-size:clamp(26px,8.1vw,116px);line-height:1;font-weight:900;letter-spacing:-.035em;color:transparent;background:linear-gradient(180deg,#fff 0%,#c7c9d0 20%,#f6f6f8 35%,#747781 52%,#e5e5e9 67%,#555861 85%,#f7f7f7 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 12px 12px rgba(0,0,0,.8));opacity:0;transform-style:preserve-3d}
-.letter:after{content:attr(data-letter);position:absolute;left:0;top:0;z-index:-1;color:#620811;transform:translate3d(5px,7px,-10px);opacity:.9}
+
+.clock-system{
+  position:absolute;
+  width:min(85vw,900px);
+  aspect-ratio:1;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  border:1px solid rgba(210,190,190,.16);
+  border-radius:50%;
+  opacity:.55;
+  animation:clockRotate 65s linear infinite
+}
+
+.clock-system:before,.clock-system:after{
+  content:"";
+  position:absolute;
+  border:1px solid rgba(210,190,190,.12);
+  border-radius:50%
+}
+
+.clock-system:before{inset:8%}
+.clock-system:after{inset:19%}
+
+.clock-ticks{
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background:repeating-conic-gradient(rgba(230,220,220,.6) 0deg .25deg,transparent .25deg 6deg);
+  mask-image:radial-gradient(circle,transparent 67%,#000 67.2%,#000 68%,transparent 68.2%)
+}
+
+.clock-hand{
+  position:absolute;
+  width:50%;
+  height:1px;
+  left:50%;
+  top:50%;
+  transform-origin:left;
+  background:linear-gradient(90deg,rgba(220,30,45,.9),transparent);
+  animation:handRotate 12s linear infinite
+}
+
+@keyframes clockRotate{
+  to{transform:translate(-50%,-50%) rotate(360deg)}
+}
+
+@keyframes handRotate{to{transform:rotate(360deg)}}
+
+.particle-layer{
+  position:absolute;
+  inset:0;
+  overflow:hidden
+}
+
+.particle{
+  position:absolute;
+  width:2px;
+  height:2px;
+  border-radius:50%;
+  background:#e5d6d6;
+  box-shadow:0 0 9px rgba(255,255,255,.7);
+  opacity:0;
+  animation:particleFloat var(--duration) linear infinite;
+  animation-delay:var(--delay)
+}
+
+@keyframes particleFloat{
+  0%{transform:translate3d(0,35px,0) scale(.5);opacity:0}
+  15%{opacity:.7}
+  85%{opacity:.3}
+  100%{transform:translate3d(var(--drift),-100vh,0) scale(1.5);opacity:0}
+}
+
+#camera{
+  position:absolute;
+  inset:0;
+  z-index:3;
+  display:grid;
+  place-items:center;
+  perspective:1200px;
+  transform-style:preserve-3d
+}
+
+#camera-rig{
+  position:relative;
+  width:100%;
+  height:100%;
+  display:grid;
+  place-items:center;
+  transform-style:preserve-3d;
+  transition:transform 1.8s cubic-bezier(.2,.7,.1,1)
+}
+
+#composition{
+  width:min(96vw,1350px);
+  text-align:center
+}
+
+#eyebrow{
+  font-size:clamp(8px,1.2vw,12px);
+  font-weight:600;
+  letter-spacing:.45em;
+  text-transform:uppercase;
+  color:#c3b8b8;
+  opacity:0;
+  transform:translateY(15px);
+  transition:all 1s ease
+}
+
+#eyebrow.show{
+  opacity:1;
+  transform:translateY(0)
+}
+
+#letters{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  white-space:nowrap;
+  perspective:1200px;
+  transform-style:preserve-3d
+}
+
+.letter{
+  position:relative;
+  display:inline-block;
+  font-family:"Barlow Condensed",Impact,sans-serif;
+  font-size:clamp(26px,8.1vw,116px);
+  line-height:1;
+  font-weight:900;
+  letter-spacing:-.035em;
+  color:transparent;
+  background:linear-gradient(180deg,#fff 0%,#c7c9d0 20%,#f6f6f8 35%,#747781 52%,#e5e5e9 67%,#555861 85%,#f7f7f7 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  filter:drop-shadow(0 12px 12px rgba(0,0,0,.8));
+  opacity:0;
+  transform-style:preserve-3d
+}
+
+.letter:after{
+  content:attr(data-letter);
+  position:absolute;
+  left:0;
+  top:0;
+  z-index:-1;
+  color:#620811;
+  transform:translate3d(5px,7px,-10px);
+  opacity:.9
+}
+
 .letter-space{width:clamp(9px,2.5vw,34px)}
-#letters.assemble .letter{animation:letterArrival 1.45s cubic-bezier(.15,.8,.18,1) forwards;animation-delay:var(--delay)}
-@keyframes letterArrival{0%{opacity:0;transform:translate3d(var(--x),var(--y),-900px) rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz)) scale(.35);filter:blur(15px) brightness(2)}65%{opacity:1;filter:blur(0) brightness(1.8)}78%{transform:translate3d(0,-10px,45px) rotateX(0) rotateY(0) rotateZ(0) scale(1.08)}100%{opacity:1;transform:translate3d(0,0,0) rotateX(0) rotateY(0) rotateZ(0) scale(1);filter:none}}
-#letters.complete{animation:wordBreath 6s ease-in-out infinite}@keyframes wordBreath{50%{transform:translateZ(28px) scale(1.018)}}
-#brand-rule{width:0;height:1px;margin:25px auto 19px;background:linear-gradient(90deg,transparent,#d5d5d9,#8d111e,transparent);box-shadow:0 0 15px rgba(200,30,45,.6);transition:width 1.5s ease}#brand-rule.show{width:min(58%,650px)}
-#subtitle{margin-top:15px;color:#e1d7d8;font-size:clamp(8px,1.3vw,14px);font-weight:400;letter-spacing:.32em;text-transform:uppercase;opacity:0;transform:translateY(18px);transition:all 1s ease}#subtitle.show{opacity:1;transform:translateY(0)}
-#story{position:absolute;inset:0;z-index:8;display:grid;place-items:center;padding:30px;opacity:0;visibility:hidden;background:radial-gradient(ellipse at center,rgba(75,8,17,.32),transparent 65%);transition:opacity 1s ease,visibility 1s ease}
-#story.active{opacity:1;visibility:visible}.story-content{width:min(90vw,1000px);text-align:center;opacity:0;transform:translateY(35px) scale(.94);transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity 1.2s ease}
-#story.active .story-content{opacity:1;transform:translateY(0) scale(1)}
-.story-kicker{margin-bottom:27px;color:#df3442;font-size:clamp(8px,1.1vw,12px);font-weight:700;letter-spacing:.48em;text-transform:uppercase}
-.story-title{font-family:"Barlow Condensed",Impact,sans-serif;font-size:clamp(43px,9vw,112px);font-weight:900;line-height:.95;letter-spacing:.025em;text-transform:uppercase;color:transparent;background:linear-gradient(180deg,#fff 0%,#d0d0d5 35%,#747781 65%,#fff 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 12px 18px rgba(0,0,0,.65))}
-.story-line{width:90px;height:2px;margin:30px auto;background:linear-gradient(90deg,transparent,#d91b2b,transparent)}
-.story-description{max-width:780px;margin:27px auto 0;color:#d2cbd0;font-size:clamp(12px,1.6vw,17px);font-weight:300;line-height:2;letter-spacing:.07em}
-.story-footer{color:#b5a9a9;font-size:9px;letter-spacing:.35em;text-transform:uppercase}
-#coming-soon{position:absolute;inset:0;z-index:9;display:grid;place-items:center;overflow:hidden;opacity:0;visibility:hidden;background:radial-gradient(ellipse at 50% 55%,#420810 0%,#160609 38%,#050507 78%);transition:opacity 1.2s ease,visibility 1.2s ease}
-#coming-soon.active{opacity:1;visibility:visible}.coming-ring{position:absolute;width:min(85vw,850px);aspect-ratio:1;border:1px solid rgba(238,40,60,.24);border-radius:50%;animation:comingRotate 30s linear infinite}
-.coming-ring:before,.coming-ring:after{content:"";position:absolute;border:1px solid rgba(238,40,60,.17);border-radius:50%}.coming-ring:before{inset:10%}.coming-ring:after{inset:22%}
+
+#letters.assemble .letter{
+  animation:letterArrival 1.45s cubic-bezier(.15,.8,.18,1) forwards;
+  animation-delay:var(--delay)
+}
+
+@keyframes letterArrival{
+  0%{
+    opacity:0;
+    transform:translate3d(var(--x),var(--y),-900px) rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz)) scale(.35);
+    filter:blur(15px) brightness(2)
+  }
+  65%{opacity:1;filter:blur(0) brightness(1.8)}
+  78%{transform:translate3d(0,-10px,45px) rotateX(0) rotateY(0) rotateZ(0) scale(1.08)}
+  100%{
+    opacity:1;
+    transform:translate3d(0,0,0) rotateX(0) rotateY(0) rotateZ(0) scale(1);
+    filter:none
+  }
+}
+
+#letters.complete{animation:wordBreath 6s ease-in-out infinite}
+
+@keyframes wordBreath{
+  50%{transform:translateZ(28px) scale(1.018)}
+}
+
+#brand-rule{
+  width:0;
+  height:1px;
+  margin:25px auto 19px;
+  background:linear-gradient(90deg,transparent,#d5d5d9,#8d111e,transparent);
+  box-shadow:0 0 15px rgba(200,30,45,.6);
+  transition:width 1.5s ease
+}
+
+#brand-rule.show{width:min(58%,650px)}
+
+#subtitle{
+  margin-top:15px;
+  color:#e1d7d8;
+  font-size:clamp(8px,1.3vw,14px);
+  font-weight:400;
+  letter-spacing:.32em;
+  text-transform:uppercase;
+  opacity:0;
+  transform:translateY(18px);
+  transition:all 1s ease
+}
+
+#subtitle.show{
+  opacity:1;
+  transform:translateY(0)
+}
+
+#story{
+  position:absolute;
+  inset:0;
+  z-index:8;
+  display:grid;
+  place-items:center;
+  padding:30px;
+  opacity:0;
+  visibility:hidden;
+  background:radial-gradient(ellipse at center,rgba(75,8,17,.32),transparent 65%);
+  transition:opacity 1s ease,visibility 1s ease
+}
+
+#story.active{
+  opacity:1;
+  visibility:visible
+}
+
+.story-content{
+  width:min(90vw,1000px);
+  text-align:center;
+  opacity:0;
+  transform:translateY(35px) scale(.94);
+  transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity 1.2s ease
+}
+
+#story.active .story-content{
+  opacity:1;
+  transform:translateY(0) scale(1)
+}
+
+.story-kicker{
+  margin-bottom:27px;
+  color:#df3442;
+  font-size:clamp(8px,1.1vw,12px);
+  font-weight:700;
+  letter-spacing:.48em;
+  text-transform:uppercase
+}
+
+.story-title{
+  font-family:"Barlow Condensed",Impact,sans-serif;
+  font-size:clamp(43px,9vw,112px);
+  font-weight:900;
+  line-height:.95;
+  letter-spacing:.025em;
+  text-transform:uppercase;
+  color:transparent;
+  background:linear-gradient(180deg,#fff 0%,#d0d0d5 35%,#747781 65%,#fff 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  filter:drop-shadow(0 12px 18px rgba(0,0,0,.65))
+}
+
+.story-line{
+  width:90px;
+  height:2px;
+  margin:30px auto;
+  background:linear-gradient(90deg,transparent,#d91b2b,transparent)
+}
+
+.story-description{
+  max-width:780px;
+  margin:27px auto 0;
+  color:#d2cbd0;
+  font-size:clamp(12px,1.6vw,17px);
+  font-weight:300;
+  line-height:2;
+  letter-spacing:.07em
+}
+
+.story-footer{
+  color:#b5a9a9;
+  font-size:9px;
+  letter-spacing:.35em;
+  text-transform:uppercase
+}
+
+#coming-soon{
+  position:absolute;
+  inset:0;
+  z-index:9;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  opacity:0;
+  visibility:hidden;
+  background:radial-gradient(ellipse at 50% 55%,#420810 0%,#160609 38%,#050507 78%);
+  transition:opacity 1.2s ease,visibility 1.2s ease
+}
+
+#coming-soon.active{
+  opacity:1;
+  visibility:visible
+}
+
+.coming-ring{
+  position:absolute;
+  width:min(85vw,850px);
+  aspect-ratio:1;
+  border:1px solid rgba(238,40,60,.24);
+  border-radius:50%;
+  animation:comingRotate 30s linear infinite
+}
+
+.coming-ring:before,.coming-ring:after{
+  content:"";
+  position:absolute;
+  border:1px solid rgba(238,40,60,.17);
+  border-radius:50%
+}
+
+.coming-ring:before{inset:10%}
+.coming-ring:after{inset:22%}
+
 @keyframes comingRotate{to{transform:rotate(360deg)}}
-.coming-content{position:relative;text-align:center;opacity:0;transform:scale(1.25);transition:opacity 1.5s ease,transform 1.5s cubic-bezier(.2,.8,.2,1)}
-#coming-soon.active .coming-content{opacity:1;transform:scale(1)}
-.coming-kicker{margin-bottom:30px;color:#d9b5b8;font-size:10px;letter-spacing:.6em;text-transform:uppercase}
-.coming-title{font-family:"Barlow Condensed",Impact,sans-serif;font-size:clamp(58px,13vw,155px);line-height:.9;font-weight:900;letter-spacing:.04em;color:transparent;background:linear-gradient(180deg,#ffb0b5 0%,#f3293b 25%,#a20d19 55%,#4b050d 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 14px 25px rgba(0,0,0,.8))}
-.coming-subtitle{margin-top:35px;color:#e9d6d7;font-size:clamp(9px,1.4vw,14px);letter-spacing:.4em;text-transform:uppercase}
-#video-stage{position:absolute;inset:0;z-index:12;background:#000;opacity:0;visibility:hidden;transition:opacity 1s ease,visibility 1s ease}
-#video-stage.active{opacity:1;visibility:visible}#programme-video{width:100%;height:100%;object-fit:contain;background:#000}
-#video-bug{position:absolute;right:28px;top:24px;z-index:14;color:rgba(255,255,255,.82);font-size:11px;font-weight:800;letter-spacing:.2em;text-shadow:0 2px 8px #000;pointer-events:none}
-#video-caption{position:absolute;left:28px;bottom:80px;z-index:14;color:#fff;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 2px 8px #000;pointer-events:none}
-#network-mark,#utc,#bottom-mark{position:absolute;z-index:15;pointer-events:none}
-#network-mark{top:27px;left:30px;color:rgba(255,255,255,.72);font-size:10px;font-weight:800;letter-spacing:.23em;opacity:0;transition:opacity .8s ease}#network-mark.visible{opacity:1}
-#utc{top:27px;right:30px;color:rgba(255,255,255,.55);font-size:10px;letter-spacing:.15em;font-variant-numeric:tabular-nums}
-#bottom-mark{left:30px;bottom:26px;color:rgba(255,255,255,.38);font-size:9px;letter-spacing:.24em}
-#upcoming-ticker{position:absolute;z-index:30;left:50%;bottom:18px;width:min(760px,calc(100% - 340px));min-height:44px;display:flex;align-items:center;gap:13px;overflow:hidden;padding-right:16px;background:linear-gradient(90deg,rgba(8,8,11,.96),rgba(24,8,12,.9));border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 28px rgba(0,0,0,.65);backdrop-filter:blur(12px);opacity:0;visibility:hidden;transform:translate(-50%,12px);transition:opacity .5s ease,visibility .5s ease,transform .5s ease}
-#upcoming-ticker.visible{opacity:1;visibility:visible;transform:translate(-50%,0)}
-.ticker-label{align-self:stretch;display:flex;align-items:center;padding:0 17px;background:linear-gradient(135deg,#be1423,#720812);font-family:"Barlow Condensed",Impact,sans-serif;font-size:12px;font-weight:800;letter-spacing:.18em;white-space:nowrap}
-.ticker-programme{min-width:0;overflow:hidden;font-family:"Barlow Condensed",Impact,sans-serif;font-size:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-overflow:ellipsis;white-space:nowrap}
-.ticker-time{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.12em;white-space:nowrap}.ticker-countdown{margin-left:auto;color:rgba(255,255,255,.62);font-size:9px;font-weight:600;letter-spacing:.1em;white-space:nowrap}
-#guide-button{position:absolute;z-index:32;left:20px;bottom:20px;height:42px;padding:0 16px;border:1px solid rgba(255,255,255,.24);border-radius:24px;background:rgba(0,0,0,.68);font-size:10px;font-weight:800;letter-spacing:.14em;cursor:pointer;backdrop-filter:blur(8px)}
+
+.coming-content{
+  position:relative;
+  text-align:center;
+  opacity:0;
+  transform:scale(1.25);
+  transition:opacity 1.5s ease,transform 1.5s cubic-bezier(.2,.8,.2,1)
+}
+
+#coming-soon.active .coming-content{
+  opacity:1;
+  transform:scale(1)
+}
+
+.coming-kicker{
+  margin-bottom:30px;
+  color:#d9b5b8;
+  font-size:10px;
+  letter-spacing:.6em;
+  text-transform:uppercase
+}
+
+.coming-title{
+  font-family:"Barlow Condensed",Impact,sans-serif;
+  font-size:clamp(58px,13vw,155px);
+  line-height:.9;
+  font-weight:900;
+  letter-spacing:.04em;
+  color:transparent;
+  background:linear-gradient(180deg,#ffb0b5 0%,#f3293b 25%,#a20d19 55%,#4b050d 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  filter:drop-shadow(0 14px 25px rgba(0,0,0,.8))
+}
+
+.coming-subtitle{
+  margin-top:35px;
+  color:#e9d6d7;
+  font-size:clamp(9px,1.4vw,14px);
+  letter-spacing:.4em;
+  text-transform:uppercase
+}
+
+#video-stage{
+  position:absolute;
+  inset:0;
+  z-index:12;
+  background:#000;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity 1s ease,visibility 1s ease
+}
+
+#video-stage.active{
+  opacity:1;
+  visibility:visible
+}
+
+#programme-video{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  background:#000
+}
+
+#video-bug{
+  position:absolute;
+  right:28px;
+  top:24px;
+  z-index:14;
+  color:rgba(255,255,255,.82);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.2em;
+  text-shadow:0 2px 8px #000;
+  pointer-events:none
+}
+
+#video-caption{
+  position:absolute;
+  left:28px;
+  bottom:80px;
+  z-index:14;
+  color:#fff;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  text-shadow:0 2px 8px #000;
+  pointer-events:none
+}
+
+#network-mark,#utc,#bottom-mark{
+  position:absolute;
+  z-index:15;
+  pointer-events:none
+}
+
+#network-mark{
+  top:27px;
+  left:30px;
+  color:rgba(255,255,255,.72);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.23em;
+  opacity:0;
+  transition:opacity .8s ease
+}
+
+#network-mark.visible{opacity:1}
+
+#utc{
+  top:27px;
+  right:30px;
+  color:rgba(255,255,255,.55);
+  font-size:10px;
+  letter-spacing:.15em;
+  font-variant-numeric:tabular-nums
+}
+
+#bottom-mark{
+  left:30px;
+  bottom:26px;
+  color:rgba(255,255,255,.38);
+  font-size:9px;
+  letter-spacing:.24em
+}
+
+#upcoming-ticker{
+  position:absolute;
+  z-index:30;
+  left:50%;
+  bottom:18px;
+  width:min(760px,calc(100% - 340px));
+  min-height:44px;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  overflow:hidden;
+  padding-right:16px;
+  background:linear-gradient(90deg,rgba(8,8,11,.96),rgba(24,8,12,.9));
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 8px 28px rgba(0,0,0,.65);
+  backdrop-filter:blur(12px);
+  opacity:0;
+  visibility:hidden;
+  transform:translate(-50%,12px);
+  transition:opacity .5s ease,visibility .5s ease,transform .5s ease
+}
+
+#upcoming-ticker.visible{
+  opacity:1;
+  visibility:visible;
+  transform:translate(-50%,0)
+}
+
+.ticker-label{
+  align-self:stretch;
+  display:flex;
+  align-items:center;
+  padding:0 17px;
+  background:linear-gradient(135deg,#be1423,#720812);
+  font-family:"Barlow Condensed",Impact,sans-serif;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.18em;
+  white-space:nowrap
+}
+
+.ticker-programme{
+  min-width:0;
+  overflow:hidden;
+  font-family:"Barlow Condensed",Impact,sans-serif;
+  font-size:16px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  text-overflow:ellipsis;
+  white-space:nowrap
+}
+
+.ticker-time{
+  color:var(--gold);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.12em;
+  white-space:nowrap
+}
+
+.ticker-countdown{
+  margin-left:auto;
+  color:rgba(255,255,255,.62);
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:.1em;
+  white-space:nowrap
+}
+
+#guide-button{
+  position:absolute;
+  z-index:32;
+  left:20px;
+  bottom:20px;
+  height:42px;
+  padding:0 16px;
+  border:1px solid rgba(255,255,255,.24);
+  border-radius:24px;
+  background:rgba(0,0,0,.68);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.14em;
+  cursor:pointer;
+  backdrop-filter:blur(8px)
+}
+
 #guide-button:hover{background:rgba(162,13,25,.82)}
-#guide-panel{position:absolute;z-index:45;top:0;right:0;bottom:0;width:min(430px,100%);overflow-y:auto;padding:26px;background:rgba(5,5,7,.97);border-left:1px solid rgba(255,255,255,.13);backdrop-filter:blur(18px);transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+
+#guide-panel{
+  position:absolute;
+  z-index:45;
+  top:0;
+  right:0;
+  bottom:0;
+  width:min(430px,100%);
+  overflow-y:auto;
+  padding:26px;
+  background:rgba(5,5,7,.97);
+  border-left:1px solid rgba(255,255,255,.13);
+  backdrop-filter:blur(18px);
+  transform:translateX(105%);
+  transition:transform .45s cubic-bezier(.2,.8,.2,1)
+}
+
 #guide-panel.open{transform:translateX(0)}
-.guide-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}.guide-title{font-family:"Barlow Condensed",Impact,sans-serif;font-size:30px;font-weight:800;letter-spacing:.08em}
-#guide-close{width:38px;height:38px;border:1px solid rgba(255,255,255,.22);border-radius:50%;background:transparent;font-size:22px;cursor:pointer}
-.guide-timezone{margin-bottom:17px;color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.16em}
-.guide-item{display:grid;grid-template-columns:82px 1fr;gap:14px;padding:17px 0;border-top:1px solid rgba(255,255,255,.12)}
-.guide-item.now{padding-left:12px;border-left:3px solid var(--hot)}
-.guide-item time{color:rgba(255,255,255,.58);font-size:11px;line-height:1.5}
-.guide-item h3{font-family:"Barlow Condensed",Impact,sans-serif;font-size:19px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
-.guide-item p{margin-top:6px;color:rgba(255,255,255,.55);font-size:10px;line-height:1.6;letter-spacing:.05em}
-.guide-status{display:inline-block;margin-top:8px;color:var(--hot);font-size:8px;font-weight:800;letter-spacing:.18em}
-.guide-empty{color:rgba(255,255,255,.6);font-size:12px;line-height:1.8}
-#sound-controls{position:absolute;z-index:32;right:76px;bottom:20px;display:flex;align-items:center;gap:9px;padding:8px 11px;border:1px solid rgba(255,255,255,.2);border-radius:30px;background:rgba(0,0,0,.68);backdrop-filter:blur(8px)}
-#sound-button{width:24px;height:24px;display:grid;place-items:center;border:0;background:transparent;cursor:pointer}
-#sound-button svg,#fullscreen-button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#volume{width:82px;accent-color:var(--gold);cursor:pointer}
-#fullscreen-button{position:absolute;z-index:32;right:20px;bottom:20px;width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.24);border-radius:50%;background:rgba(0,0,0,.68);cursor:pointer;backdrop-filter:blur(8px)}
-#message{position:absolute;z-index:35;left:50%;bottom:80px;max-width:90%;padding:10px 16px;background:rgba(0,0,0,.86);border:1px solid rgba(180,30,45,.4);font-size:10px;line-height:1.5;letter-spacing:.08em;text-align:center;opacity:0;transform:translateX(-50%);transition:opacity .3s ease;pointer-events:none}
+
+.guide-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:26px
+}
+
+.guide-title{
+  font-family:"Barlow Condensed",Impact,sans-serif;
+  font-size:30px;
+  font-weight:800;
+  letter-spacing:.08em
+}
+
+#guide-close{
+  width:38px;
+  height:38px;
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:50%;
+  background:transparent;
+  font-size:22px;
+  cursor:pointer
+}
+
+.guide-timezone{
+  margin-bottom:17px;
+  color:var(--gold);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.16em
+}
+
+.guide-item{
+  display:grid;
+  grid-template-columns:82px 1fr;
+  gap:14px;
+  padding:17px 0;
+  border-top:1px solid rgba(255,255,255,.12)
+}
+
+.guide-item.now{
+  padding-left:12px;
+  border-left:3px solid var(--hot)
+}
+
+.guide-item time{
+  color:rgba(255,255,255,.58);
+  font-size:11px;
+  line-height:1.5
+}
+
+.guide-item h3{
+  font-family:"Barlow Condensed",Impact,sans-serif;
+  font-size:19px;
+  font-weight:700;
+  letter-spacing:.05em;
+  text-transform:uppercase
+}
+
+.guide-item p{
+  margin-top:6px;
+  color:rgba(255,255,255,.55);
+  font-size:10px;
+  line-height:1.6;
+  letter-spacing:.05em
+}
+
+.guide-status{
+  display:inline-block;
+  margin-top:8px;
+  color:var(--hot);
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:.18em
+}
+
+.guide-empty{
+  color:rgba(255,255,255,.6);
+  font-size:12px;
+  line-height:1.8
+}
+
+#sound-controls{
+  position:absolute;
+  z-index:32;
+  right:76px;
+  bottom:20px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:8px 11px;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:30px;
+  background:rgba(0,0,0,.68);
+  backdrop-filter:blur(8px)
+}
+
+#sound-button{
+  width:24px;
+  height:24px;
+  display:grid;
+  place-items:center;
+  border:0;
+  background:transparent;
+  cursor:pointer
+}
+
+#sound-button svg,#fullscreen-button svg{
+  width:18px;
+  height:18px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round
+}
+
+#volume{
+  width:82px;
+  accent-color:var(--gold);
+  cursor:pointer
+}
+
+#fullscreen-button{
+  position:absolute;
+  z-index:32;
+  right:20px;
+  bottom:20px;
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(255,255,255,.24);
+  border-radius:50%;
+  background:rgba(0,0,0,.68);
+  cursor:pointer;
+  backdrop-filter:blur(8px)
+}
+
+#message{
+  position:absolute;
+  z-index:35;
+  left:50%;
+  bottom:80px;
+  max-width:90%;
+  padding:10px 16px;
+  background:rgba(0,0,0,.86);
+  border:1px solid rgba(180,30,45,.4);
+  font-size:10px;
+  line-height:1.5;
+  letter-spacing:.08em;
+  text-align:center;
+  opacity:0;
+  transform:translateX(-50%);
+  transition:opacity .3s ease;
+  pointer-events:none
+}
+
 #message.show{opacity:1}
-#shade{position:absolute;inset:0;z-index:20;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.6) 100%)}
-#scan{position:absolute;inset:0;z-index:21;pointer-events:none;opacity:.055;background:repeating-linear-gradient(to bottom,transparent 0,transparent 3px,rgba(255,255,255,.15) 4px)}
-@media(max-width:850px){#upcoming-ticker{left:12px;right:12px;bottom:67px;width:auto;transform:translateY(12px)}#upcoming-ticker.visible{transform:translateY(0)}.ticker-time{display:none}#guide-button{left:12px;bottom:12px}#sound-controls{right:62px;bottom:12px}#fullscreen-button{right:12px;bottom:12px}}
-@media(max-width:540px){#network-mark{left:15px;top:16px;font-size:8px}#utc{right:15px;top:16px;font-size:8px}#bottom-mark{display:none}.ticker-label{padding:0 10px;font-size:9px}.ticker-programme{font-size:12px}.ticker-countdown{font-size:8px}#volume{width:52px}#video-bug{top:16px;right:15px;font-size:9px}#video-caption{left:15px;bottom:125px;font-size:8px}.story-description{line-height:1.7;letter-spacing:.03em}}
-@media(orientation:landscape) and (max-height:500px){.story-title{font-size:13vh}.story-description{margin-top:14px;line-height:1.5}.story-kicker{margin-bottom:11px}.story-line{margin:14px auto}.coming-title{font-size:18vh}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+#shade{
+  position:absolute;
+  inset:0;
+  z-index:20;
+  pointer-events:none;
+  background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.6) 100%)
+}
+
+#scan{
+  position:absolute;
+  inset:0;
+  z-index:21;
+  pointer-events:none;
+  opacity:.055;
+  background:repeating-linear-gradient(to bottom,transparent 0,transparent 3px,rgba(255,255,255,.15) 4px)
+}
+
+@media(max-width:850px){
+  #upcoming-ticker{
+    left:12px;
+    right:12px;
+    bottom:67px;
+    width:auto;
+    transform:translateY(12px)
+  }
+  #upcoming-ticker.visible{transform:translateY(0)}
+  .ticker-time{display:none}
+  #guide-button{left:12px;bottom:12px}
+  #sound-controls{right:62px;bottom:12px}
+  #fullscreen-button{right:12px;bottom:12px}
+}
+
+@media(max-width:540px){
+  #network-mark{left:15px;top:16px;font-size:8px}
+  #utc{right:15px;top:16px;font-size:8px}
+  #bottom-mark{display:none}
+  .ticker-label{padding:0 10px;font-size:9px}
+  .ticker-programme{font-size:12px}
+  .ticker-countdown{font-size:8px}
+  #volume{width:52px}
+  #video-bug{top:16px;right:15px;font-size:9px}
+  #video-caption{left:15px;bottom:125px;font-size:8px}
+  .story-description{line-height:1.7;letter-spacing:.03em}
+}
+
+@media(orientation:landscape) and (max-height:500px){
+  .story-title{font-size:13vh}
+  .story-description{margin-top:14px;line-height:1.5}
+  .story-kicker{margin-bottom:11px}
+  .story-line{margin:14px auto}
+  .coming-title{font-size:18vh}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important
+  }
+}
 </style>
 </head>
+
 <body>
 <main id="tv">
+
   <div id="world">
-    <div class="world-light"></div><div class="grid"></div><div class="horizon"></div><div class="light-beam"></div>
-    <div class="clock-system"><div class="clock-ticks"></div><div class="clock-hand"></div></div>
+    <div class="world-light"></div>
+    <div class="grid"></div>
+    <div class="horizon"></div>
+    <div class="light-beam"></div>
+
+    <div class="clock-system">
+      <div class="clock-ticks"></div>
+      <div class="clock-hand"></div>
+    </div>
+
     <div class="particle-layer" id="particles"></div>
   </div>
 
-  <div id="camera"><div id="camera-rig"><div id="composition">
-    <div id="eyebrow">AN INTERNATIONAL SPORTS ORGANISATION</div>
-    <div id="letters"></div><div id="brand-rule"></div>
-    <div id="subtitle">COMMANDING THE WORLD STAGE</div>
-  </div></div></div>
+  <div id="camera">
+    <div id="camera-rig">
+      <div id="composition">
+        <div id="eyebrow">AN INTERNATIONAL SPORTS ORGANISATION</div>
+        <div id="letters"></div>
+        <div id="brand-rule"></div>
+        <div id="subtitle">COMMANDING THE WORLD STAGE</div>
+      </div>
+    </div>
+  </div>
 
   <section id="story">
     <div class="story-content">
@@ -139,7 +947,13 @@ button,input{font:inherit}button{color:inherit}
   </section>
 
   <section id="video-stage">
-    <video id="programme-video" playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate"></video>
+    <video
+      id="programme-video"
+      playsinline
+      preload="auto"
+      disablepictureinpicture
+      controlslist="nodownload noplaybackrate">
+    </video>
     <div id="video-bug">PHRINUSOMYIS TV</div>
     <div id="video-caption"></div>
   </section>
@@ -156,39 +970,76 @@ button,input{font:inherit}button{color:inherit}
     <div class="ticker-countdown" id="ticker-countdown"></div>
   </div>
 
-  <button id="guide-button" type="button" aria-controls="guide-panel" aria-expanded="false">TV GUIDE</button>
+  <button
+    id="guide-button"
+    type="button"
+    aria-controls="guide-panel"
+    aria-expanded="false">
+    TV GUIDE
+  </button>
+
   <aside id="guide-panel" aria-label="PHRINUSOMYIS TV programme guide">
-    <div class="guide-header"><h2 class="guide-title">PROGRAMME GUIDE</h2><button id="guide-close" type="button" aria-label="Close programme guide">×</button></div>
+    <div class="guide-header">
+      <h2 class="guide-title">PROGRAMME GUIDE</h2>
+      <button id="guide-close" type="button" aria-label="Close programme guide">×</button>
+    </div>
+
     <div class="guide-timezone">ALL TIMES SHOWN IN UTC</div>
     <div id="guide-list"></div>
   </aside>
 
   <div id="sound-controls" aria-label="Broadcast sound controls">
     <button id="sound-button" type="button" aria-label="Mute or unmute broadcast">
-      <svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4z"></path><path d="M17 9l5 6m0-6l-5 6"></path></svg>
+      <svg viewBox="0 0 24 24">
+        <path d="M4 10v4h4l5 4V6l-5 4H4z"></path>
+        <path d="M17 9l5 6m0-6l-5 6"></path>
+      </svg>
     </button>
-    <input id="volume" type="range" min="0" max="1" step="0.01" value="0.85" aria-label="Broadcast volume">
+
+    <input
+      id="volume"
+      type="range"
+      min="0"
+      max="1"
+      step="0.01"
+      value="0.85"
+      aria-label="Broadcast volume">
   </div>
+
   <button id="fullscreen-button" type="button" aria-label="Enter fullscreen">
-    <svg viewBox="0 0 24 24"><path d="M8 3H3v5"></path><path d="M16 3h5v5"></path><path d="M3 16v5h5"></path><path d="M21 16v5h-5"></path></svg>
+    <svg viewBox="0 0 24 24">
+      <path d="M8 3H3v5"></path>
+      <path d="M16 3h5v5"></path>
+      <path d="M3 16v5h5"></path>
+      <path d="M21 16v5h-5"></path>
+    </svg>
   </button>
-  <div id="shade"></div><div id="scan"></div>
+
+  <div id="shade"></div>
+  <div id="scan"></div>
+
 </main>
 
 <script>
 /* =========================================================
-   CONFIGURATION — EDIT THESE VALUES BEFORE PUBLISHING
+   PHRINUSOMYIS TV CONFIGURATION
 
-   - Upload your original song to your website or media host.
-   - Paste its direct MP3 URL into songURL.
-   - Paste direct MP4/WebM or HLS .m3u8 programme URLs.
-   - Set enabled:true for programmes you want scheduled.
-   - Use ISO timestamps in UTC, ending in Z.
+   SOUNDTRACK:
+   Your original song is hosted at /loveyou.mp3
+
+   VIDEO:
+   Add direct MP4, WebM or HLS .m3u8 video URLs.
+
+   SCHEDULE:
+   Use UTC timestamps ending in Z.
+   Set enabled:true when a programme is ready.
    ========================================================= */
+
 const CONFIG = {
-  songURL: "PASTE_YOUR_ORIGINAL_SONG_URL_HERE",
+  songURL: "/loveyou.mp3",
   songVolume: 0.85,
   presentationRepeat: true,
+
   schedule: [
     {
       title: "PHRINUSOMYIS OPENING NIGHT",
@@ -198,6 +1049,7 @@ const CONFIG = {
       end: "2026-12-01T19:30:00Z",
       enabled: false
     },
+
     {
       title: "VIKQUATHEL",
       description: "Flagship international competition coverage.",
@@ -206,6 +1058,7 @@ const CONFIG = {
       end: "2026-12-01T21:00:00Z",
       enabled: false
     },
+
     {
       title: "INFLECTION SPORTS",
       description: "Analysis of the moments that changed the game.",
@@ -217,116 +1070,957 @@ const CONFIG = {
   ]
 };
 
+
+/* =========================================================
+   PRESENTATION CONTENT
+   ========================================================= */
+
 const PRESENTATION = [
   {
     kicker:"THE INTERNATIONAL SPORTS ORGANISATION",
     title:"PHRINUSOMYIS",
     description:"PHRINUSOMYIS is an international sports organisation bringing original sports identities, sporting events, media and broadcasting together under one global vision.",
     footer:"COMMANDING THE WORLD STAGE",
-    duration:11000,camera:"push"
+    duration:11000,
+    camera:"push"
   },
+
   {
     kicker:"ORIGINAL SPORTS IDENTITY AND FORMATS",
     title:"ZEAVIQ SPORTS",
     description:"ZEAVIQ SPORTS is the creative foundation for distinctive sporting concepts, original formats and new ways to present sporting experiences.",
     footer:"ORIGINAL SPORTS IDENTITIES AND FORMATS",
-    duration:12000,camera:"left"
+    duration:12000,
+    camera:"left"
   },
+
   {
     kicker:"A FLAGSHIP SPORTING EVENT",
     title:"VIKQUATHEL",
     description:"VIKQUATHEL is a flagship sporting event created to bring the organisation's sporting vision to life through an international competition experience.",
     footer:"A FLAGSHIP EVENT OF PHRINUSOMYIS",
-    duration:12000,camera:"right"
+    duration:12000,
+    camera:"right"
   },
+
   {
     kicker:"THE WEEKLY ALL-SPORTS PUBLICATION",
     title:"INFLECTION SPORTS",
     description:"INFLECTION SPORTS examines the week's important sporting events, explains what happened and why it matters, and identifies the moments that changed the game.",
     footer:"THE MOMENTS THAT CHANGE THE GAME",
-    duration:13000,camera:"push"
+    duration:13000,
+    camera:"push"
   },
+
   {
     kicker:"THE BROADCASTING PLATFORM",
     title:"PHRINUSOMYIS TV",
     description:"PHRINUSOMYIS TV presents sporting coverage, competitions, sports reporting, original programmes, documentaries and replays.",
     footer:"INTERNATIONAL SPORTS BROADCASTING",
-    duration:12000,camera:"high"
+    duration:12000,
+    camera:"high"
   }
 ];
 
+
+/* =========================================================
+   ELEMENTS AND STATE
+   ========================================================= */
+
 const $ = id => document.getElementById(id);
-const lettersElement=$("letters"),cameraRig=$("camera-rig"),story=$("story"),comingSoon=$("coming-soon"),videoStage=$("video-stage"),video=$("programme-video"),message=$("message"),ticker=$("upcoming-ticker"),guidePanel=$("guide-panel");
-const soundtrack=new Audio();
-soundtrack.preload="auto";soundtrack.loop=true;soundtrack.volume=CONFIG.songVolume;
-let hls=null,presentationRunning=false,presentationGeneration=0,programmeActive=false,activeProgrammeKey=null,messageTimer=null,failedProgrammeKey=null;
-const directions=[
-{x:"-30vw",y:"-95vh",rx:"-85deg",ry:"38deg",rz:"-32deg"},
-{x:"-105vw",y:"-5vh",rx:"24deg",ry:"-95deg",rz:"-18deg"},
-{x:"105vw",y:"-18vh",rx:"-38deg",ry:"85deg",rz:"38deg"},
-{x:"0vw",y:"-110vh",rx:"95deg",ry:"8deg",rz:"18deg"},
-{x:"-90vw",y:"70vh",rx:"48deg",ry:"-72deg",rz:"-38deg"},
-{x:"90vw",y:"-75vh",rx:"-60deg",ry:"76deg",rz:"32deg"},
-{x:"0vw",y:"110vh",rx:"-95deg",ry:"28deg",rz:"-22deg"},
-{x:"110vw",y:"60vh",rx:"38deg",ry:"115deg",rz:"48deg"}
+
+const lettersElement = $("letters");
+const cameraRig = $("camera-rig");
+const story = $("story");
+const comingSoon = $("coming-soon");
+const videoStage = $("video-stage");
+const video = $("programme-video");
+const message = $("message");
+const ticker = $("upcoming-ticker");
+const guidePanel = $("guide-panel");
+
+const soundtrack = new Audio();
+
+soundtrack.preload = "auto";
+soundtrack.loop = true;
+soundtrack.volume = CONFIG.songVolume;
+
+let hls = null;
+let presentationRunning = false;
+let presentationGeneration = 0;
+let programmeActive = false;
+let activeProgrammeKey = null;
+let messageTimer = null;
+let failedProgrammeKey = null;
+
+
+/* =========================================================
+   LETTER ARRIVAL DIRECTIONS
+   ========================================================= */
+
+const directions = [
+  {x:"-30vw",y:"-95vh",rx:"-85deg",ry:"38deg",rz:"-32deg"},
+  {x:"-105vw",y:"-5vh",rx:"24deg",ry:"-95deg",rz:"-18deg"},
+  {x:"105vw",y:"-18vh",rx:"-38deg",ry:"85deg",rz:"38deg"},
+  {x:"0vw",y:"-110vh",rx:"95deg",ry:"8deg",rz:"18deg"},
+  {x:"-90vw",y:"70vh",rx:"48deg",ry:"-72deg",rz:"-38deg"},
+  {x:"90vw",y:"-75vh",rx:"-60deg",ry:"76deg",rz:"32deg"},
+  {x:"0vw",y:"110vh",rx:"-95deg",ry:"28deg",rz:"-22deg"},
+  {x:"110vw",y:"60vh",rx:"38deg",ry:"115deg",rz:"48deg"}
 ];
 
-function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
-function showMessage(text,duration=5000){clearTimeout(messageTimer);message.textContent=text;message.classList.add("show");if(duration>0)messageTimer=setTimeout(hideMessage,duration)}
-function hideMessage(){clearTimeout(messageTimer);message.classList.remove("show")}
-function isPlaceholder(url,token){return !url||url.includes(token)}
-function validSongURL(){return !isPlaceholder(CONFIG.songURL,"PASTE_YOUR_ORIGINAL_SONG_URL_HERE")}
-function formatUTCTime(timestamp){return new Intl.DateTimeFormat("en-GB",{timeZone:"UTC",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(timestamp))+" UTC"}
-function formatUTCDate(timestamp){return new Intl.DateTimeFormat("en-GB",{timeZone:"UTC",weekday:"short",day:"2-digit",month:"short"}).format(new Date(timestamp)).toUpperCase()}
-function createParticles(){const layer=$("particles");for(let i=0;i<72;i++){const p=document.createElement("i");p.className="particle";p.style.left=Math.random()*100+"%";p.style.top=Math.random()*100+"%";p.style.setProperty("--duration",14+Math.random()*28+"s");p.style.setProperty("--delay",-Math.random()*32+"s");p.style.setProperty("--drift",(Math.random()-.5)*190+"px");layer.appendChild(p)}}
-function cameraMove(type){const moves={high:"translate3d(0,-4%,180px) rotateX(-7deg)",left:"translate3d(-3%,0,150px) rotateX(2deg) rotateY(9deg)",right:"translate3d(3%,0,150px) rotateX(-2deg) rotateY(-9deg)",push:"translate3d(0,0,260px) scale(1.04)",pull:"translate3d(0,0,-150px) scale(.94)",level:"translate3d(0,0,0) rotateX(0) rotateY(0)"};cameraRig.style.transform=moves[type]||moves.level}
-function buildWord(word){lettersElement.innerHTML="";lettersElement.classList.remove("assemble","complete");let n=0;[...word].forEach(ch=>{if(ch===" "){const s=document.createElement("span");s.className="letter-space";s.setAttribute("aria-hidden","true");lettersElement.appendChild(s);return}const el=document.createElement("span");el.className="letter";el.textContent=ch;el.dataset.letter=ch;const d=directions[n%directions.length];Object.entries(d).forEach(([k,v])=>el.style.setProperty("--"+k,v));el.style.setProperty("--delay",n*.19+"s");lettersElement.appendChild(el);n++});return n}
-async function assembleWord(word,generation){const count=buildWord(word);await wait(180);if(generation!==presentationGeneration||programmeActive)return;lettersElement.classList.add("assemble");cameraMove("level");await wait(Math.max(count,1)*190+1750);if(generation!==presentationGeneration||programmeActive)return;lettersElement.classList.add("complete");$("brand-rule").classList.add("show")}
-async function showStorySlide(item,generation){if(generation!==presentationGeneration||programmeActive)return;$("story-kicker").textContent=item.kicker;$("story-title").textContent=item.title;$("story-description").textContent=item.description;$("story-footer").textContent=item.footer;cameraMove(item.camera);story.classList.add("active");await wait(item.duration);if(generation===presentationGeneration)story.classList.remove("active");await wait(1100)}
-async function showComingSoon(generation){if(generation!==presentationGeneration||programmeActive)return;cameraMove("pull");await wait(700);if(generation!==presentationGeneration||programmeActive)return;comingSoon.classList.add("active");await wait(10000);if(generation===presentationGeneration)comingSoon.classList.remove("active");await wait(1200)}
-async function runPresentation(){if(presentationRunning||programmeActive)return;presentationRunning=true;const generation=++presentationGeneration;try{do{if(programmeActive||generation!==presentationGeneration)break;story.classList.remove("active");comingSoon.classList.remove("active");$("network-mark").classList.remove("visible");$("eyebrow").classList.remove("show");$("subtitle").classList.remove("show");$("brand-rule").classList.remove("show");cameraMove("high");await wait(1500);await assembleWord("PHRINUSOMYIS",generation);if(programmeActive||generation!==presentationGeneration)break;$("eyebrow").classList.add("show");$("subtitle").classList.add("show");$("network-mark").classList.add("visible");await wait(4000);for(const item of PRESENTATION){if(programmeActive||generation!==presentationGeneration)break;await showStorySlide(item,generation)}if(!programmeActive&&generation===presentationGeneration)await showComingSoon(generation)}while(CONFIG.presentationRepeat&&!programmeActive&&generation===presentationGeneration)}finally{if(generation===presentationGeneration)presentationRunning=false}}
 
-function getValidSchedule(){return CONFIG.schedule.filter(item=>{if(!item.enabled||isPlaceholder(item.url,"PASTE_YOUR_VIDEO_URL_HERE"))return false;const s=Date.parse(item.start),e=Date.parse(item.end);return Number.isFinite(s)&&Number.isFinite(e)&&e>s}).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start))}
-function findCurrentProgramme(){const now=Date.now();return getValidSchedule().find(item=>now>=Date.parse(item.start)&&now<Date.parse(item.end))||null}
-function findNextProgramme(){const now=Date.now();return getValidSchedule().find(item=>Date.parse(item.start)>now)||null}
-function formatCountdown(ms){if(ms<=0)return"STARTING NOW";const s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);if(d)return`IN ${d}D ${h}H`;if(h)return`IN ${h}H ${m}M`;if(m)return`IN ${m} MIN`;return"STARTING SOON"}
-function updateUpcomingTicker(){const next=findNextProgramme();if(!next){ticker.classList.remove("visible");return}$("ticker-programme").textContent=next.title;$("ticker-time").textContent=formatUTCTime(Date.parse(next.start));$("ticker-countdown").textContent=formatCountdown(Date.parse(next.start)-Date.now());ticker.classList.add("visible")}
-function renderProgrammeGuide(){const list=$("guide-list"),schedule=getValidSchedule(),current=findCurrentProgramme();list.innerHTML="";if(!schedule.length){const p=document.createElement("p");p.className="guide-empty";p.textContent="No public programmes are currently scheduled.";list.appendChild(p);return}schedule.forEach(item=>{const article=document.createElement("article");article.className="guide-item";const key=item.start+"|"+item.url,currentKey=current?current.start+"|"+current.url:null;if(key===currentKey)article.classList.add("now");const time=document.createElement("time");time.dateTime=item.start;time.innerHTML=`${formatUTCDate(Date.parse(item.start))}<br>${formatUTCTime(Date.parse(item.start))}`;const info=document.createElement("div"),title=document.createElement("h3"),desc=document.createElement("p");title.textContent=item.title;desc.textContent=item.description||"PHRINUSOMYIS TV programme";info.append(title,desc);if(key===currentKey){const status=document.createElement("span");status.className="guide-status";status.textContent="NOW BROADCASTING";info.appendChild(status)}article.append(time,info);list.appendChild(article)})}
-function openGuide(){renderProgrammeGuide();guidePanel.classList.add("open");$("guide-button").setAttribute("aria-expanded","true")}
-function closeGuide(){guidePanel.classList.remove("open");$("guide-button").setAttribute("aria-expanded","false")}
+/* =========================================================
+   GENERAL HELPERS
+   ========================================================= */
 
-function destroyHLS(){if(hls){hls.destroy();hls=null}}
-function clearVideo(){video.pause();destroyHLS();video.removeAttribute("src");video.load()}
-function waitForVideoMetadata(timeoutMs=25000){return new Promise((resolve,reject)=>{if(video.readyState>=1){resolve();return}let settled=false;const finish=(err)=>{if(settled)return;settled=true;clearTimeout(timer);video.removeEventListener("loadedmetadata",loaded);video.removeEventListener("error",failed);err?reject(err):resolve()};const loaded=()=>finish(),failed=()=>finish(new Error("Media loading failed")),timer=setTimeout(()=>finish(new Error("Media loading timed out")),timeoutMs);video.addEventListener("loadedmetadata",loaded,{once:true});video.addEventListener("error",failed,{once:true})})}
-function programmeKey(item){return item.start+"|"+item.url}
-async function startProgramme(item){const key=programmeKey(item);if(programmeActive&&activeProgrammeKey===key)return;if(failedProgrammeKey===key)return;programmeActive=true;activeProgrammeKey=key;presentationGeneration++;presentationRunning=false;stopSong();story.classList.remove("active");comingSoon.classList.remove("active");$("network-mark").classList.remove("visible");videoStage.classList.add("active");$("video-caption").textContent=item.title;clearVideo();try{const isHLS=/\.m3u8($|\?)/i.test(item.url);if(isHLS&&window.Hls&&Hls.isSupported()){hls=new Hls({enableWorker:true,lowLatencyMode:true,backBufferLength:30});hls.on(Hls.Events.ERROR,(event,data)=>{if(data&&data.fatal){showMessage("THE SCHEDULED STREAM IS UNAVAILABLE");setTimeout(()=>{if(programmeActive&&activeProgrammeKey===key)failProgramme(key)},3500)}});hls.loadSource(item.url);hls.attachMedia(video)}else{video.src=item.url;video.load()}await waitForVideoMetadata();if(!programmeActive||activeProgrammeKey!==key)return;const elapsed=Math.max(0,(Date.now()-Date.parse(item.start))/1000);if(Number.isFinite(video.duration)&&elapsed<video.duration-1){try{video.currentTime=elapsed}catch(e){console.warn("Could not seek to scheduled position",e)}}video.volume=Number($("volume").value);video.muted=false;await video.play();if(!programmeActive||activeProgrammeKey!==key)return;updateSoundIcon(false);hideMessage()}catch(error){console.error("Programme playback error:",error);failProgramme(key)}}
-function failProgramme(key){if(!programmeActive||activeProgrammeKey!==key)return;failedProgrammeKey=key;showMessage("PROGRAMME COULD NOT START — CHECK THE VIDEO URL, FORMAT AND PLAYBACK PERMISSION",4500);setTimeout(()=>{if(programmeActive&&activeProgrammeKey===key)returnToPresentation()},4500)}
-function returnToPresentation(){if(!programmeActive)return;programmeActive=false;activeProgrammeKey=null;clearVideo();videoStage.classList.remove("active");hideMessage();startSong();runPresentation()}
-function checkSchedule(){const item=findCurrentProgramme();if(item){const key=programmeKey(item);if(key!==activeProgrammeKey&&key!==failedProgrammeKey)startProgramme(item)}else{failedProgrammeKey=null;if(programmeActive)returnToPresentation()}updateUpcomingTicker()}
+function wait(ms){
+  return new Promise(resolve => setTimeout(resolve,ms));
+}
 
-function updateSoundIcon(muted){$("sound-button").innerHTML=muted?'<svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4z"></path><path d="M17 9l5 6m0-6l-5 6"></path></svg>':'<svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4z"></path><path d="M16 9a5 5 0 0 1 0 6"></path><path d="M19 6a9 9 0 0 1 0 12"></path></svg>'}
-async function startSong(){if(!validSongURL()||programmeActive)return;if(!soundtrack.src){soundtrack.src=CONFIG.songURL;soundtrack.load()}try{soundtrack.volume=Number($("volume").value);await soundtrack.play();updateSoundIcon(soundtrack.muted||soundtrack.volume===0);hideMessage()}catch(e){showMessage("TAP THE SOUND CONTROL ONCE TO ENABLE AUDIO",0)}}
-function stopSong(){soundtrack.pause();try{soundtrack.currentTime=0}catch(e){}}
-async function toggleSound(){const volume=Number($("volume").value);if(programmeActive){video.muted=!video.muted;if(!video.muted&&video.paused)video.play().catch(()=>{});updateSoundIcon(video.muted||volume===0);return}if(!validSongURL()){showMessage("ADD YOUR ORIGINAL SONG URL IN THE CONFIGURATION");return}if(!soundtrack.src){soundtrack.src=CONFIG.songURL;soundtrack.load()}if(soundtrack.paused){soundtrack.muted=false;soundtrack.volume=volume;try{await soundtrack.play();hideMessage()}catch(e){showMessage("THE BROWSER DID NOT START THE AUDIO — TAP AGAIN")}}else{soundtrack.muted=!soundtrack.muted}updateSoundIcon(soundtrack.muted||soundtrack.volume===0)}
-function changeVolume(e){const v=Number(e.target.value);soundtrack.volume=v;video.volume=v;if(v>0){if(programmeActive)video.muted=false;else soundtrack.muted=false}updateSoundIcon(programmeActive?(video.muted||v===0):(soundtrack.muted||v===0))}
-function updateClock(){const t=new Intl.DateTimeFormat("en-GB",{timeZone:"UTC",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date());$("utc").textContent="UTC "+t}
-async function toggleFullscreen(){try{if(!document.fullscreenElement)await $("tv").requestFullscreen();else await document.exitFullscreen()}catch(e){showMessage("FULLSCREEN IS NOT AVAILABLE IN THIS BROWSER")}}
+function showMessage(text,duration=5000){
+  clearTimeout(messageTimer);
+  message.textContent = text;
+  message.classList.add("show");
+
+  if(duration > 0){
+    messageTimer = setTimeout(hideMessage,duration);
+  }
+}
+
+function hideMessage(){
+  clearTimeout(messageTimer);
+  message.classList.remove("show");
+}
+
+function isPlaceholder(url,token){
+  return !url || url.includes(token);
+}
+
+function validSongURL(){
+  return !!CONFIG.songURL;
+}
+
+function formatUTCTime(timestamp){
+  return new Intl.DateTimeFormat("en-GB",{
+    timeZone:"UTC",
+    hour:"2-digit",
+    minute:"2-digit",
+    hour12:false
+  }).format(new Date(timestamp))+" UTC";
+}
+
+function formatUTCDate(timestamp){
+  return new Intl.DateTimeFormat("en-GB",{
+    timeZone:"UTC",
+    weekday:"short",
+    day:"2-digit",
+    month:"short"
+  }).format(new Date(timestamp)).toUpperCase();
+}
+
+
+/* =========================================================
+   PARTICLES AND CAMERA
+   ========================================================= */
+
+function createParticles(){
+  const layer = $("particles");
+
+  for(let i=0;i<72;i++){
+    const p = document.createElement("i");
+
+    p.className = "particle";
+    p.style.left = Math.random()*100+"%";
+    p.style.top = Math.random()*100+"%";
+    p.style.setProperty("--duration",14+Math.random()*28+"s");
+    p.style.setProperty("--delay",-Math.random()*32+"s");
+    p.style.setProperty("--drift",(Math.random()-.5)*190+"px");
+
+    layer.appendChild(p);
+  }
+}
+
+function cameraMove(type){
+  const moves = {
+    high:"translate3d(0,-4%,180px) rotateX(-7deg)",
+    left:"translate3d(-3%,0,150px) rotateX(2deg) rotateY(9deg)",
+    right:"translate3d(3%,0,150px) rotateX(-2deg) rotateY(-9deg)",
+    push:"translate3d(0,0,260px) scale(1.04)",
+    pull:"translate3d(0,0,-150px) scale(.94)",
+    level:"translate3d(0,0,0) rotateX(0) rotateY(0)"
+  };
+
+  cameraRig.style.transform = moves[type] || moves.level;
+}
+
+
+/* =========================================================
+   BUILD THE ORGANISATION NAME LETTER BY LETTER
+   ========================================================= */
+
+function buildWord(word){
+  lettersElement.innerHTML = "";
+  lettersElement.classList.remove("assemble","complete");
+
+  let n = 0;
+
+  [...word].forEach(ch => {
+    if(ch === " "){
+      const s = document.createElement("span");
+      s.className = "letter-space";
+      s.setAttribute("aria-hidden","true");
+      lettersElement.appendChild(s);
+      return;
+    }
+
+    const el = document.createElement("span");
+    el.className = "letter";
+    el.textContent = ch;
+    el.dataset.letter = ch;
+
+    const d = directions[n % directions.length];
+
+    Object.entries(d).forEach(([k,v]) => {
+      el.style.setProperty("--"+k,v);
+    });
+
+    el.style.setProperty("--delay",n*.19+"s");
+
+    lettersElement.appendChild(el);
+    n++;
+  });
+
+  return n;
+}
+
+async function assembleWord(word,generation){
+  const count = buildWord(word);
+
+  await wait(180);
+
+  if(generation !== presentationGeneration || programmeActive) return;
+
+  lettersElement.classList.add("assemble");
+  cameraMove("level");
+
+  await wait(Math.max(count,1)*190+1750);
+
+  if(generation !== presentationGeneration || programmeActive) return;
+
+  lettersElement.classList.add("complete");
+  $("brand-rule").classList.add("show");
+}
+
+
+/* =========================================================
+   PRESENTATION SLIDES
+   ========================================================= */
+
+async function showStorySlide(item,generation){
+  if(generation !== presentationGeneration || programmeActive) return;
+
+  $("story-kicker").textContent = item.kicker;
+  $("story-title").textContent = item.title;
+  $("story-description").textContent = item.description;
+  $("story-footer").textContent = item.footer;
+
+  cameraMove(item.camera);
+  story.classList.add("active");
+
+  await wait(item.duration);
+
+  if(generation === presentationGeneration){
+    story.classList.remove("active");
+  }
+
+  await wait(1100);
+}
+
+async function showComingSoon(generation){
+  if(generation !== presentationGeneration || programmeActive) return;
+
+  cameraMove("pull");
+
+  await wait(700);
+
+  if(generation !== presentationGeneration || programmeActive) return;
+
+  comingSoon.classList.add("active");
+
+  await wait(10000);
+
+  if(generation === presentationGeneration){
+    comingSoon.classList.remove("active");
+  }
+
+  await wait(1200);
+}
+
+
+/* =========================================================
+   REPEATING PRESENTATION
+   ========================================================= */
+
+async function runPresentation(){
+  if(presentationRunning || programmeActive) return;
+
+  presentationRunning = true;
+
+  const generation = ++presentationGeneration;
+
+  try{
+    do{
+      if(programmeActive || generation !== presentationGeneration) break;
+
+      story.classList.remove("active");
+      comingSoon.classList.remove("active");
+
+      $("network-mark").classList.remove("visible");
+      $("eyebrow").classList.remove("show");
+      $("subtitle").classList.remove("show");
+      $("brand-rule").classList.remove("show");
+
+      cameraMove("high");
+
+      await wait(1500);
+
+      await assembleWord("PHRINUSOMYIS",generation);
+
+      if(programmeActive || generation !== presentationGeneration) break;
+
+      $("eyebrow").classList.add("show");
+      $("subtitle").classList.add("show");
+      $("network-mark").classList.add("visible");
+
+      await wait(4000);
+
+      for(const item of PRESENTATION){
+        if(programmeActive || generation !== presentationGeneration) break;
+        await showStorySlide(item,generation);
+      }
+
+      if(!programmeActive && generation === presentationGeneration){
+        await showComingSoon(generation);
+      }
+
+    }while(
+      CONFIG.presentationRepeat &&
+      !programmeActive &&
+      generation === presentationGeneration
+    );
+
+  }finally{
+    if(generation === presentationGeneration){
+      presentationRunning = false;
+    }
+  }
+}
+
+
+/* =========================================================
+   PROGRAMME SCHEDULING
+   ========================================================= */
+
+function getValidSchedule(){
+  return CONFIG.schedule
+    .filter(item => {
+      if(!item.enabled) return false;
+
+      if(isPlaceholder(item.url,"PASTE_YOUR_VIDEO_URL_HERE")){
+        return false;
+      }
+
+      const s = Date.parse(item.start);
+      const e = Date.parse(item.end);
+
+      return Number.isFinite(s) &&
+             Number.isFinite(e) &&
+             e > s;
+    })
+    .sort((a,b) => Date.parse(a.start)-Date.parse(b.start));
+}
+
+function findCurrentProgramme(){
+  const now = Date.now();
+
+  return getValidSchedule().find(item =>
+    now >= Date.parse(item.start) &&
+    now < Date.parse(item.end)
+  ) || null;
+}
+
+function findNextProgramme(){
+  const now = Date.now();
+
+  return getValidSchedule().find(item =>
+    Date.parse(item.start) > now
+  ) || null;
+}
+
+function formatCountdown(ms){
+  if(ms <= 0) return "STARTING NOW";
+
+  const s = Math.floor(ms/1000);
+  const d = Math.floor(s/86400);
+  const h = Math.floor(s%86400/3600);
+  const m = Math.floor(s%3600/60);
+
+  if(d) return `IN ${d}D ${h}H`;
+  if(h) return `IN ${h}H ${m}M`;
+  if(m) return `IN ${m} MIN`;
+
+  return "STARTING SOON";
+}
+
+function updateUpcomingTicker(){
+  const next = findNextProgramme();
+
+  if(!next){
+    ticker.classList.remove("visible");
+    return;
+  }
+
+  $("ticker-programme").textContent = next.title;
+  $("ticker-time").textContent = formatUTCTime(Date.parse(next.start));
+  $("ticker-countdown").textContent =
+    formatCountdown(Date.parse(next.start)-Date.now());
+
+  ticker.classList.add("visible");
+}
+
+
+/* =========================================================
+   TV GUIDE
+   ========================================================= */
+
+function renderProgrammeGuide(){
+  const list = $("guide-list");
+  const schedule = getValidSchedule();
+  const current = findCurrentProgramme();
+
+  list.innerHTML = "";
+
+  if(!schedule.length){
+    const p = document.createElement("p");
+    p.className = "guide-empty";
+    p.textContent = "No public programmes are currently scheduled.";
+    list.appendChild(p);
+    return;
+  }
+
+  schedule.forEach(item => {
+    const article = document.createElement("article");
+    article.className = "guide-item";
+
+    const key = item.start+"|"+item.url;
+
+    const currentKey = current
+      ? current.start+"|"+current.url
+      : null;
+
+    if(key === currentKey){
+      article.classList.add("now");
+    }
+
+    const time = document.createElement("time");
+    time.dateTime = item.start;
+
+    time.innerHTML =
+      `${formatUTCDate(Date.parse(item.start))}<br>${formatUTCTime(Date.parse(item.start))}`;
+
+    const info = document.createElement("div");
+    const title = document.createElement("h3");
+    const desc = document.createElement("p");
+
+    title.textContent = item.title;
+    desc.textContent = item.description || "PHRINUSOMYIS TV programme";
+
+    info.append(title,desc);
+
+    if(key === currentKey){
+      const status = document.createElement("span");
+      status.className = "guide-status";
+      status.textContent = "NOW BROADCASTING";
+      info.appendChild(status);
+    }
+
+    article.append(time,info);
+    list.appendChild(article);
+  });
+}
+
+function openGuide(){
+  renderProgrammeGuide();
+  guidePanel.classList.add("open");
+  $("guide-button").setAttribute("aria-expanded","true");
+}
+
+function closeGuide(){
+  guidePanel.classList.remove("open");
+  $("guide-button").setAttribute("aria-expanded","false");
+}
+
+
+/* =========================================================
+   VIDEO PLAYER AND HLS SUPPORT
+   ========================================================= */
+
+function destroyHLS(){
+  if(hls){
+    hls.destroy();
+    hls = null;
+  }
+}
+
+function clearVideo(){
+  video.pause();
+  destroyHLS();
+  video.removeAttribute("src");
+  video.load();
+}
+
+function waitForVideoMetadata(timeoutMs=25000){
+  return new Promise((resolve,reject) => {
+    if(video.readyState >= 1){
+      resolve();
+      return;
+    }
+
+    let settled = false;
+
+    const finish = err => {
+      if(settled) return;
+
+      settled = true;
+
+      clearTimeout(timer);
+      video.removeEventListener("loadedmetadata",loaded);
+      video.removeEventListener("error",failed);
+
+      err ? reject(err) : resolve();
+    };
+
+    const loaded = () => finish();
+
+    const failed = () =>
+      finish(new Error("Media loading failed"));
+
+    const timer = setTimeout(
+      () => finish(new Error("Media loading timed out")),
+      timeoutMs
+    );
+
+    video.addEventListener("loadedmetadata",loaded,{once:true});
+    video.addEventListener("error",failed,{once:true});
+  });
+}
+
+function programmeKey(item){
+  return item.start+"|"+item.url;
+}
+
+
+/* =========================================================
+   START SCHEDULED PROGRAMME
+   ========================================================= */
+
+async function startProgramme(item){
+  const key = programmeKey(item);
+
+  if(programmeActive && activeProgrammeKey === key) return;
+  if(failedProgrammeKey === key) return;
+
+  programmeActive = true;
+  activeProgrammeKey = key;
+
+  presentationGeneration++;
+  presentationRunning = false;
+
+  stopSong();
+
+  story.classList.remove("active");
+  comingSoon.classList.remove("active");
+
+  $("network-mark").classList.remove("visible");
+
+  videoStage.classList.add("active");
+  $("video-caption").textContent = item.title;
+
+  clearVideo();
+
+  try{
+    const isHLS = /\.m3u8($|\?)/i.test(item.url);
+
+    if(isHLS && window.Hls && Hls.isSupported()){
+      hls = new Hls({
+        enableWorker:true,
+        lowLatencyMode:true,
+        backBufferLength:30
+      });
+
+      hls.on(Hls.Events.ERROR,(event,data) => {
+        if(data && data.fatal){
+          showMessage("THE SCHEDULED STREAM IS UNAVAILABLE");
+
+          setTimeout(() => {
+            if(programmeActive && activeProgrammeKey === key){
+              failProgramme(key);
+            }
+          },3500);
+        }
+      });
+
+      hls.loadSource(item.url);
+      hls.attachMedia(video);
+
+    }else{
+      video.src = item.url;
+      video.load();
+    }
+
+    await waitForVideoMetadata();
+
+    if(!programmeActive || activeProgrammeKey !== key) return;
+
+    const elapsed = Math.max(
+      0,
+      (Date.now()-Date.parse(item.start))/1000
+    );
+
+    if(Number.isFinite(video.duration) && elapsed < video.duration-1){
+      try{
+        video.currentTime = elapsed;
+      }catch(e){
+        console.warn("Could not seek to scheduled position",e);
+      }
+    }
+
+    video.volume = Number($("volume").value);
+    video.muted = false;
+
+    await video.play();
+
+    if(!programmeActive || activeProgrammeKey !== key) return;
+
+    updateSoundIcon(false);
+    hideMessage();
+
+  }catch(error){
+    console.error("Programme playback error:",error);
+    failProgramme(key);
+  }
+}
+
+
+/* =========================================================
+   HANDLE PROGRAMME FAILURE AND RETURN TO PRESENTATION
+   ========================================================= */
+
+function failProgramme(key){
+  if(!programmeActive || activeProgrammeKey !== key) return;
+
+  failedProgrammeKey = key;
+
+  showMessage(
+    "PROGRAMME COULD NOT START — CHECK THE VIDEO URL, FORMAT AND PLAYBACK PERMISSION",
+    4500
+  );
+
+  setTimeout(() => {
+    if(programmeActive && activeProgrammeKey === key){
+      returnToPresentation();
+    }
+  },4500);
+}
+
+function returnToPresentation(){
+  if(!programmeActive) return;
+
+  programmeActive = false;
+  activeProgrammeKey = null;
+
+  clearVideo();
+
+  videoStage.classList.remove("active");
+
+  hideMessage();
+
+  startSong();
+  runPresentation();
+}
+
+
+/* =========================================================
+   SCHEDULE MONITOR
+   ========================================================= */
+
+function checkSchedule(){
+  const item = findCurrentProgramme();
+
+  if(item){
+    const key = programmeKey(item);
+
+    if(key !== activeProgrammeKey && key !== failedProgrammeKey){
+      startProgramme(item);
+    }
+
+  }else{
+    failedProgrammeKey = null;
+
+    if(programmeActive){
+      returnToPresentation();
+    }
+  }
+
+  updateUpcomingTicker();
+}
+
+
+/* =========================================================
+   SOUND CONTROLS
+   ========================================================= */
+
+function updateSoundIcon(muted){
+  $("sound-button").innerHTML = muted
+    ? `<svg viewBox="0 0 24 24">
+         <path d="M4 10v4h4l5 4V6l-5 4H4z"></path>
+         <path d="M17 9l5 6m0-6l-5 6"></path>
+       </svg>`
+    : `<svg viewBox="0 0 24 24">
+         <path d="M4 10v4h4l5 4V6l-5 4H4z"></path>
+         <path d="M16 9a5 5 0 0 1 0 6"></path>
+         <path d="M19 6a9 9 0 0 1 0 12"></path>
+       </svg>`;
+}
+
+async function startSong(){
+  if(!validSongURL() || programmeActive) return;
+
+  if(!soundtrack.src){
+    soundtrack.src = CONFIG.songURL;
+    soundtrack.load();
+  }
+
+  try{
+    soundtrack.volume = Number($("volume").value);
+
+    await soundtrack.play();
+
+    updateSoundIcon(
+      soundtrack.muted || soundtrack.volume === 0
+    );
+
+    hideMessage();
+
+  }catch(e){
+    showMessage("TAP THE SOUND CONTROL ONCE TO ENABLE AUDIO",0);
+  }
+}
+
+function stopSong(){
+  soundtrack.pause();
+
+  try{
+    soundtrack.currentTime = 0;
+  }catch(e){}
+}
+
+async function toggleSound(){
+  const volume = Number($("volume").value);
+
+  if(programmeActive){
+    video.muted = !video.muted;
+
+    if(!video.muted && video.paused){
+      video.play().catch(() => {});
+    }
+
+    updateSoundIcon(video.muted || volume === 0);
+    return;
+  }
+
+  if(!validSongURL()){
+    showMessage("ADD YOUR ORIGINAL SONG URL IN THE CONFIGURATION");
+    return;
+  }
+
+  if(!soundtrack.src){
+    soundtrack.src = CONFIG.songURL;
+    soundtrack.load();
+  }
+
+  if(soundtrack.paused){
+    soundtrack.muted = false;
+    soundtrack.volume = volume;
+
+    try{
+      await soundtrack.play();
+      hideMessage();
+    }catch(e){
+      showMessage("THE BROWSER DID NOT START THE AUDIO — TAP AGAIN");
+    }
+
+  }else{
+    soundtrack.muted = !soundtrack.muted;
+  }
+
+  updateSoundIcon(
+    soundtrack.muted || soundtrack.volume === 0
+  );
+}
+
+function changeVolume(e){
+  const v = Number(e.target.value);
+
+  soundtrack.volume = v;
+  video.volume = v;
+
+  if(v > 0){
+    if(programmeActive){
+      video.muted = false;
+    }else{
+      soundtrack.muted = false;
+    }
+  }
+
+  updateSoundIcon(
+    programmeActive
+      ? (video.muted || v === 0)
+      : (soundtrack.muted || v === 0)
+  );
+}
+
+
+/* =========================================================
+   UTC CLOCK
+   ========================================================= */
+
+function updateClock(){
+  const t = new Intl.DateTimeFormat("en-GB",{
+    timeZone:"UTC",
+    hour:"2-digit",
+    minute:"2-digit",
+    second:"2-digit",
+    hour12:false
+  }).format(new Date());
+
+  $("utc").textContent = "UTC "+t;
+}
+
+
+/* =========================================================
+   FULLSCREEN
+   ========================================================= */
+
+async function toggleFullscreen(){
+  try{
+    if(!document.fullscreenElement){
+      await $("tv").requestFullscreen();
+    }else{
+      await document.exitFullscreen();
+    }
+  }catch(e){
+    showMessage("FULLSCREEN IS NOT AVAILABLE IN THIS BROWSER");
+  }
+}
+
+
+/* =========================================================
+   EVENT LISTENERS
+   ========================================================= */
 
 $("guide-button").addEventListener("click",openGuide);
 $("guide-close").addEventListener("click",closeGuide);
+
 $("sound-button").addEventListener("click",toggleSound);
 $("volume").addEventListener("input",changeVolume);
+
 $("fullscreen-button").addEventListener("click",toggleFullscreen);
+
 video.addEventListener("ended",returnToPresentation);
-video.addEventListener("error",()=>{if(programmeActive){showMessage("PROGRAMME SIGNAL INTERRUPTED");const key=activeProgrammeKey;setTimeout(()=>{if(programmeActive&&activeProgrammeKey===key)failProgramme(key)},2500)}});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeGuide();if(e.key.toLowerCase()==="g"){guidePanel.classList.contains("open")?closeGuide():openGuide()}if(e.key.toLowerCase()==="m")toggleSound();if(e.key.toLowerCase()==="f")toggleFullscreen()});
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){checkSchedule();if(!programmeActive&&!presentationRunning)runPresentation()}});
-window.addEventListener("online",checkSchedule);window.addEventListener("pageshow",checkSchedule);
-window.addEventListener("load",()=>{createParticles();updateClock();updateUpcomingTicker();renderProgrammeGuide();checkSchedule();startSong();runPresentation()});
-document.addEventListener("fullscreenchange",()=>{$("fullscreen-button").setAttribute("aria-label",document.fullscreenElement?"Exit fullscreen":"Enter fullscreen")});
+
+video.addEventListener("error",() => {
+  if(programmeActive){
+    showMessage("PROGRAMME SIGNAL INTERRUPTED");
+
+    const key = activeProgrammeKey;
+
+    setTimeout(() => {
+      if(programmeActive && activeProgrammeKey === key){
+        failProgramme(key);
+      }
+    },2500);
+  }
+});
+
+document.addEventListener("keydown",e => {
+  if(e.key === "Escape"){
+    closeGuide();
+  }
+
+  if(e.key.toLowerCase() === "g"){
+    guidePanel.classList.contains("open")
+      ? closeGuide()
+      : openGuide();
+  }
+
+  if(e.key.toLowerCase() === "m"){
+    toggleSound();
+  }
+
+  if(e.key.toLowerCase() === "f"){
+    toggleFullscreen();
+  }
+});
+
+document.addEventListener("visibilitychange",() => {
+  if(!document.hidden){
+    checkSchedule();
+
+    if(!programmeActive && !presentationRunning){
+      runPresentation();
+    }
+  }
+});
+
+window.addEventListener("online",checkSchedule);
+window.addEventListener("pageshow",checkSchedule);
+
+
+/* =========================================================
+   START THE TV EXPERIENCE
+   ========================================================= */
+
+window.addEventListener("load",() => {
+  createParticles();
+  updateClock();
+  updateUpcomingTicker();
+  renderProgrammeGuide();
+
+  checkSchedule();
+  startSong();
+  runPresentation();
+});
+
+document.addEventListener("fullscreenchange",() => {
+  $("fullscreen-button").setAttribute(
+    "aria-label",
+    document.fullscreenElement
+      ? "Exit fullscreen"
+      : "Enter fullscreen"
+  );
+});
+
+
+/* =========================================================
+   AUTOMATIC UPDATES
+   ========================================================= */
+
 setInterval(updateClock,1000);
 setInterval(checkSchedule,1000);
 setInterval(renderProgrammeGuide,30000);
+
 </script>
 </body>
 </html>
