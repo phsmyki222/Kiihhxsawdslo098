@@ -1,0 +1,1566 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+
+<title>PHRINUSOMYIS TV — International Sports Broadcasting</title>
+
+<meta name="description" content="PHRINUSOMYIS TV — the international broadcasting platform of PHRINUSOMYIS.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black:#080808;
+  --gold:#c9a646;
+  --light-gold:#e6cb7a;
+  --ivory:#f3eee2;
+  --muted:#aaa18c;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body {
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:var(--black);
+  color:var(--ivory);
+  font-family:Inter,Arial,sans-serif;
+}
+
+body {
+  position:relative;
+}
+
+#broadcast {
+  position:relative;
+  width:100%;
+  height:100%;
+  min-height:100svh;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%,#282114 0%,#11100d 35%,#080808 75%);
+  isolation:isolate;
+}
+
+/* ATMOSPHERIC BACKGROUND */
+
+.ambient {
+  position:absolute;
+  inset:-30%;
+  background:
+    radial-gradient(ellipse at 20% 35%,rgba(201,166,70,.15),transparent 35%),
+    radial-gradient(ellipse at 80% 65%,rgba(151,111,36,.12),transparent 36%),
+    radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.035),transparent 55%);
+  filter:blur(35px);
+  animation:ambientMove 22s ease-in-out infinite alternate;
+  z-index:-5;
+}
+
+@keyframes ambientMove {
+  0% {transform:translate(-4%,-2%) scale(1);}
+  100% {transform:translate(4%,3%) scale(1.15);}
+}
+
+.grid-lines {
+  position:absolute;
+  inset:0;
+  z-index:-4;
+  opacity:.14;
+  background-image:
+    linear-gradient(rgba(230,203,122,.10) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(230,203,122,.10) 1px,transparent 1px);
+  background-size:70px 70px;
+  mask-image:radial-gradient(ellipse at center,#000 5%,transparent 78%);
+}
+
+.beam {
+  position:absolute;
+  width:55%;
+  height:180%;
+  top:-40%;
+  left:-65%;
+  z-index:-3;
+  transform:rotate(25deg);
+  background:linear-gradient(
+    90deg,
+    transparent,
+    rgba(230,203,122,.035),
+    rgba(230,203,122,.10),
+    transparent
+  );
+  filter:blur(15px);
+  animation:beamSweep 18s linear infinite;
+}
+
+@keyframes beamSweep {
+  from {left:-70%;}
+  to {left:130%;}
+}
+
+.orbit {
+  position:absolute;
+  width:min(75vw,850px);
+  aspect-ratio:1;
+  border:1px solid rgba(230,203,122,.12);
+  border-radius:50%;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  z-index:-2;
+  animation:orbit 65s linear infinite;
+}
+
+.orbit::before,
+.orbit::after {
+  content:"";
+  position:absolute;
+  border:1px solid rgba(230,203,122,.10);
+  border-radius:50%;
+  inset:10%;
+}
+
+.orbit::after {
+  inset:22%;
+}
+
+@keyframes orbit {
+  to {transform:translate(-50%,-50%) rotate(360deg);}
+}
+
+.scanlines {
+  position:absolute;
+  inset:0;
+  z-index:20;
+  pointer-events:none;
+  opacity:.09;
+  background:repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(255,255,255,.08) 4px
+  );
+}
+
+.vignette {
+  position:absolute;
+  inset:0;
+  z-index:19;
+  pointer-events:none;
+  background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.65) 100%);
+}
+
+/* BROADCAST IDENTITY */
+
+#standby {
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:1;
+  visibility:visible;
+  transition:opacity 1.2s ease,visibility 1.2s ease;
+  z-index:2;
+}
+
+#standby.hidden {
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+.broadcast-center {
+  width:min(90%,1000px);
+  text-align:center;
+  padding:30px 20px;
+  position:relative;
+}
+
+.top-line {
+  width:0;
+  height:1px;
+  margin:0 auto 32px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  animation:lineReveal 2s ease forwards;
+}
+
+@keyframes lineReveal {
+  to {width:min(65%,520px);}
+}
+
+.eyebrow {
+  color:var(--light-gold);
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.55em;
+  text-transform:uppercase;
+  margin-bottom:27px;
+  opacity:0;
+  animation:fadeUp 1.2s .3s forwards;
+}
+
+.main-name {
+  font-size:clamp(30px,7vw,82px);
+  line-height:1.08;
+  font-weight:800;
+  letter-spacing:.075em;
+  color:var(--ivory);
+  text-shadow:0 0 35px rgba(230,203,122,.13);
+  opacity:0;
+  animation:fadeUp 1.4s .5s forwards;
+  overflow-wrap:anywhere;
+}
+
+.main-name .gold {
+  color:var(--light-gold);
+}
+
+.sub-name {
+  min-height:25px;
+  margin-top:23px;
+  color:#c4b99e;
+  font-size:clamp(10px,1.6vw,14px);
+  font-weight:400;
+  letter-spacing:.38em;
+  text-transform:uppercase;
+  opacity:0;
+  animation:fadeUp 1.4s .9s forwards;
+}
+
+.bottom-line {
+  width:min(50%,350px);
+  height:1px;
+  margin:35px auto 24px;
+  background:linear-gradient(90deg,transparent,rgba(201,166,70,.75),transparent);
+  animation:linePulse 4s ease-in-out infinite;
+}
+
+@keyframes linePulse {
+  0%,100% {opacity:.35;transform:scaleX(.75);}
+  50% {opacity:1;transform:scaleX(1);}
+}
+
+.status {
+  color:var(--light-gold);
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.4em;
+  text-transform:uppercase;
+  animation:statusPulse 3s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+  0%,100% {opacity:.45;}
+  50% {opacity:1;}
+}
+
+@keyframes fadeUp {
+  from {opacity:0;transform:translateY(24px);}
+  to {opacity:1;transform:translateY(0);}
+}
+
+/* INTRO TRANSITIONS */
+
+#identity {
+  position:absolute;
+  inset:0;
+  z-index:5;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:25px;
+  opacity:0;
+  visibility:hidden;
+  background:rgba(5,5,5,.92);
+  transition:opacity 1s ease,visibility 1s ease;
+}
+
+#identity.show {
+  opacity:1;
+  visibility:visible;
+}
+
+.identity-inner {
+  max-width:900px;
+  width:100%;
+}
+
+.identity-kicker {
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:.5em;
+  text-transform:uppercase;
+  margin-bottom:25px;
+}
+
+.identity-title {
+  color:var(--ivory);
+  font-size:clamp(30px,7vw,76px);
+  font-weight:800;
+  letter-spacing:.08em;
+  line-height:1.12;
+  overflow-wrap:anywhere;
+}
+
+.identity-description {
+  margin-top:24px;
+  color:#c5b99d;
+  font-size:clamp(11px,1.8vw,16px);
+  line-height:1.8;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+}
+
+.identity-rule {
+  width:100px;
+  height:1px;
+  margin:30px auto;
+  background:var(--gold);
+  box-shadow:0 0 20px var(--gold);
+}
+
+.identity-progress {
+  width:min(250px,65%);
+  height:2px;
+  margin:35px auto 0;
+  background:rgba(255,255,255,.12);
+  overflow:hidden;
+}
+
+.identity-progress::after {
+  content:"";
+  display:block;
+  width:100%;
+  height:100%;
+  background:var(--gold);
+  transform:scaleX(0);
+  transform-origin:left;
+  animation:progressFill 6s linear forwards;
+}
+
+@keyframes progressFill {
+  to {transform:scaleX(1);}
+}
+
+/* BROADCAST DETAILS */
+
+.network-label {
+  position:absolute;
+  top:35px;
+  left:42px;
+  z-index:8;
+  color:rgba(230,203,122,.75);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.25em;
+  text-transform:uppercase;
+}
+
+.clock {
+  position:absolute;
+  top:35px;
+  right:42px;
+  z-index:8;
+  color:rgba(243,238,226,.65);
+  font-size:11px;
+  letter-spacing:.16em;
+  font-variant-numeric:tabular-nums;
+}
+
+.bottom-info {
+  position:absolute;
+  bottom:38px;
+  left:42px;
+  right:42px;
+  z-index:8;
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:15px;
+}
+
+.bottom-info .left {
+  color:rgba(243,238,226,.55);
+  font-size:9px;
+  line-height:1.8;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+}
+
+.bottom-info .right {
+  color:rgba(230,203,122,.75);
+  font-size:9px;
+  letter-spacing:.2em;
+  text-align:right;
+  text-transform:uppercase;
+}
+
+/* VIDEO PLAYER */
+
+#video-stage {
+  position:absolute;
+  inset:0;
+  z-index:10;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#000;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity 1s ease,visibility 1s ease;
+}
+
+#video-stage.active {
+  opacity:1;
+  visibility:visible;
+}
+
+#broadcast-video {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  background:#000;
+}
+
+.video-watermark {
+  position:absolute;
+  top:28px;
+  right:35px;
+  z-index:12;
+  color:rgba(255,255,255,.72);
+  font-size:clamp(10px,1.4vw,15px);
+  font-weight:800;
+  letter-spacing:.18em;
+  text-shadow:0 2px 8px #000;
+  pointer-events:none;
+}
+
+.video-watermark span {
+  color:var(--light-gold);
+}
+
+.video-status {
+  position:absolute;
+  bottom:30px;
+  left:35px;
+  z-index:12;
+  color:rgba(255,255,255,.8);
+  font-size:10px;
+  letter-spacing:.2em;
+  text-shadow:0 2px 8px #000;
+  pointer-events:none;
+}
+
+/* FULLSCREEN ONLY CONTROL */
+
+.fullscreen-button {
+  position:absolute;
+  z-index:30;
+  right:24px;
+  bottom:24px;
+  width:43px;
+  height:43px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid rgba(230,203,122,.35);
+  border-radius:50%;
+  background:rgba(8,8,8,.65);
+  color:var(--light-gold);
+  cursor:pointer;
+  backdrop-filter:blur(10px);
+  transition:background .3s,border-color .3s,transform .3s;
+}
+
+.fullscreen-button:hover {
+  background:rgba(201,166,70,.2);
+  border-color:var(--light-gold);
+  transform:scale(1.07);
+}
+
+.fullscreen-button svg {
+  width:18px;
+  height:18px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+/* SMALL STATUS MESSAGE */
+
+#playback-message {
+  position:absolute;
+  z-index:25;
+  left:50%;
+  bottom:85px;
+  transform:translateX(-50%);
+  max-width:90%;
+  padding:10px 16px;
+  background:rgba(0,0,0,.8);
+  border:1px solid rgba(201,166,70,.35);
+  color:var(--light-gold);
+  font-size:10px;
+  letter-spacing:.12em;
+  text-align:center;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .3s;
+}
+
+#playback-message.show {
+  opacity:1;
+  visibility:visible;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:700px) {
+  .network-label {
+    top:22px;
+    left:20px;
+    font-size:8px;
+  }
+
+  .clock {
+    top:22px;
+    right:20px;
+    font-size:9px;
+  }
+
+  .bottom-info {
+    left:20px;
+    right:20px;
+    bottom:24px;
+  }
+
+  .bottom-info .left,
+  .bottom-info .right {
+    font-size:8px;
+  }
+
+  .orbit {
+    width:110vw;
+  }
+
+  .fullscreen-button {
+    right:15px;
+    bottom:15px;
+    width:39px;
+    height:39px;
+  }
+
+  .video-watermark {
+    top:20px;
+    right:20px;
+  }
+
+  .video-status {
+    left:20px;
+    bottom:22px;
+  }
+}
+
+@media(max-width:380px) {
+  .eyebrow {
+    letter-spacing:.3em;
+  }
+
+  .sub-name {
+    letter-spacing:.2em;
+  }
+
+  .bottom-info .right {
+    max-width:120px;
+  }
+}
+
+@media(orientation:landscape) and (max-height:500px) {
+  .broadcast-center {
+    padding:10px;
+  }
+
+  .eyebrow {
+    margin-bottom:12px;
+  }
+
+  .sub-name {
+    margin-top:12px;
+  }
+
+  .bottom-line {
+    margin:15px auto;
+  }
+
+  .bottom-info {
+    bottom:14px;
+  }
+
+  .network-label,.clock {
+    top:15px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<main id="broadcast">
+
+  <div class="ambient"></div>
+  <div class="grid-lines"></div>
+  <div class="beam"></div>
+  <div class="orbit"></div>
+
+  <!-- STANDBY / ANIMATED BROADCAST -->
+  <section id="standby">
+
+    <div class="network-label">PHRINUSOMYIS TV</div>
+    <div class="clock" id="utc-clock">UTC --:--:--</div>
+
+    <div class="broadcast-center">
+
+      <div class="top-line"></div>
+
+      <div class="eyebrow" id="main-eyebrow">
+        AN INTERNATIONAL SPORTS ORGANIZATION
+      </div>
+
+      <h1 class="main-name" id="main-name">
+        PHRINUSOMYIS<span class="gold">™</span>
+      </h1>
+
+      <div class="sub-name" id="main-subtitle">
+        COMMANDING THE WORLD STAGE
+      </div>
+
+      <div class="bottom-line"></div>
+
+      <div class="status" id="main-status">
+        BROADCAST STANDBY
+      </div>
+
+    </div>
+
+    <div class="bottom-info">
+      <div class="left">
+        INTERNATIONAL SPORTS BROADCASTING<br>
+        A PHRINUSOMYIS PRESENTATION
+      </div>
+
+      <div class="right">
+        GLOBAL SPORTS<br>
+        ONE WORLD STAGE
+      </div>
+    </div>
+
+  </section>
+
+  <!-- PROGRESSIVE IDENTITY INTRODUCTIONS -->
+  <section id="identity">
+    <div class="identity-inner">
+      <div class="identity-kicker" id="identity-kicker">
+        THE WORLD STAGE
+      </div>
+
+      <div class="identity-title" id="identity-title">
+        PHRINUSOMYIS™
+      </div>
+
+      <div class="identity-rule"></div>
+
+      <div class="identity-description" id="identity-description">
+        COMMANDING THE WORLD STAGE
+      </div>
+
+      <div class="identity-progress"></div>
+    </div>
+  </section>
+
+  <!-- VIDEO BROADCAST -->
+  <section id="video-stage">
+
+    <video
+      id="broadcast-video"
+      playsinline
+      preload="auto"
+      disablepictureinpicture
+      controlslist="nodownload noplaybackrate"
+    ></video>
+
+    <div class="video-watermark">
+      PHRINUSOMYIS <span>TV</span>
+    </div>
+
+    <div class="video-status" id="video-status">
+      PHRINUSOMYIS TV · PROGRAMME
+    </div>
+
+  </section>
+
+  <div id="playback-message">
+    PLAYBACK IS WAITING FOR BROWSER PERMISSION
+  </div>
+
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+
+  <!-- THE ONLY VISIBLE INTERACTIVE CONTROL -->
+  <button class="fullscreen-button" id="fullscreen-button"
+          aria-label="Enter or exit fullscreen"
+          title="Fullscreen">
+
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/>
+    </svg>
+
+  </button>
+
+</main>
+
+<!-- HLS SUPPORT -->
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
+<script>
+
+/* =====================================================
+   PHRINUSOMYIS TV — BROADCAST CONFIGURATION
+   ===================================================== */
+
+
+/* 1. SIGNATURE SOUNDTRACK
+
+   Replace this URL with the actual uploaded MP3/WAV URL.
+   The four-minute song loops during animated standby.
+*/
+
+const SIGNATURE_AUDIO_URL =
+  "PASTE_YOUR_UPLOADED_SONG_URL_HERE";
+
+
+/* 2. PROGRAMME SCHEDULE
+
+   All programme times use UTC.
+
+   start and end must be full ISO timestamps.
+   Use the same date and UTC time format shown below.
+
+   Supported formats:
+   - MP4 video URLs
+   - HLS .m3u8 streams
+
+   Add as many programmes as required.
+*/
+
+const PROGRAMME_SCHEDULE = [
+
+  {
+    title: "PHRINUSOMYIS BROADCAST",
+    url: "PASTE_YOUR_VIDEO_URL_HERE",
+
+    start: "2026-12-01T09:00:00Z",
+    end:   "2026-12-01T09:30:00Z",
+
+    enabled: false
+  }
+
+];
+
+
+/* 3. BROADCAST SETTINGS */
+
+const SETTINGS = {
+
+  checkInterval: 1000,
+
+  soundtrackVolume: 0.85,
+
+  videoVolume: 1.0,
+
+  identityDuration: 6000,
+
+  identityRest: 18000,
+
+  showClock: true,
+
+  retryPlayback: true
+
+};
+
+
+/* =====================================================
+   ELEMENT REFERENCES
+   ===================================================== */
+
+const standby = document.getElementById("standby");
+const identity = document.getElementById("identity");
+const videoStage = document.getElementById("video-stage");
+
+const video = document.getElementById("broadcast-video");
+
+const audio = new Audio();
+
+audio.preload = "auto";
+audio.loop = true;
+audio.volume = SETTINGS.soundtrackVolume;
+
+const playbackMessage =
+  document.getElementById("playback-message");
+
+const videoStatus =
+  document.getElementById("video-status");
+
+const fullscreenButton =
+  document.getElementById("fullscreen-button");
+
+
+/* =====================================================
+   BROADCAST STATE
+   ===================================================== */
+
+let currentProgramme = null;
+let currentProgrammeKey = null;
+
+let hlsInstance = null;
+
+let soundUnlocked = false;
+let audioContext = null;
+
+let identityTimer = null;
+let identityIndex = 0;
+
+let programmeStartAttempted = false;
+let programmePlaybackActive = false;
+
+let currentPlaybackKey = null;
+
+
+/* =====================================================
+   IDENTITY SEQUENCE
+   ===================================================== */
+
+const IDENTITIES = [
+
+  {
+    kicker: "THE INTERNATIONAL SPORTS ORGANIZATION",
+    title: "PHRINUSOMYIS™",
+    description: "COMMANDING THE WORLD STAGE"
+  },
+
+  {
+    kicker: "ORIGINAL SPORTS IDENTITY AND FORMATS",
+    title: "ZEAVIQ SPORTS™",
+    description: "ORIGINAL SPORTS IDENTITIES AND FORMATS"
+  },
+
+  {
+    kicker: "FLAGSHIP SPORTING EVENT",
+    title: "VIKQUATHEL™",
+    description: "A FLAGSHIP EVENT OF PHRINUSOMYIS"
+  },
+
+  {
+    kicker: "WEEKLY ALL-SPORTS PUBLICATION",
+    title: "INFLECTION SPORTS™",
+    description: "THE MOMENTS THAT CHANGE THE GAME."
+  }
+
+];
+
+
+/* =====================================================
+   UTC CLOCK
+   ===================================================== */
+
+function updateClock() {
+
+  if (!SETTINGS.showClock) return;
+
+  const now = new Date();
+
+  const time = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "UTC",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false
+  }).format(now);
+
+  const date = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "UTC",
+    day: "2-digit",
+    month: "short",
+    year: "numeric"
+  }).format(now);
+
+  document.getElementById("utc-clock").textContent =
+    "UTC " + time + " · " + date;
+}
+
+updateClock();
+setInterval(updateClock,1000);
+
+
+/* =====================================================
+   SOUND ENGINE
+
+   Uses the uploaded organizational song for the main
+   soundtrack and subtle original electronic accents
+   for identity transitions.
+
+   Audio is attempted on page load. If the browser
+   requires user interaction, fullscreen is the one
+   permitted interaction that retries playback.
+   ===================================================== */
+
+function prepareAudio() {
+
+  if (!SIGNATURE_AUDIO_URL ||
+      SIGNATURE_AUDIO_URL.includes("PASTE_YOUR")) {
+    return;
+  }
+
+  if (!audio.src) {
+    audio.src = SIGNATURE_AUDIO_URL;
+    audio.load();
+  }
+}
+
+
+function startStandbyMusic() {
+
+  prepareAudio();
+
+  if (!audio.src) return;
+
+  audio.volume = SETTINGS.soundtrackVolume;
+
+  const result = audio.play();
+
+  if (result && typeof result.catch === "function") {
+
+    result.then(() => {
+      hidePlaybackMessage();
+    }).catch(() => {
+      showPlaybackMessage(
+        "STANDBY AUDIO IS WAITING FOR BROWSER PERMISSION"
+      );
+    });
+
+  }
+}
+
+
+function stopStandbyMusic() {
+
+  audio.pause();
+  audio.currentTime = 0;
+}
+
+
+/* Original electronic broadcast accents */
+
+function playBroadcastAccent(type = "soft") {
+
+  if (!soundUnlocked) return;
+
+  try {
+
+    if (!audioContext) {
+      audioContext = new (
+        window.AudioContext ||
+        window.webkitAudioContext
+      )();
+    }
+
+    if (audioContext.state === "suspended") {
+      audioContext.resume();
+    }
+
+    const now = audioContext.currentTime;
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.type = "sine";
+
+    if (type === "impact") {
+      oscillator.frequency.setValueAtTime(110,now);
+      oscillator.frequency.exponentialRampToValueAtTime(
+        55,now + .8
+      );
+
+      gain.gain.setValueAtTime(.0001,now);
+      gain.gain.exponentialRampToValueAtTime(.16,now + .04);
+      gain.gain.exponentialRampToValueAtTime(.0001,now + .9);
+
+      oscillator.start(now);
+      oscillator.stop(now + 1);
+    }
+
+    else {
+      oscillator.frequency.setValueAtTime(440,now);
+      oscillator.frequency.exponentialRampToValueAtTime(
+        660,now + .45
+      );
+
+      gain.gain.setValueAtTime(.0001,now);
+      gain.gain.exponentialRampToValueAtTime(.035,now + .08);
+      gain.gain.exponentialRampToValueAtTime(.0001,now + .6);
+
+      oscillator.start(now);
+      oscillator.stop(now + .7);
+    }
+
+  } catch(error) {
+    console.warn("Broadcast accent unavailable:",error);
+  }
+
+}
+
+
+/* Attempt audio as soon as the page loads */
+
+prepareAudio();
+
+window.addEventListener("load",() => {
+  startStandbyMusic();
+});
+
+
+/* =====================================================
+   PLAYBACK MESSAGE
+   ===================================================== */
+
+function showPlaybackMessage(message) {
+
+  playbackMessage.textContent = message;
+  playbackMessage.classList.add("show");
+
+}
+
+function hidePlaybackMessage() {
+
+  playbackMessage.classList.remove("show");
+
+}
+
+
+/* =====================================================
+   PROGRESSIVE IDENTITY PRESENTATION
+   ===================================================== */
+
+function showIdentity(item) {
+
+  document.getElementById("identity-kicker").textContent =
+    item.kicker;
+
+  document.getElementById("identity-title").textContent =
+    item.title;
+
+  document.getElementById("identity-description").textContent =
+    item.description;
+
+  identity.classList.remove("show");
+
+  void identity.offsetWidth;
+
+  identity.classList.add("show");
+
+  playBroadcastAccent("soft");
+
+  setTimeout(() => {
+    identity.classList.remove("show");
+  },SETTINGS.identityDuration);
+
+}
+
+
+function runIdentitySequence() {
+
+  if (programmePlaybackActive) return;
+
+  const item = IDENTITIES[identityIndex];
+
+  showIdentity(item);
+
+  identityIndex =
+    (identityIndex + 1) % IDENTITIES.length;
+
+}
+
+
+function startIdentityCycle() {
+
+  if (identityTimer) return;
+
+  identityTimer = setInterval(() => {
+
+    if (!programmePlaybackActive) {
+      runIdentitySequence();
+    }
+
+  },SETTINGS.identityRest);
+
+}
+
+
+function stopIdentityCycle() {
+
+  if (identityTimer) {
+    clearInterval(identityTimer);
+    identityTimer = null;
+  }
+
+  identity.classList.remove("show");
+
+}
+
+
+/* =====================================================
+   VIDEO PLAYER
+   ===================================================== */
+
+function destroyHLS() {
+
+  if (hlsInstance) {
+    hlsInstance.destroy();
+    hlsInstance = null;
+  }
+
+}
+
+
+function loadProgramme(programme) {
+
+  destroyHLS();
+
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
+
+  const url = programme.url;
+
+  if (!url) {
+    throw new Error("Programme URL is missing.");
+  }
+
+  video.volume = SETTINGS.videoVolume;
+
+  video.muted = false;
+
+  const isHLS = url.toLowerCase().includes(".m3u8");
+
+  if (isHLS &&
+      window.Hls &&
+      Hls.isSupported()) {
+
+    hlsInstance = new Hls({
+      enableWorker:true,
+      lowLatencyMode:true,
+      backBufferLength:30
+    });
+
+    hlsInstance.loadSource(url);
+    hlsInstance.attachMedia(video);
+
+    hlsInstance.on(Hls.Events.ERROR,(event,data) => {
+
+      if (data.fatal) {
+
+        console.error("Fatal HLS error:",data);
+
+        if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
+          hlsInstance.startLoad();
+        }
+
+        else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
+          hlsInstance.recoverMediaError();
+        }
+
+        else {
+          destroyHLS();
+          returnToStandby();
+        }
+
+      }
+
+    });
+
+  }
+
+  else {
+
+    video.src = url;
+    video.load();
+
+  }
+
+}
+
+
+/* =====================================================
+   PROGRAMME START
+   ===================================================== */
+
+async function startProgramme(programme) {
+
+  if (!programme || !programme.url) return;
+
+  const key = programme.start + "|" + programme.url;
+
+  if (currentPlaybackKey === key &&
+      programmePlaybackActive) {
+    return;
+  }
+
+  currentPlaybackKey = key;
+  currentProgramme = programme;
+  currentProgrammeKey = key;
+
+  programmeStartAttempted = true;
+  programmePlaybackActive = true;
+
+  stopIdentityCycle();
+
+  stopStandbyMusic();
+
+  standby.classList.add("hidden");
+  videoStage.classList.add("active");
+
+  videoStatus.textContent =
+    "PHRINUSOMYIS TV · " + programme.title;
+
+  playBroadcastAccent("impact");
+
+  try {
+
+    loadProgramme(programme);
+
+    await waitForVideoReady();
+
+    video.muted = false;
+    video.volume = SETTINGS.videoVolume;
+
+    await video.play();
+
+    hidePlaybackMessage();
+
+  }
+
+  catch(error) {
+
+    console.error("Programme playback error:",error);
+
+    showPlaybackMessage(
+      "PROGRAMME READY — PLAYBACK AWAITS BROWSER PERMISSION"
+    );
+
+  }
+
+}
+
+
+function waitForVideoReady() {
+
+  return new Promise((resolve,reject) => {
+
+    if (video.readyState >= 2) {
+      resolve();
+      return;
+    }
+
+    const timeout = setTimeout(() => {
+      reject(new Error("Video loading timed out."));
+    },20000);
+
+    video.addEventListener("canplay",() => {
+      clearTimeout(timeout);
+      resolve();
+    },{once:true});
+
+    video.addEventListener("error",() => {
+      clearTimeout(timeout);
+      reject(new Error("Video could not be loaded."));
+    },{once:true});
+
+  });
+
+}
+
+
+/* =====================================================
+   RETURN TO STANDBY
+   ===================================================== */
+
+function returnToStandby() {
+
+  if (!programmePlaybackActive &&
+      !videoStage.classList.contains("active")) {
+    return;
+  }
+
+  programmePlaybackActive = false;
+  programmeStartAttempted = false;
+
+  currentProgramme = null;
+  currentProgrammeKey = null;
+  currentPlaybackKey = null;
+
+  video.pause();
+
+  destroyHLS();
+
+  video.removeAttribute("src");
+  video.load();
+
+  videoStage.classList.remove("active");
+
+  standby.classList.remove("hidden");
+
+  hidePlaybackMessage();
+
+  startStandbyMusic();
+
+  startIdentityCycle();
+
+}
+
+
+/* =====================================================
+   UTC SCHEDULE ENGINE
+   ===================================================== */
+
+function getCurrentProgramme() {
+
+  const now = Date.now();
+
+  const matching = PROGRAMME_SCHEDULE
+    .filter(programme => {
+
+      if (!programme.enabled) return false;
+
+      if (!programme.url) return false;
+
+      const start = Date.parse(programme.start);
+      const end = Date.parse(programme.end);
+
+      if (!Number.isFinite(start) ||
+          !Number.isFinite(end) ||
+          end <= start) {
+        return false;
+      }
+
+      return now >= start && now < end;
+
+    })
+    .sort((a,b) =>
+      Date.parse(a.start) - Date.parse(b.start)
+    );
+
+  return matching.length ? matching[0] : null;
+
+}
+
+
+function checkSchedule() {
+
+  const programme = getCurrentProgramme();
+
+  if (programme) {
+
+    const key = programme.start + "|" + programme.url;
+
+    if (currentProgrammeKey !== key) {
+      startProgramme(programme);
+    }
+
+    return;
+  }
+
+  if (programmePlaybackActive) {
+    returnToStandby();
+  }
+
+}
+
+
+/* Check schedule immediately and continuously */
+
+checkSchedule();
+
+setInterval(checkSchedule,SETTINGS.checkInterval);
+
+
+/* =====================================================
+   VIDEO EVENTS
+   ===================================================== */
+
+video.addEventListener("ended",() => {
+
+  returnToStandby();
+
+});
+
+
+video.addEventListener("error",() => {
+
+  if (programmePlaybackActive) {
+
+    showPlaybackMessage(
+      "PROGRAMME SIGNAL INTERRUPTED"
+    );
+
+  }
+
+});
+
+
+video.addEventListener("playing",() => {
+
+  hidePlaybackMessage();
+
+});
+
+
+/* =====================================================
+   FULLSCREEN + AUDIO UNLOCK
+   ===================================================== */
+
+async function unlockBroadcastAudio() {
+
+  soundUnlocked = true;
+
+  try {
+
+    if (!audioContext) {
+      audioContext = new (
+        window.AudioContext ||
+        window.webkitAudioContext
+      )();
+    }
+
+    if (audioContext.state === "suspended") {
+      await audioContext.resume();
+    }
+
+  } catch(error) {
+    console.warn("Audio context could not resume:",error);
+  }
+
+  if (programmePlaybackActive) {
+
+    if (video.paused) {
+
+      try {
+        video.muted = false;
+        await video.play();
+        hidePlaybackMessage();
+      } catch(error) {
+        showPlaybackMessage(
+          "VIDEO PLAYBACK IS WAITING FOR BROWSER PERMISSION"
+        );
+      }
+
+    }
+
+  }
+
+  else {
+
+    startStandbyMusic();
+
+  }
+
+}
+
+
+async function toggleFullscreen() {
+
+  await unlockBroadcastAudio();
+
+  try {
+
+    if (!document.fullscreenElement) {
+
+      const target = document.getElementById("broadcast");
+
+      if (target.requestFullscreen) {
+        await target.requestFullscreen();
+      }
+
+      else if (target.webkitRequestFullscreen) {
+        target.webkitRequestFullscreen();
+      }
+
+    }
+
+    else {
+
+      if (document.exitFullscreen) {
+        await document.exitFullscreen();
+      }
+
+    }
+
+  } catch(error) {
+    console.warn("Fullscreen unavailable:",error);
+  }
+
+}
+
+
+fullscreenButton.addEventListener("click",toggleFullscreen);
+
+
+/* =====================================================
+   INITIAL BROADCAST PRESENTATION
+   ===================================================== */
+
+startIdentityCycle();
+
+
+/* If the page becomes visible again, recheck schedule */
+
+document.addEventListener("visibilitychange",() => {
+
+  if (!document.hidden) {
+
+    checkSchedule();
+
+    if (!programmePlaybackActive) {
+      startStandbyMusic();
+    }
+
+  }
+
+});
+
+
+/* Recover the schedule after device sleep or network changes */
+
+window.addEventListener("pageshow",checkSchedule);
+
+window.addEventListener("online",checkSchedule);
+
+</script>
+
+</body>
+</html>
