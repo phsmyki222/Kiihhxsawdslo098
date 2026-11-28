@@ -198,7 +198,14 @@ button{color:inherit}
   display:grid;
   place-items:center;
   perspective:1200px;
-  transform-style:preserve-3d
+  transform-style:preserve-3d;
+  transition:opacity .7s ease,visibility .7s ease
+}
+
+#camera.hidden{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none
 }
 
 #camera-rig{
@@ -330,11 +337,11 @@ button{color:inherit}
   z-index:8;
   display:grid;
   place-items:center;
-  padding:30px;
+  padding:36px 24px 110px;
   opacity:0;
   visibility:hidden;
-  background:radial-gradient(ellipse at center,rgba(75,8,17,.32),transparent 65%);
-  transition:opacity 1s ease,visibility 1s ease
+  background:#060508;
+  transition:opacity .85s ease,visibility .85s ease
 }
 
 #story.active{
@@ -343,11 +350,11 @@ button{color:inherit}
 }
 
 .story-content{
-  width:min(90vw,1000px);
+  width:min(90vw,920px);
   text-align:center;
   opacity:0;
-  transform:translateY(35px) scale(.94);
-  transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity 1.2s ease
+  transform:translateY(28px) scale(.96);
+  transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity 1s ease
 }
 
 #story.active .story-content{
@@ -356,20 +363,20 @@ button{color:inherit}
 }
 
 .story-kicker{
-  margin-bottom:27px;
+  margin-bottom:22px;
   color:#df3442;
-  font-size:clamp(8px,1.1vw,12px);
+  font-size:clamp(9px,1.2vw,12px);
   font-weight:700;
-  letter-spacing:.48em;
+  letter-spacing:.42em;
   text-transform:uppercase
 }
 
 .story-title{
   font-family:"Barlow Condensed",Impact,sans-serif;
-  font-size:clamp(43px,9vw,112px);
+  font-size:clamp(42px,8.5vw,108px);
   font-weight:900;
-  line-height:.95;
-  letter-spacing:.025em;
+  line-height:.96;
+  letter-spacing:.03em;
   text-transform:uppercase;
   color:transparent;
   background:linear-gradient(180deg,#fff 0%,#d0d0d5 35%,#747781 65%,#fff 100%);
@@ -381,24 +388,24 @@ button{color:inherit}
 .story-line{
   width:90px;
   height:2px;
-  margin:30px auto;
+  margin:26px auto;
   background:linear-gradient(90deg,transparent,#d91b2b,transparent)
 }
 
 .story-description{
-  max-width:780px;
-  margin:27px auto 0;
-  color:#d2cbd0;
-  font-size:clamp(12px,1.6vw,17px);
+  max-width:720px;
+  margin:0 auto 24px;
+  color:#dbd4d8;
+  font-size:clamp(13px,1.6vw,17px);
   font-weight:300;
-  line-height:2;
-  letter-spacing:.07em
+  line-height:1.85;
+  letter-spacing:.05em
 }
 
 .story-footer{
   color:#b5a9a9;
-  font-size:9px;
-  letter-spacing:.35em;
+  font-size:10px;
+  letter-spacing:.32em;
   text-transform:uppercase
 }
 
@@ -412,12 +419,14 @@ button{color:inherit}
   opacity:0;
   visibility:hidden;
   background:radial-gradient(ellipse at 50% 55%,#420810 0%,#160609 38%,#050507 78%);
-  transition:opacity 1.2s ease,visibility 1.2s ease
+  transition:opacity 1s ease,visibility 1s ease;
+  pointer-events:none
 }
 
 #coming-soon.active{
   opacity:1;
-  visibility:visible
+  visibility:visible;
+  pointer-events:auto
 }
 
 .coming-ring{
@@ -445,8 +454,8 @@ button{color:inherit}
   position:relative;
   text-align:center;
   opacity:0;
-  transform:scale(1.25);
-  transition:opacity 1.5s ease,transform 1.5s cubic-bezier(.2,.8,.2,1)
+  transform:scale(1.2);
+  transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.8,.2,1)
 }
 
 #coming-soon.active .coming-content{
@@ -879,7 +888,10 @@ button{color:inherit}
   #volume{width:52px}
   #video-bug{top:16px;right:15px;font-size:9px}
   #video-caption{left:15px;bottom:125px;font-size:8px}
-  .story-description{line-height:1.7;letter-spacing:.03em}
+  #story{padding:28px 18px 115px}
+  .story-kicker{margin-bottom:14px;letter-spacing:.26em}
+  .story-line{margin:18px auto}
+  .story-description{line-height:1.65;letter-spacing:.03em;margin-bottom:18px}
 }
 
 @media(orientation:landscape) and (max-height:500px){
@@ -1026,7 +1038,8 @@ button{color:inherit}
    PHRINUSOMYIS TV CONFIGURATION
 
    SOUNDTRACK:
-   https://phrinusomyis.com/lovely.mp3
+   Tries ./loveyou.mp3 in your repo first, then falls back
+   to https://phrinusomyis.com/lovely.mp3 if needed.
 
    VIDEO:
    Add direct MP4, WebM or HLS .m3u8 video URLs.
@@ -1037,7 +1050,10 @@ button{color:inherit}
    ========================================================= */
 
 const CONFIG = {
-  songURL: "https://phrinusomyis.com/lovely.mp3",
+  songURLs: [
+    "./loveyou.mp3",
+    "https://phrinusomyis.com/lovely.mp3"
+  ],
   songVolume: 0.85,
   presentationRepeat: true,
 
@@ -1130,6 +1146,7 @@ const PRESENTATION = [
 
 const $ = id => document.getElementById(id);
 
+const cameraLayer = $("camera");
 const lettersElement = $("letters");
 const cameraRig = $("camera-rig");
 const story = $("story");
@@ -1153,7 +1170,7 @@ let programmeActive = false;
 let activeProgrammeKey = null;
 let messageTimer = null;
 let failedProgrammeKey = null;
-let userUnlockedAudio = false;
+let songCandidateIndex = 0;
 
 
 /* =========================================================
@@ -1199,8 +1216,11 @@ function isPlaceholder(url,token){
   return !url || url.includes(token);
 }
 
-function validSongURL(){
-  return typeof CONFIG.songURL === "string" && CONFIG.songURL.trim().length > 0;
+function getSongCandidates(){
+  const list = Array.isArray(CONFIG.songURLs)
+    ? CONFIG.songURLs
+    : (CONFIG.songURL ? [CONFIG.songURL] : []);
+  return list.map(u => String(u || "").trim()).filter(Boolean);
 }
 
 function formatUTCTime(timestamp){
@@ -1219,6 +1239,19 @@ function formatUTCDate(timestamp){
     day:"2-digit",
     month:"short"
   }).format(new Date(timestamp)).toUpperCase();
+}
+
+
+/* =========================================================
+   SCENE VISIBILITY (PREVENTS OVERLAPPING TEXT)
+   ========================================================= */
+
+function setStageMode(mode){
+  // mode: "letters" | "story" | "coming" | "video"
+  cameraLayer.classList.toggle("hidden", mode !== "letters");
+  story.classList.toggle("active", mode === "story");
+  comingSoon.classList.toggle("active", mode === "coming");
+  videoStage.classList.toggle("active", mode === "video");
 }
 
 
@@ -1321,21 +1354,22 @@ async function assembleWord(word,generation){
 async function showStorySlide(item,generation){
   if(generation !== presentationGeneration || programmeActive) return;
 
+  setStageMode("story");
+
   $("story-kicker").textContent = item.kicker;
   $("story-title").textContent = item.title;
   $("story-description").textContent = item.description;
   $("story-footer").textContent = item.footer;
 
   cameraMove(item.camera);
-  story.classList.add("active");
 
   await wait(item.duration);
 
-  if(generation === presentationGeneration){
+  if(generation === presentationGeneration && !programmeActive){
     story.classList.remove("active");
   }
 
-  await wait(1100);
+  await wait(900);
 }
 
 async function showComingSoon(generation){
@@ -1343,19 +1377,19 @@ async function showComingSoon(generation){
 
   cameraMove("pull");
 
-  await wait(700);
+  await wait(500);
 
   if(generation !== presentationGeneration || programmeActive) return;
 
-  comingSoon.classList.add("active");
+  setStageMode("coming");
 
   await wait(10000);
 
-  if(generation === presentationGeneration){
+  if(generation === presentationGeneration && !programmeActive){
     comingSoon.classList.remove("active");
   }
 
-  await wait(1200);
+  await wait(900);
 }
 
 
@@ -1374,8 +1408,7 @@ async function runPresentation(){
     do{
       if(programmeActive || generation !== presentationGeneration) break;
 
-      story.classList.remove("active");
-      comingSoon.classList.remove("active");
+      setStageMode("letters");
 
       $("network-mark").classList.remove("visible");
       $("eyebrow").classList.remove("show");
@@ -1384,7 +1417,7 @@ async function runPresentation(){
 
       cameraMove("high");
 
-      await wait(1500);
+      await wait(1200);
 
       await assembleWord("PHRINUSOMYIS",generation);
 
@@ -1640,12 +1673,9 @@ async function startProgramme(item){
 
   stopSong();
 
-  story.classList.remove("active");
-  comingSoon.classList.remove("active");
-
   $("network-mark").classList.remove("visible");
 
-  videoStage.classList.add("active");
+  setStageMode("video");
   $("video-caption").textContent = item.title;
 
   clearVideo();
@@ -1743,11 +1773,11 @@ function returnToPresentation(){
 
   clearVideo();
 
-  videoStage.classList.remove("active");
+  setStageMode("letters");
 
   hideMessage();
 
-  startSong();
+  startSong(false);
   runPresentation();
 }
 
@@ -1771,7 +1801,7 @@ function checkSchedule(){
 
     if(programmeActive){
       returnToPresentation();
-    }else if(!soundtrack.paused === false && soundtrack.paused){
+    }else if(soundtrack.paused){
       startSong(false);
     }
   }
@@ -1784,15 +1814,28 @@ function checkSchedule(){
    SOUND CONTROLS
    ========================================================= */
 
-function ensureSongSource(){
-  if(!validSongURL()) return false;
-  const resolved = new URL(CONFIG.songURL.trim(), window.location.href).href;
+function setSongSourceForIndex(idx){
+  const candidates = getSongCandidates();
+  if(!candidates.length) return false;
+  const safeIdx = ((idx % candidates.length) + candidates.length) % candidates.length;
+  songCandidateIndex = safeIdx;
+  const resolved = new URL(candidates[safeIdx], window.location.href).href;
   if(soundtrack.src !== resolved){
     soundtrack.src = resolved;
     soundtrack.load();
   }
   return true;
 }
+
+soundtrack.addEventListener("error", () => {
+  const candidates = getSongCandidates();
+  if(songCandidateIndex + 1 < candidates.length){
+    setSongSourceForIndex(songCandidateIndex + 1);
+    if(!programmeActive){
+      soundtrack.play().catch(() => {});
+    }
+  }
+});
 
 function updateSoundIcon(muted){
   $("sound-button").innerHTML = muted
@@ -1808,7 +1851,7 @@ function updateSoundIcon(muted){
 }
 
 async function startSong(interactive=false){
-  if(!ensureSongSource() || programmeActive) return false;
+  if(!setSongSourceForIndex(songCandidateIndex) || programmeActive) return false;
 
   const vol = Number($("volume").value);
   if(vol === 0 && interactive){
@@ -1829,7 +1872,6 @@ async function startSong(interactive=false){
 
   try{
     await soundtrack.play();
-    userUnlockedAudio = true;
     updateSoundIcon(soundtrack.muted || soundtrack.volume === 0);
     return true;
   }catch(e){
@@ -1866,7 +1908,7 @@ async function toggleSound(){
     return;
   }
 
-  if(!ensureSongSource()) return;
+  if(!setSongSourceForIndex(songCandidateIndex)) return;
 
   if(soundtrack.paused){
     soundtrack.muted = false;
@@ -1876,7 +1918,6 @@ async function toggleSound(){
 
     try{
       await soundtrack.play();
-      userUnlockedAudio = true;
     }catch(e){}
 
   }else{
@@ -1904,10 +1945,8 @@ function changeVolume(e){
       if(video.paused) video.play().catch(() => {});
     }else{
       soundtrack.muted = false;
-      if(soundtrack.paused && ensureSongSource()){
-        soundtrack.play().then(() => {
-          userUnlockedAudio = true;
-        }).catch(() => {});
+      if(soundtrack.paused && setSongSourceForIndex(songCandidateIndex)){
+        soundtrack.play().catch(() => {});
       }
     }
   }
