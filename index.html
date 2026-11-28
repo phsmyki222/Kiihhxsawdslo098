@@ -46,7 +46,7 @@
     href="https://tv.phrinusomyis.com/"
   >
 
-  <!-- Open Graph -->
+  <!-- Social sharing -->
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PHRINUSOMYIS TV">
@@ -76,20 +76,9 @@
     content="https://tv.phrinusomyis.com/phrinusomyis-tv.jpg"
   >
 
-  <meta
-    property="og:image:type"
-    content="image/jpeg"
-  >
-
-  <meta
-    property="og:image:width"
-    content="1200"
-  >
-
-  <meta
-    property="og:image:height"
-    content="630"
-  >
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
 
   <meta
     property="og:image:alt"
@@ -97,8 +86,6 @@
   >
 
   <meta property="og:locale" content="en_GB">
-
-  <!-- X / Twitter -->
 
   <meta name="twitter:card" content="summary_large_image">
 
@@ -124,10 +111,7 @@
 
   <!-- Full-screen application settings -->
 
-  <meta
-    name="apple-mobile-web-app-capable"
-    content="yes"
-  >
+  <meta name="apple-mobile-web-app-capable" content="yes">
 
   <meta
     name="apple-mobile-web-app-status-bar-style"
@@ -139,25 +123,14 @@
     content="PHRINUSOMYIS TV"
   >
 
-  <meta
-    name="mobile-web-app-capable"
-    content="yes"
-  >
+  <meta name="mobile-web-app-capable" content="yes">
 
   <link
     rel="manifest"
     href='data:application/manifest+json,{"name":"PHRINUSOMYIS TV","short_name":"PHRINUSOMYIS TV","description":"International sports television service of PHRINUSOMYIS.","id":"https://tv.phrinusomyis.com/","start_url":"/","scope":"/","display":"fullscreen","orientation":"any","background_color":"#050507","theme_color":"#050507","categories":["sports","entertainment"]}'
   >
 
-  <!--
-    PHRINUSOMYIS TV structured data
-
-    Main organisation:
-    https://phrinusomyis.com/
-
-    Television service:
-    https://tv.phrinusomyis.com/
-  -->
+  <!-- TV channel schema -->
 
   <script type="application/ld+json">
   {
@@ -219,17 +192,6 @@
         "alternateName": "PHRINUSOMYIS Television",
         "description": "The international sports television channel of PHRINUSOMYIS.",
         "url": "https://tv.phrinusomyis.com/",
-        "mainEntityOfPage": {
-          "@id": "https://tv.phrinusomyis.com/#webpage"
-        },
-        "image": {
-          "@type": "ImageObject",
-          "url": "https://tv.phrinusomyis.com/phrinusomyis-tv.jpg",
-          "contentUrl": "https://tv.phrinusomyis.com/phrinusomyis-tv.jpg",
-          "width": 1200,
-          "height": 630,
-          "caption": "PHRINUSOMYIS TV"
-        },
         "genre": [
           "Sports",
           "Sports Television"
@@ -240,6 +202,14 @@
         },
         "owner": {
           "@id": "https://phrinusomyis.com/#organization"
+        },
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://tv.phrinusomyis.com/phrinusomyis-tv.jpg",
+          "contentUrl": "https://tv.phrinusomyis.com/phrinusomyis-tv.jpg",
+          "width": 1200,
+          "height": 630,
+          "caption": "PHRINUSOMYIS TV"
         }
       },
       {
@@ -247,7 +217,6 @@
         "@id": "https://tv.phrinusomyis.com/#website",
         "url": "https://tv.phrinusomyis.com/",
         "name": "PHRINUSOMYIS TV",
-        "alternateName": "PHRINUSOMYIS Television",
         "description": "The international sports television service of PHRINUSOMYIS.",
         "publisher": {
           "@id": "https://phrinusomyis.com/#organization"
@@ -271,10 +240,6 @@
         },
         "publisher": {
           "@id": "https://phrinusomyis.com/#organization"
-        },
-        "primaryImageOfPage": {
-          "@type": "ImageObject",
-          "url": "https://tv.phrinusomyis.com/phrinusomyis-tv.jpg"
         },
         "inLanguage": "en-GB"
       }
@@ -658,7 +623,6 @@
       font-size: clamp(22px, 6.4vw, 104px);
       line-height: 1;
       font-weight: 900;
-      letter-spacing: 0;
       color: transparent;
       background:
         linear-gradient(
@@ -681,7 +645,6 @@
 
     .letter-space {
       display: inline-block;
-      flex: 0 0 auto;
       width: clamp(12px, 3vw, 40px);
     }
 
@@ -768,7 +731,6 @@
       margin-top: 15px;
       color: #e1d7d8;
       font-size: clamp(8px, 1.3vw, 14px);
-      font-weight: 400;
       letter-spacing: 0.32em;
       text-transform: uppercase;
       opacity: 0;
@@ -836,10 +798,10 @@
       background:
         linear-gradient(
           180deg,
-          #ffffff 0%,
+          #ffffff,
           #d0d0d5 35%,
           #747781 65%,
-          #ffffff 100%
+          #ffffff
         );
       -webkit-background-clip: text;
       background-clip: text;
@@ -889,7 +851,7 @@
       background:
         radial-gradient(
           ellipse at 50% 55%,
-          #420810 0%,
+          #420810,
           #160609 38%,
           #050507 78%
         );
@@ -969,10 +931,10 @@
       background:
         linear-gradient(
           180deg,
-          #ffb0b5 0%,
+          #ffb0b5,
           #f3293b 25%,
           #a20d19 55%,
-          #4b050d 100%
+          #4b050d
         );
       -webkit-background-clip: text;
       background-clip: text;
@@ -1198,8 +1160,8 @@
     }
 
     #sound-button {
-      width: 24px;
-      height: 24px;
+      width: 28px;
+      height: 28px;
       display: grid;
       place-items: center;
       border: 0;
@@ -1443,13 +1405,10 @@
   >
 
     <!--
-      Audio does not autoplay.
+      No autoplay and no muted attribute.
 
-      First speaker click:
-      starts /loveyou.mp3 with sound.
-
-      Further speaker clicks:
-      mute or unmute without restarting the song.
+      Clicking the speaker or moving the volume slider above
+      zero starts the audio with sound.
     -->
 
     <audio
@@ -1663,168 +1622,107 @@
 
     <div id="shade"></div>
     <div id="scan"></div>
-
   </main>
 
   <script>
-    /* =====================================================
-       CONFIGURATION
-       ===================================================== */
-
     const CONFIG = {
       songURL: "/loveyou.mp3",
-
       songVolume: 0.85,
-
       presentationRepeat: true,
 
       schedule: [
         {
           title: "PHRINUSOMYIS OPENING NIGHT",
-
           description:
             "The official opening broadcast of PHRINUSOMYIS TV.",
-
           url: "PASTE_YOUR_VIDEO_URL_HERE",
-
           start: "2026-12-01T19:00:00Z",
-
           end: "2026-12-01T19:30:00Z",
-
           enabled: false
         },
-
         {
           title: "VIKQUATHEL",
-
           description:
             "Flagship international competition coverage.",
-
           url: "PASTE_YOUR_VIDEO_URL_HERE",
-
           start: "2026-12-01T20:00:00Z",
-
           end: "2026-12-01T21:00:00Z",
-
           enabled: false
         },
-
         {
           title: "INFLECTION SPORTS",
-
           description:
             "Analysis of the moments that changed the game.",
-
           url: "PASTE_YOUR_VIDEO_URL_HERE",
-
           start: "2026-12-01T21:30:00Z",
-
           end: "2026-12-01T22:00:00Z",
-
           enabled: false
         }
       ]
     };
 
-    /* =====================================================
-       PRESENTATION
-       ===================================================== */
-
     const PRESENTATION = [
       {
         kicker:
           "THE INTERNATIONAL SPORTS ORGANISATION",
-
         title:
           "PHRINUSOMYIS",
-
         description:
           "PHRINUSOMYIS is an international sports organisation bringing original sports identities, sporting events, media and broadcasting together under one global vision.",
-
         footer:
           "COMMANDING THE WORLD STAGE",
-
         duration: 11000,
-
         camera: "push"
       },
-
       {
         kicker:
           "ORIGINAL SPORTS IDENTITY AND FORMATS",
-
         title:
           "ZEAVIQ SPORTS",
-
         description:
           "ZEAVIQ SPORTS is the creative foundation for distinctive sporting concepts, original formats and new ways to present sporting experiences.",
-
         footer:
           "ORIGINAL SPORTS IDENTITIES AND FORMATS",
-
         duration: 12000,
-
         camera: "left"
       },
-
       {
         kicker:
           "A FLAGSHIP SPORTING EVENT",
-
         title:
           "VIKQUATHEL",
-
         description:
           "VIKQUATHEL is a flagship sporting event created to bring the organisation's sporting vision to life through an international competition experience.",
-
         footer:
           "A FLAGSHIP EVENT OF PHRINUSOMYIS",
-
         duration: 12000,
-
         camera: "right"
       },
-
       {
         kicker:
           "THE WEEKLY ALL-SPORTS PUBLICATION",
-
         title:
           "INFLECTION SPORTS",
-
         description:
           "INFLECTION SPORTS examines the week's important sporting events, explains what happened and why it matters, and identifies the moments that changed the game.",
-
         footer:
           "THE MOMENTS THAT CHANGE THE GAME",
-
         duration: 13000,
-
         camera: "push"
       },
-
       {
         kicker:
           "THE BROADCASTING PLATFORM",
-
         title:
           "PHRINUSOMYIS TV",
-
         description:
           "PHRINUSOMYIS TV presents sporting coverage, competitions, sports reporting, original programmes, documentaries and replays.",
-
         footer:
           "INTERNATIONAL SPORTS BROADCASTING",
-
         duration: 12000,
-
         camera: "high"
       }
     ];
-
-    /* =====================================================
-       ELEMENTS AND STATE
-       ===================================================== */
 
     const $ =
       id => document.getElementById(id);
@@ -1839,16 +1737,15 @@
     const message = $("message");
     const ticker = $("upcoming-ticker");
     const soundtrack = $("broadcast-audio");
+    const volumeSlider = $("volume");
+    const soundButton = $("sound-button");
 
     let hls = null;
-
     let presentationRunning = false;
     let presentationGeneration = 0;
-
     let programmeActive = false;
     let activeProgrammeKey = null;
     let failedProgrammeKey = null;
-
     let messageTimer = null;
     let wakeLockSentinel = null;
 
@@ -1911,10 +1808,6 @@
       }
     ];
 
-    /* =====================================================
-       GENERAL UTILITIES
-       ===================================================== */
-
     function wait(milliseconds) {
       return new Promise(resolve => {
         setTimeout(resolve, milliseconds);
@@ -1954,10 +1847,6 @@
       ).format(new Date(timestamp)) + " UTC";
     }
 
-    /* =====================================================
-       MEDIA SESSION
-       ===================================================== */
-
     function updateTVBroadcastSession(
       title = "PHRINUSOMYIS TV",
       isPlaying = false
@@ -1986,10 +1875,6 @@
       }
     }
 
-    /* =====================================================
-       SCREEN WAKE LOCK
-       ===================================================== */
-
     async function requestTVScreenWakeLock() {
       if (
         !("wakeLock" in navigator) ||
@@ -2015,10 +1900,6 @@
         );
       }
     }
-
-    /* =====================================================
-       PARTICLES AND CAMERA
-       ===================================================== */
 
     function createParticles() {
       const layer = $("particles");
@@ -2058,19 +1939,14 @@
       const moves = {
         high:
           "translate3d(0,-4%,180px) rotateX(-7deg)",
-
         left:
           "translate3d(-3%,0,150px) rotateX(2deg) rotateY(9deg)",
-
         right:
           "translate3d(3%,0,150px) rotateX(-2deg) rotateY(-9deg)",
-
         push:
           "translate3d(0,0,260px) scale(1.04)",
-
         pull:
           "translate3d(0,0,-150px) scale(.94)",
-
         level:
           "translate3d(0,0,0) rotateX(0) rotateY(0)"
       };
@@ -2101,10 +1977,6 @@
       );
     }
 
-    /* =====================================================
-       BRAND WORD
-       ===================================================== */
-
     function buildWord(word) {
       lettersElement.innerHTML = "";
 
@@ -2121,12 +1993,6 @@
             document.createElement("span");
 
           space.className = "letter-space";
-
-          space.setAttribute(
-            "aria-hidden",
-            "true"
-          );
-
           lettersElement.appendChild(space);
 
           return;
@@ -2201,10 +2067,6 @@
       $("brand-rule").classList.add("show");
     }
 
-    /* =====================================================
-       PRESENTATION
-       ===================================================== */
-
     async function showStorySlide(
       item,
       generation
@@ -2231,12 +2093,6 @@
       setStageMode("story");
 
       cameraMove(item.camera);
-
-      updateTVBroadcastSession(
-        item.title,
-        !soundtrack.paused &&
-        !soundtrack.muted
-      );
 
       await wait(item.duration);
 
@@ -2270,12 +2126,6 @@
       }
 
       setStageMode("coming");
-
-      updateTVBroadcastSession(
-        "PHRINUSOMYIS TV — Coming Soon",
-        !soundtrack.paused &&
-        !soundtrack.muted
-      );
 
       await wait(10000);
 
@@ -2312,12 +2162,6 @@
           }
 
           setStageMode("letters");
-
-          updateTVBroadcastSession(
-            "PHRINUSOMYIS TV",
-            !soundtrack.paused &&
-            !soundtrack.muted
-          );
 
           $("network-mark").classList.remove(
             "visible"
@@ -2386,10 +2230,6 @@
       }
     }
 
-    /* =====================================================
-       PROGRAMME SCHEDULE
-       ===================================================== */
-
     function getValidSchedule() {
       return CONFIG.schedule
         .filter(item => {
@@ -2453,10 +2293,6 @@
       return item.start + "|" + item.url;
     }
 
-    /* =====================================================
-       UPCOMING TICKER
-       ===================================================== */
-
     function formatCountdown(milliseconds) {
       if (milliseconds <= 0) {
         return "STARTING NOW";
@@ -2519,10 +2355,6 @@
       ticker.classList.add("visible");
     }
 
-    /* =====================================================
-       VIDEO
-       ===================================================== */
-
     function destroyHLS() {
       if (hls) {
         hls.destroy();
@@ -2550,63 +2382,35 @@
             return;
           }
 
-          let settled = false;
-
-          const finish = error => {
-            if (settled) {
-              return;
-            }
-
-            settled = true;
-
-            clearTimeout(timer);
-
-            video.removeEventListener(
-              "loadedmetadata",
-              loaded
-            );
-
-            video.removeEventListener(
-              "error",
-              failed
-            );
-
-            if (error) {
-              reject(error);
-            } else {
-              resolve();
-            }
-          };
-
-          const loaded =
-            () => finish();
-
-          const failed =
-            () => finish(
-              new Error(
-                "Media loading failed"
-              )
-            );
-
           const timer =
-            setTimeout(
-              () => finish(
+            setTimeout(() => {
+              reject(
                 new Error(
                   "Media loading timed out"
                 )
-              ),
-              timeoutMilliseconds
-            );
+              );
+            }, timeoutMilliseconds);
 
           video.addEventListener(
             "loadedmetadata",
-            loaded,
+            () => {
+              clearTimeout(timer);
+              resolve();
+            },
             { once: true }
           );
 
           video.addEventListener(
             "error",
-            failed,
+            () => {
+              clearTimeout(timer);
+
+              reject(
+                new Error(
+                  "Media loading failed"
+                )
+              );
+            },
             { once: true }
           );
         }
@@ -2633,18 +2437,13 @@
       presentationGeneration += 1;
       presentationRunning = false;
 
-      stopSong();
+      soundtrack.pause();
 
       $("network-mark").classList.remove(
         "visible"
       );
 
       setStageMode("video");
-
-      updateTVBroadcastSession(
-        item.title,
-        true
-      );
 
       $("video-caption").textContent =
         item.title;
@@ -2667,49 +2466,14 @@
               backBufferLength: 30
             });
 
-          hls.on(
-            window.Hls.Events.ERROR,
-            (event, data) => {
-              if (data && data.fatal) {
-                showMessage(
-                  "THE SCHEDULED STREAM IS UNAVAILABLE"
-                );
-
-                setTimeout(() => {
-                  if (
-                    programmeActive &&
-                    activeProgrammeKey === key
-                  ) {
-                    failProgramme(key);
-                  }
-                }, 3500);
-              }
-            }
-          );
-
           hls.loadSource(item.url);
           hls.attachMedia(video);
-        } else if (
-          isHLS &&
-          video.canPlayType(
-            "application/vnd.apple.mpegurl"
-          )
-        ) {
-          video.src = item.url;
-          video.load();
         } else {
           video.src = item.url;
           video.load();
         }
 
         await waitForVideoMetadata();
-
-        if (
-          !programmeActive ||
-          activeProgrammeKey !== key
-        ) {
-          return;
-        }
 
         const elapsedSeconds =
           Math.max(
@@ -2724,21 +2488,14 @@
           Number.isFinite(video.duration) &&
           elapsedSeconds < video.duration - 1
         ) {
-          try {
-            video.currentTime =
-              elapsedSeconds;
-          } catch (error) {
-            console.warn(
-              "Could not seek programme:",
-              error
-            );
-          }
+          video.currentTime = elapsedSeconds;
         }
 
         video.volume =
-          Number($("volume").value);
+          Number(volumeSlider.value);
 
         video.muted = false;
+        video.defaultMuted = false;
 
         await video.play();
 
@@ -2751,33 +2508,17 @@
           error
         );
 
-        failProgramme(key);
-      }
-    }
+        failedProgrammeKey = key;
 
-    function failProgramme(key) {
-      if (
-        !programmeActive ||
-        activeProgrammeKey !== key
-      ) {
-        return;
-      }
+        showMessage(
+          "PROGRAMME COULD NOT START",
+          4500
+        );
 
-      failedProgrammeKey = key;
-
-      showMessage(
-        "PROGRAMME COULD NOT START — CHECK THE VIDEO URL, FORMAT AND PLAYBACK PERMISSION",
-        4500
-      );
-
-      setTimeout(() => {
-        if (
-          programmeActive &&
-          activeProgrammeKey === key
-        ) {
+        setTimeout(() => {
           returnToPresentation();
-        }
-      }, 4500);
+        }, 4500);
+      }
     }
 
     function returnToPresentation() {
@@ -2794,19 +2535,7 @@
 
       hideMessage();
 
-      /*
-        The station soundtrack is not restarted
-        automatically.
-
-        The viewer must press the speaker button again.
-      */
-
       syncSoundUI();
-
-      updateTVBroadcastSession(
-        "PHRINUSOMYIS TV",
-        false
-      );
 
       runPresentation();
     }
@@ -2837,42 +2566,25 @@
     }
 
     /* =====================================================
-       SOUND
-
-       Initial state:
-       - Audio is stopped.
-       - Nothing plays automatically.
-
-       First speaker click:
-       - Starts /loveyou.mp3.
-       - Sound is audible.
-
-       Later speaker clicks:
-       - Mute or unmute.
-       - Muting does not restart the music.
-
-       Volume slider:
-       - Changes volume.
-       - Does not start the soundtrack before the first
-         speaker click.
+       CORRECTED AUDIO
        ===================================================== */
 
     function syncSoundUI() {
-      const volume =
-        Number($("volume").value);
+      const selectedVolume =
+        Number(volumeSlider.value);
 
-      const currentMedia =
+      const activeMedia =
         programmeActive
           ? video
           : soundtrack;
 
-      const audioInactive =
-        currentMedia.paused ||
-        currentMedia.muted ||
-        volume === 0;
+      const silent =
+        activeMedia.paused ||
+        activeMedia.muted ||
+        selectedVolume === 0;
 
-      $("sound-button").innerHTML =
-        audioInactive
+      soundButton.innerHTML =
+        silent
           ? `
             <svg viewBox="0 0 24 24">
               <path d="M4 10v4h4l5 4V6l-5 4H4z"></path>
@@ -2888,16 +2600,16 @@
           `;
 
       const label =
-        audioInactive
+        silent
           ? "Play broadcast audio"
           : "Mute broadcast audio";
 
-      $("sound-button").setAttribute(
+      soundButton.setAttribute(
         "aria-label",
         label
       );
 
-      $("sound-button").setAttribute(
+      soundButton.setAttribute(
         "title",
         label
       );
@@ -2912,16 +2624,12 @@
         !soundtrack.getAttribute("src") &&
         CONFIG.songURL
       ) {
-        soundtrack.setAttribute(
-          "src",
-          CONFIG.songURL
-        );
-
+        soundtrack.src = CONFIG.songURL;
         soundtrack.load();
       }
 
       let volume =
-        Number($("volume").value);
+        Number(volumeSlider.value);
 
       if (
         !Number.isFinite(volume) ||
@@ -2929,13 +2637,18 @@
       ) {
         volume = CONFIG.songVolume;
 
-        $("volume").value =
+        volumeSlider.value =
           String(volume);
       }
 
-      soundtrack.loop = true;
-      soundtrack.volume = volume;
+      /*
+        Remove every muted state before play().
+      */
+
       soundtrack.muted = false;
+      soundtrack.defaultMuted = false;
+      soundtrack.volume = volume;
+      soundtrack.loop = true;
 
       try {
         await soundtrack.play();
@@ -2952,12 +2665,12 @@
         return true;
       } catch (error) {
         console.error(
-          "Broadcast audio could not start:",
+          "Could not start /loveyou.mp3:",
           error
         );
 
         showMessage(
-          "PRESS THE SPEAKER TO START BROADCAST AUDIO"
+          "AUDIO COULD NOT START — CHECK /loveyou.mp3"
         );
 
         syncSoundUI();
@@ -2966,46 +2679,39 @@
       }
     }
 
-    function stopSong() {
-      soundtrack.pause();
-
-      try {
-        soundtrack.currentTime = 0;
-      } catch (error) {
-        console.warn(
-          "Could not reset soundtrack:",
-          error
-        );
-      }
-
-      syncSoundUI();
-    }
-
     async function toggleSound() {
       const selectedVolume =
-        Number($("volume").value);
-
-      /*
-        Scheduled programme audio
-      */
+        Number(volumeSlider.value);
 
       if (programmeActive) {
         if (video.paused) {
-          video.muted = false;
+          let volume =
+            selectedVolume;
 
-          video.volume =
-            selectedVolume > 0
-              ? selectedVolume
-              : CONFIG.songVolume;
-
-          if (selectedVolume <= 0) {
-            $("volume").value =
-              String(CONFIG.songVolume);
+          if (volume <= 0) {
+            volume = CONFIG.songVolume;
+            volumeSlider.value =
+              String(volume);
           }
+
+          video.volume = volume;
+          video.muted = false;
+          video.defaultMuted = false;
 
           await video.play().catch(() => {});
         } else {
           video.muted = !video.muted;
+
+          if (
+            !video.muted &&
+            selectedVolume <= 0
+          ) {
+            volumeSlider.value =
+              String(CONFIG.songVolume);
+
+            video.volume =
+              CONFIG.songVolume;
+          }
         }
 
         syncSoundUI();
@@ -3014,9 +2720,7 @@
       }
 
       /*
-        Soundtrack has not started yet.
-
-        Speaker click starts it with sound.
+        First speaker click starts the soundtrack.
       */
 
       if (soundtrack.paused) {
@@ -3025,20 +2729,24 @@
       }
 
       /*
-        Soundtrack is already running.
-
-        Speaker now acts as a standard TV mute control.
+        Once playing, speaker toggles mute.
       */
 
       soundtrack.muted =
         !soundtrack.muted;
 
-      syncSoundUI();
+      if (
+        !soundtrack.muted &&
+        Number(volumeSlider.value) <= 0
+      ) {
+        volumeSlider.value =
+          String(CONFIG.songVolume);
 
-      updateTVBroadcastSession(
-        "PHRINUSOMYIS TV Broadcast",
-        !soundtrack.muted
-      );
+        soundtrack.volume =
+          CONFIG.songVolume;
+      }
+
+      syncSoundUI();
     }
 
     async function changeVolume(event) {
@@ -3054,13 +2762,15 @@
       if (programmeActive) {
         video.volume = volume;
 
-        /*
-          Volume changes affect the programme only
-          after its playback has started.
-        */
+        if (volume === 0) {
+          video.muted = true;
+        } else {
+          video.muted = false;
+          video.defaultMuted = false;
 
-        if (!video.paused) {
-          video.muted = volume === 0;
+          if (video.paused) {
+            await video.play().catch(() => {});
+          }
         }
 
         syncSoundUI();
@@ -3068,22 +2778,45 @@
         return;
       }
 
-      /*
-        Before the first speaker click, changing the
-        slider only chooses the preferred volume.
-
-        It does not start the soundtrack.
-      */
-
       soundtrack.volume = volume;
 
-      if (soundtrack.paused) {
+      if (volume === 0) {
+        soundtrack.muted = true;
+
         syncSoundUI();
+
         return;
       }
 
-      soundtrack.muted =
-        volume === 0;
+      /*
+        Moving the slider above zero starts the audio,
+        removes mute and applies the selected volume.
+      */
+
+      soundtrack.muted = false;
+      soundtrack.defaultMuted = false;
+
+      if (soundtrack.paused) {
+        try {
+          await soundtrack.play();
+
+          hideMessage();
+
+          updateTVBroadcastSession(
+            "PHRINUSOMYIS TV Broadcast",
+            true
+          );
+        } catch (error) {
+          console.error(
+            "Could not start /loveyou.mp3:",
+            error
+          );
+
+          showMessage(
+            "AUDIO COULD NOT START — CHECK /loveyou.mp3"
+          );
+        }
+      }
 
       syncSoundUI();
     }
@@ -3104,27 +2837,31 @@
     );
 
     soundtrack.addEventListener(
-      "ended",
-      async () => {
-        if (programmeActive) {
-          return;
-        }
+      "error",
+      () => {
+        showMessage(
+          "AUDIO FILE NOT FOUND — CHECK /loveyou.mp3",
+          7000
+        );
 
-        try {
-          soundtrack.currentTime = 0;
-          await soundtrack.play();
-        } catch (error) {
-          console.warn(
-            "Soundtrack could not repeat:",
-            error
-          );
-        }
+        syncSoundUI();
       }
     );
 
-    /* =====================================================
-       CLOCK AND FULLSCREEN
-       ===================================================== */
+    video.addEventListener(
+      "play",
+      syncSoundUI
+    );
+
+    video.addEventListener(
+      "pause",
+      syncSoundUI
+    );
+
+    video.addEventListener(
+      "volumechange",
+      syncSoundUI
+    );
 
     function updateClock() {
       const time =
@@ -3152,26 +2889,22 @@
         }
       } catch (error) {
         showMessage(
-          "FULLSCREEN IS NOT AVAILABLE IN THIS BROWSER"
+          "FULLSCREEN IS NOT AVAILABLE"
         );
       }
     }
 
-    /* =====================================================
-       EVENTS
-       ===================================================== */
-
-    $("sound-button").addEventListener(
+    soundButton.addEventListener(
       "click",
       toggleSound
     );
 
-    $("volume").addEventListener(
+    volumeSlider.addEventListener(
       "input",
       changeVolume
     );
 
-    $("volume").addEventListener(
+    volumeSlider.addEventListener(
       "change",
       changeVolume
     );
@@ -3183,9 +2916,7 @@
 
     document.addEventListener(
       "pointerdown",
-      () => {
-        requestTVScreenWakeLock();
-      },
+      requestTVScreenWakeLock,
       { passive: true }
     );
 
@@ -3213,53 +2944,21 @@
       returnToPresentation
     );
 
-    video.addEventListener(
-      "error",
-      () => {
-        if (!programmeActive) {
-          return;
-        }
-
-        showMessage(
-          "PROGRAMME SIGNAL INTERRUPTED"
-        );
-
-        const key =
-          activeProgrammeKey;
-
-        setTimeout(() => {
-          if (
-            programmeActive &&
-            activeProgrammeKey === key
-          ) {
-            failProgramme(key);
-          }
-        }, 2500);
-      }
-    );
-
     document.addEventListener(
       "visibilitychange",
       () => {
-        if (document.hidden) {
-          return;
+        if (!document.hidden) {
+          requestTVScreenWakeLock();
+
+          checkSchedule();
+
+          if (
+            !programmeActive &&
+            !presentationRunning
+          ) {
+            runPresentation();
+          }
         }
-
-        requestTVScreenWakeLock();
-
-        checkSchedule();
-
-        if (
-          !programmeActive &&
-          !presentationRunning
-        ) {
-          runPresentation();
-        }
-
-        /*
-          Audio is deliberately not started here.
-          Only the speaker control starts it.
-        */
       }
     );
 
@@ -3292,12 +2991,16 @@
         updateUpcomingTicker();
 
         /*
-          Prepare the soundtrack without playing it.
+          Prepare the soundtrack without autoplaying it.
         */
 
         soundtrack.loop = true;
         soundtrack.volume = CONFIG.songVolume;
         soundtrack.muted = false;
+        soundtrack.defaultMuted = false;
+
+        volumeSlider.value =
+          String(CONFIG.songVolume);
 
         syncSoundUI();
 
