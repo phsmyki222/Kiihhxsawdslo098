@@ -28,11 +28,6 @@
     content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
   >
 
-  <meta
-    name="bingbot"
-    content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
-  >
-
   <meta name="application-name" content="PHRINUSOMYIS TV">
   <meta name="author" content="PHRINUSOMYIS">
   <meta name="creator" content="PHRINUSOMYIS">
@@ -45,8 +40,6 @@
     rel="canonical"
     href="https://tv.phrinusomyis.com/"
   >
-
-  <!-- Social sharing -->
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PHRINUSOMYIS TV">
@@ -109,8 +102,6 @@
     content="PHRINUSOMYIS TV international sports television"
   >
 
-  <!-- Full-screen application settings -->
-
   <meta name="apple-mobile-web-app-capable" content="yes">
 
   <meta
@@ -129,8 +120,6 @@
     rel="manifest"
     href='data:application/manifest+json,{"name":"PHRINUSOMYIS TV","short_name":"PHRINUSOMYIS TV","description":"International sports television service of PHRINUSOMYIS.","id":"https://tv.phrinusomyis.com/","start_url":"/","scope":"/","display":"fullscreen","orientation":"any","background_color":"#050507","theme_color":"#050507","categories":["sports","entertainment"]}'
   >
-
-  <!-- TV channel schema -->
 
   <script type="application/ld+json">
   {
@@ -586,11 +575,11 @@
 
     #eyebrow {
       margin-bottom: 16px;
+      color: #c3b8b8;
       font-size: clamp(8px, 1.2vw, 12px);
       font-weight: 600;
       letter-spacing: 0.45em;
       text-transform: uppercase;
-      color: #c3b8b8;
       opacity: 0;
       transform: translateY(15px);
       transition: all 1s ease;
@@ -641,11 +630,6 @@
         drop-shadow(4px 10px 6px rgba(98, 8, 17, 0.65))
         drop-shadow(0 12px 12px rgba(0, 0, 0, 0.85));
       opacity: 0;
-    }
-
-    .letter-space {
-      display: inline-block;
-      width: clamp(12px, 3vw, 40px);
     }
 
     #letters.assemble .letter {
@@ -805,8 +789,6 @@
         );
       -webkit-background-clip: text;
       background-clip: text;
-      filter:
-        drop-shadow(0 12px 18px rgba(0, 0, 0, 0.65));
     }
 
     .story-line {
@@ -827,7 +809,6 @@
       margin: 0 auto 24px;
       color: #dbd4d8;
       font-size: clamp(13px, 1.6vw, 17px);
-      font-weight: 300;
       line-height: 1.85;
       letter-spacing: 0.05em;
     }
@@ -864,7 +845,6 @@
     #coming-soon.active {
       opacity: 1;
       visibility: visible;
-      pointer-events: auto;
     }
 
     .coming-ring {
@@ -926,7 +906,6 @@
       font-size: clamp(58px, 13vw, 155px);
       line-height: 0.9;
       font-weight: 900;
-      letter-spacing: 0.04em;
       color: transparent;
       background:
         linear-gradient(
@@ -938,8 +917,6 @@
         );
       -webkit-background-clip: text;
       background-clip: text;
-      filter:
-        drop-shadow(0 14px 25px rgba(0, 0, 0, 0.8));
     }
 
     .coming-subtitle {
@@ -979,12 +956,10 @@
       right: 28px;
       top: 24px;
       z-index: 14;
-      color: rgba(255, 255, 255, 0.82);
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.2em;
       text-shadow: 0 2px 8px #000000;
-      pointer-events: none;
     }
 
     #video-caption {
@@ -992,13 +967,11 @@
       left: 28px;
       bottom: 80px;
       z-index: 14;
-      color: #ffffff;
       font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       text-shadow: 0 2px 8px #000000;
-      pointer-events: none;
     }
 
     #network-mark,
@@ -1065,10 +1038,7 @@
       opacity: 0;
       visibility: hidden;
       transform: translate(-50%, 12px);
-      transition:
-        opacity 0.5s ease,
-        visibility 0.5s ease,
-        transform 0.5s ease;
+      transition: 0.5s ease;
     }
 
     #upcoming-ticker.visible {
@@ -1111,7 +1081,6 @@
       color: var(--gold);
       font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.12em;
       white-space: nowrap;
     }
 
@@ -1119,8 +1088,6 @@
       margin-left: auto;
       color: rgba(255, 255, 255, 0.62);
       font-size: 9px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
       white-space: nowrap;
     }
 
@@ -1139,9 +1106,6 @@
       font-size: 10px;
       font-weight: 800;
       letter-spacing: 0.14em;
-      backdrop-filter: blur(8px);
-      pointer-events: none;
-      user-select: none;
     }
 
     #sound-controls {
@@ -1199,30 +1163,32 @@
       border-radius: 50%;
       background: rgba(0, 0, 0, 0.68);
       cursor: pointer;
-      backdrop-filter: blur(8px);
     }
 
     #message {
       position: absolute;
       z-index: 35;
       left: 50%;
-      bottom: 80px;
-      max-width: 90%;
-      padding: 10px 16px;
-      background: rgba(0, 0, 0, 0.86);
-      border: 1px solid rgba(180, 30, 45, 0.4);
+      bottom: 88px;
+      width: min(360px, calc(100% - 40px));
+      padding: 14px 18px;
+      background: rgba(0, 0, 0, 0.9);
+      border: 1px solid rgba(180, 30, 45, 0.5);
       font-size: 10px;
-      line-height: 1.5;
-      letter-spacing: 0.08em;
+      line-height: 1.6;
+      letter-spacing: 0.12em;
       text-align: center;
       opacity: 0;
-      transform: translateX(-50%);
-      transition: opacity 0.3s ease;
+      visibility: hidden;
+      transform: translateX(-50%) translateY(8px);
+      transition: 0.3s ease;
       pointer-events: none;
     }
 
     #message.show {
       opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
     }
 
     #shade {
@@ -1284,11 +1250,15 @@
         right: 12px;
         bottom: 12px;
       }
+
+      #message {
+        bottom: 86px;
+      }
     }
 
     @media (max-width: 540px) {
       #letters {
-        gap: clamp(3px, 0.55vw, 8px);
+        gap: 3px;
         padding: 0 6px;
       }
 
@@ -1330,58 +1300,8 @@
         width: 52px;
       }
 
-      #video-bug {
-        top: 16px;
-        right: 15px;
-        font-size: 9px;
-      }
-
-      #video-caption {
-        left: 15px;
-        bottom: 125px;
-        font-size: 8px;
-      }
-
       #story {
         padding: 28px 18px 115px;
-      }
-
-      .story-kicker {
-        margin-bottom: 14px;
-        letter-spacing: 0.26em;
-      }
-
-      .story-line {
-        margin: 18px auto;
-      }
-
-      .story-description {
-        line-height: 1.65;
-        letter-spacing: 0.03em;
-        margin-bottom: 18px;
-      }
-    }
-
-    @media (orientation: landscape) and (max-height: 500px) {
-      .story-title {
-        font-size: 13vh;
-      }
-
-      .story-description {
-        margin-top: 14px;
-        line-height: 1.5;
-      }
-
-      .story-kicker {
-        margin-bottom: 11px;
-      }
-
-      .story-line {
-        margin: 14px auto;
-      }
-
-      .coming-title {
-        font-size: 18vh;
       }
     }
 
@@ -1404,20 +1324,17 @@
     data-medium="television"
   >
 
-    <!--
-      No autoplay and no muted attribute.
-
-      Clicking the speaker or moving the volume slider above
-      zero starts the audio with sound.
-    -->
-
     <audio
       id="broadcast-audio"
-      src="/loveyou.mp3"
       preload="auto"
       loop
       playsinline
-    ></audio>
+    >
+      <source
+        src="./loveyou.mp3"
+        type="audio/mpeg"
+      >
+    </audio>
 
     <div id="world">
       <div class="world-light"></div>
@@ -1488,7 +1405,6 @@
       <div class="coming-ring"></div>
 
       <div class="coming-content">
-
         <div class="coming-kicker">
           A NEW BROADCAST EXPERIENCE
         </div>
@@ -1500,12 +1416,10 @@
         <div class="coming-subtitle">
           PHRINUSOMYIS TV
         </div>
-
       </div>
     </section>
 
     <section id="video-stage">
-
       <video
         id="programme-video"
         playsinline
@@ -1519,7 +1433,6 @@
       </div>
 
       <div id="video-caption"></div>
-
     </section>
 
     <div id="network-mark">
@@ -1544,7 +1457,6 @@
       id="upcoming-ticker"
       aria-live="polite"
     >
-
       <div class="ticker-label">
         UP NEXT
       </div>
@@ -1563,7 +1475,6 @@
         class="ticker-countdown"
         id="ticker-countdown"
       ></div>
-
     </div>
 
     <div
@@ -1577,19 +1488,16 @@
       id="sound-controls"
       aria-label="Broadcast sound controls"
     >
-
       <button
         id="sound-button"
         type="button"
-        aria-label="Play broadcast audio"
-        title="Play broadcast audio"
+        aria-label="Start broadcast audio"
+        title="Start broadcast audio"
       >
-
         <svg viewBox="0 0 24 24">
           <path d="M4 10v4h4l5 4V6l-5 4H4z"></path>
           <path d="M17 9l5 6m0-6l-5 6"></path>
         </svg>
-
       </button>
 
       <input
@@ -1601,7 +1509,6 @@
         value="0.85"
         aria-label="Broadcast volume"
       >
-
     </div>
 
     <button
@@ -1610,14 +1517,12 @@
       aria-label="Enter fullscreen"
       title="Fullscreen"
     >
-
       <svg viewBox="0 0 24 24">
         <path d="M8 3H3v5"></path>
         <path d="M16 3h5v5"></path>
         <path d="M3 16v5h5"></path>
         <path d="M21 16v5h-5"></path>
       </svg>
-
     </button>
 
     <div id="shade"></div>
@@ -1626,7 +1531,7 @@
 
   <script>
     const CONFIG = {
-      songURL: "/loveyou.mp3",
+      songURL: "./loveyou.mp3",
       songVolume: 0.85,
       presentationRepeat: true,
 
@@ -1737,8 +1642,8 @@
     const message = $("message");
     const ticker = $("upcoming-ticker");
     const soundtrack = $("broadcast-audio");
-    const volumeSlider = $("volume");
     const soundButton = $("sound-button");
+    const volumeSlider = $("volume");
 
     let hls = null;
     let presentationRunning = false;
@@ -1747,7 +1652,6 @@
     let activeProgrammeKey = null;
     let failedProgrammeKey = null;
     let messageTimer = null;
-    let wakeLockSentinel = null;
 
     const directions = [
       {
@@ -1814,7 +1718,10 @@
       });
     }
 
-    function showMessage(text, duration = 5000) {
+    function showMessage(
+      text,
+      duration = 6000
+    ) {
       clearTimeout(messageTimer);
 
       message.textContent = text;
@@ -1822,7 +1729,10 @@
 
       if (duration > 0) {
         messageTimer =
-          setTimeout(hideMessage, duration);
+          setTimeout(
+            hideMessage,
+            duration
+          );
       }
     }
 
@@ -1831,80 +1741,14 @@
       message.classList.remove("show");
     }
 
-    function isPlaceholder(url, token) {
-      return !url || url.includes(token);
-    }
-
-    function formatUTCTime(timestamp) {
-      return new Intl.DateTimeFormat(
-        "en-GB",
-        {
-          timeZone: "UTC",
-          hour: "2-digit",
-          minute: "2-digit",
-          hour12: false
-        }
-      ).format(new Date(timestamp)) + " UTC";
-    }
-
-    function updateTVBroadcastSession(
-      title = "PHRINUSOMYIS TV",
-      isPlaying = false
-    ) {
-      if (!("mediaSession" in navigator)) {
-        return;
-      }
-
-      try {
-        navigator.mediaSession.metadata =
-          new MediaMetadata({
-            title,
-            artist: "PHRINUSOMYIS",
-            album: "PHRINUSOMYIS TV"
-          });
-
-        navigator.mediaSession.playbackState =
-          isPlaying
-            ? "playing"
-            : "paused";
-      } catch (error) {
-        console.warn(
-          "Media Session unavailable:",
-          error
-        );
-      }
-    }
-
-    async function requestTVScreenWakeLock() {
-      if (
-        !("wakeLock" in navigator) ||
-        document.hidden
-      ) {
-        return;
-      }
-
-      try {
-        if (
-          !wakeLockSentinel ||
-          wakeLockSentinel.released
-        ) {
-          wakeLockSentinel =
-            await navigator.wakeLock.request(
-              "screen"
-            );
-        }
-      } catch (error) {
-        console.warn(
-          "Wake lock unavailable:",
-          error
-        );
-      }
-    }
-
     function createParticles() {
       const layer = $("particles");
 
-      for (let index = 0; index < 72; index += 1) {
+      for (
+        let index = 0;
+        index < 72;
+        index += 1
+      ) {
         const particle =
           document.createElement("i");
 
@@ -1988,16 +1832,6 @@
       let visibleLetterIndex = 0;
 
       [...word].forEach(character => {
-        if (character === " ") {
-          const space =
-            document.createElement("span");
-
-          space.className = "letter-space";
-          lettersElement.appendChild(space);
-
-          return;
-        }
-
         const letter =
           document.createElement("span");
 
@@ -2052,7 +1886,7 @@
       cameraMove("level");
 
       await wait(
-        Math.max(letterCount, 1) * 180 + 1750
+        letterCount * 180 + 1750
       );
 
       if (
@@ -2063,7 +1897,6 @@
       }
 
       lettersElement.classList.add("complete");
-
       $("brand-rule").classList.add("show");
     }
 
@@ -2091,7 +1924,6 @@
         item.footer;
 
       setStageMode("story");
-
       cameraMove(item.camera);
 
       await wait(item.duration);
@@ -2154,13 +1986,6 @@
 
       try {
         do {
-          if (
-            programmeActive ||
-            generation !== presentationGeneration
-          ) {
-            break;
-          }
-
           setStageMode("letters");
 
           $("network-mark").classList.remove(
@@ -2189,7 +2014,6 @@
 
           $("eyebrow").classList.add("show");
           $("subtitle").classList.add("show");
-
           $("network-mark").classList.add(
             "visible"
           );
@@ -2228,6 +2052,10 @@
           presentationRunning = false;
         }
       }
+    }
+
+    function isPlaceholder(url, token) {
+      return !url || url.includes(token);
     }
 
     function getValidSchedule() {
@@ -2291,6 +2119,18 @@
 
     function programmeKey(item) {
       return item.start + "|" + item.url;
+    }
+
+    function formatUTCTime(timestamp) {
+      return new Intl.DateTimeFormat(
+        "en-GB",
+        {
+          timeZone: "UTC",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        }
+      ).format(new Date(timestamp)) + " UTC";
     }
 
     function formatCountdown(milliseconds) {
@@ -2364,57 +2204,9 @@
 
     function clearVideo() {
       video.pause();
-
       destroyHLS();
-
       video.removeAttribute("src");
-
       video.load();
-    }
-
-    function waitForVideoMetadata(
-      timeoutMilliseconds = 25000
-    ) {
-      return new Promise(
-        (resolve, reject) => {
-          if (video.readyState >= 1) {
-            resolve();
-            return;
-          }
-
-          const timer =
-            setTimeout(() => {
-              reject(
-                new Error(
-                  "Media loading timed out"
-                )
-              );
-            }, timeoutMilliseconds);
-
-          video.addEventListener(
-            "loadedmetadata",
-            () => {
-              clearTimeout(timer);
-              resolve();
-            },
-            { once: true }
-          );
-
-          video.addEventListener(
-            "error",
-            () => {
-              clearTimeout(timer);
-
-              reject(
-                new Error(
-                  "Media loading failed"
-                )
-              );
-            },
-            { once: true }
-          );
-        }
-      );
     }
 
     async function startProgramme(item) {
@@ -2438,10 +2230,6 @@
       presentationRunning = false;
 
       soundtrack.pause();
-
-      $("network-mark").classList.remove(
-        "visible"
-      );
 
       setStageMode("video");
 
@@ -2473,23 +2261,46 @@
           video.load();
         }
 
-        await waitForVideoMetadata();
+        await new Promise(
+          (resolve, reject) => {
+            if (video.readyState >= 1) {
+              resolve();
+              return;
+            }
 
-        const elapsedSeconds =
-          Math.max(
-            0,
-            (
-              Date.now() -
-              Date.parse(item.start)
-            ) / 1000
-          );
+            const timeout =
+              setTimeout(
+                () => reject(
+                  new Error(
+                    "Programme loading timed out"
+                  )
+                ),
+                25000
+              );
 
-        if (
-          Number.isFinite(video.duration) &&
-          elapsedSeconds < video.duration - 1
-        ) {
-          video.currentTime = elapsedSeconds;
-        }
+            video.addEventListener(
+              "loadedmetadata",
+              () => {
+                clearTimeout(timeout);
+                resolve();
+              },
+              { once: true }
+            );
+
+            video.addEventListener(
+              "error",
+              () => {
+                clearTimeout(timeout);
+                reject(
+                  new Error(
+                    "Programme loading failed"
+                  )
+                );
+              },
+              { once: true }
+            );
+          }
+        );
 
         video.volume =
           Number(volumeSlider.value);
@@ -2499,15 +2310,8 @@
 
         await video.play();
 
-        syncSoundUI();
-
-        hideMessage();
+        updateAudioButton();
       } catch (error) {
-        console.error(
-          "Programme playback error:",
-          error
-        );
-
         failedProgrammeKey = key;
 
         showMessage(
@@ -2515,9 +2319,10 @@
           4500
         );
 
-        setTimeout(() => {
-          returnToPresentation();
-        }, 4500);
+        setTimeout(
+          returnToPresentation,
+          4500
+        );
       }
     }
 
@@ -2530,13 +2335,8 @@
       activeProgrammeKey = null;
 
       clearVideo();
-
       setStageMode("letters");
-
-      hideMessage();
-
-      syncSoundUI();
-
+      updateAudioButton();
       runPresentation();
     }
 
@@ -2566,22 +2366,30 @@
     }
 
     /* =====================================================
-       CORRECTED AUDIO
+       AUDIO PLAYER
        ===================================================== */
 
-    function syncSoundUI() {
-      const selectedVolume =
-        Number(volumeSlider.value);
+    soundtrack.loop = true;
+    soundtrack.volume =
+      Number(volumeSlider.value);
+    soundtrack.muted = false;
+    soundtrack.defaultMuted = false;
 
-      const activeMedia =
+    function updateAudioButton() {
+      const media =
         programmeActive
           ? video
           : soundtrack;
 
+      const volume =
+        programmeActive
+          ? video.volume
+          : soundtrack.volume;
+
       const silent =
-        activeMedia.paused ||
-        activeMedia.muted ||
-        selectedVolume === 0;
+        media.paused ||
+        media.muted ||
+        volume === 0;
 
       soundButton.innerHTML =
         silent
@@ -2601,7 +2409,7 @@
 
       const label =
         silent
-          ? "Play broadcast audio"
+          ? "Start broadcast audio"
           : "Mute broadcast audio";
 
       soundButton.setAttribute(
@@ -2615,19 +2423,75 @@
       );
     }
 
-    async function startSong() {
-      if (programmeActive) {
-        return false;
+    function audioErrorText() {
+      const error = soundtrack.error;
+
+      if (!error) {
+        return "AUDIO ERROR — CHECK loveyou.mp3";
       }
 
-      if (
-        !soundtrack.getAttribute("src") &&
-        CONFIG.songURL
-      ) {
-        soundtrack.src = CONFIG.songURL;
-        soundtrack.load();
-      }
+      switch (error.code) {
+        case 1:
+          return "AUDIO LOADING WAS ABORTED";
 
+        case 2:
+          return "AUDIO NETWORK ERROR — COULD NOT LOAD loveyou.mp3";
+
+        case 3:
+          return "AUDIO DECODE ERROR — CHECK THE MP3 FILE";
+
+        case 4:
+          return "AUDIO FILE NOT FOUND OR FORMAT NOT SUPPORTED";
+
+        default:
+          return "AUDIO ERROR — CHECK loveyou.mp3";
+      }
+    }
+
+    soundtrack.addEventListener(
+      "error",
+      () => {
+        const errorText =
+          audioErrorText();
+
+        showMessage(
+          errorText,
+          0
+        );
+
+        console.error(
+          "PHRINUSOMYIS TV audio error:",
+          {
+            code:
+              soundtrack.error
+                ? soundtrack.error.code
+                : null,
+
+            message:
+              soundtrack.error
+                ? soundtrack.error.message
+                : "",
+
+            source:
+              soundtrack.currentSrc
+          }
+        );
+
+        updateAudioButton();
+      }
+    );
+
+    soundtrack.addEventListener(
+      "canplay",
+      () => {
+        console.log(
+          "Audio is ready:",
+          soundtrack.currentSrc
+        );
+      }
+    );
+
+    async function startBroadcastAudio() {
       let volume =
         Number(volumeSlider.value);
 
@@ -2641,115 +2505,119 @@
           String(volume);
       }
 
-      /*
-        Remove every muted state before play().
-      */
-
+      soundtrack.loop = true;
+      soundtrack.volume = volume;
       soundtrack.muted = false;
       soundtrack.defaultMuted = false;
-      soundtrack.volume = volume;
-      soundtrack.loop = true;
 
       try {
         await soundtrack.play();
 
         hideMessage();
-
-        syncSoundUI();
-
-        updateTVBroadcastSession(
-          "PHRINUSOMYIS TV Broadcast",
-          true
-        );
+        updateAudioButton();
 
         return true;
       } catch (error) {
         console.error(
-          "Could not start /loveyou.mp3:",
+          "Audio play failed:",
           error
         );
 
-        showMessage(
-          "AUDIO COULD NOT START — CHECK /loveyou.mp3"
-        );
+        if (
+          error.name === "NotAllowedError"
+        ) {
+          showMessage(
+            "PRESS THE SPEAKER TO START BROADCAST AUDIO"
+          );
+        } else if (
+          error.name === "NotSupportedError"
+        ) {
+          showMessage(
+            "AUDIO FORMAT NOT SUPPORTED — CHECK loveyou.mp3",
+            0
+          );
+        } else {
+          showMessage(
+            "AUDIO COULD NOT START — CHECK loveyou.mp3",
+            0
+          );
+        }
 
-        syncSoundUI();
+        updateAudioButton();
 
         return false;
       }
     }
 
-    async function toggleSound() {
-      const selectedVolume =
-        Number(volumeSlider.value);
+    soundButton.addEventListener(
+      "click",
+      async event => {
+        event.stopPropagation();
 
-      if (programmeActive) {
-        if (video.paused) {
-          let volume =
-            selectedVolume;
+        if (programmeActive) {
+          if (video.paused) {
+            let volume =
+              Number(volumeSlider.value);
 
-          if (volume <= 0) {
-            volume = CONFIG.songVolume;
-            volumeSlider.value =
-              String(volume);
+            if (volume <= 0) {
+              volume = CONFIG.songVolume;
+              volumeSlider.value =
+                String(volume);
+            }
+
+            video.volume = volume;
+            video.muted = false;
+            video.defaultMuted = false;
+
+            await video.play()
+              .catch(() => {});
+          } else {
+            video.muted =
+              !video.muted;
+
+            if (
+              !video.muted &&
+              video.volume === 0
+            ) {
+              video.volume =
+                CONFIG.songVolume;
+
+              volumeSlider.value =
+                String(CONFIG.songVolume);
+            }
           }
 
-          video.volume = volume;
-          video.muted = false;
-          video.defaultMuted = false;
+          updateAudioButton();
 
-          await video.play().catch(() => {});
-        } else {
-          video.muted = !video.muted;
-
-          if (
-            !video.muted &&
-            selectedVolume <= 0
-          ) {
-            volumeSlider.value =
-              String(CONFIG.songVolume);
-
-            video.volume =
-              CONFIG.songVolume;
-          }
+          return;
         }
 
-        syncSoundUI();
+        if (soundtrack.paused) {
+          await startBroadcastAudio();
+          return;
+        }
 
-        return;
+        soundtrack.muted =
+          !soundtrack.muted;
+
+        if (
+          !soundtrack.muted &&
+          soundtrack.volume === 0
+        ) {
+          soundtrack.volume =
+            CONFIG.songVolume;
+
+          volumeSlider.value =
+            String(CONFIG.songVolume);
+        }
+
+        updateAudioButton();
       }
+    );
 
-      /*
-        First speaker click starts the soundtrack.
-      */
+    async function handleVolume(event) {
+      event.stopPropagation();
 
-      if (soundtrack.paused) {
-        await startSong();
-        return;
-      }
-
-      /*
-        Once playing, speaker toggles mute.
-      */
-
-      soundtrack.muted =
-        !soundtrack.muted;
-
-      if (
-        !soundtrack.muted &&
-        Number(volumeSlider.value) <= 0
-      ) {
-        volumeSlider.value =
-          String(CONFIG.songVolume);
-
-        soundtrack.volume =
-          CONFIG.songVolume;
-      }
-
-      syncSoundUI();
-    }
-
-    async function changeVolume(event) {
       const volume =
         Math.max(
           0,
@@ -2769,11 +2637,12 @@
           video.defaultMuted = false;
 
           if (video.paused) {
-            await video.play().catch(() => {});
+            await video.play()
+              .catch(() => {});
           }
         }
 
-        syncSoundUI();
+        updateAudioButton();
 
         return;
       }
@@ -2782,16 +2651,9 @@
 
       if (volume === 0) {
         soundtrack.muted = true;
-
-        syncSoundUI();
-
+        updateAudioButton();
         return;
       }
-
-      /*
-        Moving the slider above zero starts the audio,
-        removes mute and applies the selected volume.
-      */
 
       soundtrack.muted = false;
       soundtrack.defaultMuted = false;
@@ -2799,68 +2661,63 @@
       if (soundtrack.paused) {
         try {
           await soundtrack.play();
-
           hideMessage();
-
-          updateTVBroadcastSession(
-            "PHRINUSOMYIS TV Broadcast",
-            true
-          );
         } catch (error) {
           console.error(
-            "Could not start /loveyou.mp3:",
+            "Volume could not start audio:",
             error
           );
 
           showMessage(
-            "AUDIO COULD NOT START — CHECK /loveyou.mp3"
+            "PRESS THE SPEAKER TO START BROADCAST AUDIO"
           );
         }
       }
 
-      syncSoundUI();
+      updateAudioButton();
     }
+
+    volumeSlider.addEventListener(
+      "input",
+      handleVolume
+    );
+
+    volumeSlider.addEventListener(
+      "change",
+      handleVolume
+    );
 
     soundtrack.addEventListener(
       "play",
-      syncSoundUI
-    );
-
-    soundtrack.addEventListener(
-      "pause",
-      syncSoundUI
-    );
-
-    soundtrack.addEventListener(
-      "volumechange",
-      syncSoundUI
-    );
-
-    soundtrack.addEventListener(
-      "error",
       () => {
-        showMessage(
-          "AUDIO FILE NOT FOUND — CHECK /loveyou.mp3",
-          7000
-        );
-
-        syncSoundUI();
+        hideMessage();
+        updateAudioButton();
       }
     );
 
+    soundtrack.addEventListener(
+      "pause",
+      updateAudioButton
+    );
+
+    soundtrack.addEventListener(
+      "volumechange",
+      updateAudioButton
+    );
+
     video.addEventListener(
       "play",
-      syncSoundUI
+      updateAudioButton
     );
 
     video.addEventListener(
       "pause",
-      syncSoundUI
+      updateAudioButton
     );
 
     video.addEventListener(
       "volumechange",
-      syncSoundUI
+      updateAudioButton
     );
 
     function updateClock() {
@@ -2894,49 +2751,9 @@
       }
     }
 
-    soundButton.addEventListener(
-      "click",
-      toggleSound
-    );
-
-    volumeSlider.addEventListener(
-      "input",
-      changeVolume
-    );
-
-    volumeSlider.addEventListener(
-      "change",
-      changeVolume
-    );
-
     $("fullscreen-button").addEventListener(
       "click",
       toggleFullscreen
-    );
-
-    document.addEventListener(
-      "pointerdown",
-      requestTVScreenWakeLock,
-      { passive: true }
-    );
-
-    document.addEventListener(
-      "keydown",
-      event => {
-        requestTVScreenWakeLock();
-
-        if (
-          event.key.toLowerCase() === "m"
-        ) {
-          toggleSound();
-        }
-
-        if (
-          event.key.toLowerCase() === "f"
-        ) {
-          toggleFullscreen();
-        }
-      }
     );
 
     video.addEventListener(
@@ -2944,88 +2761,32 @@
       returnToPresentation
     );
 
-    document.addEventListener(
-      "visibilitychange",
-      () => {
-        if (!document.hidden) {
-          requestTVScreenWakeLock();
-
-          checkSchedule();
-
-          if (
-            !programmeActive &&
-            !presentationRunning
-          ) {
-            runPresentation();
-          }
-        }
-      }
-    );
-
-    window.addEventListener(
-      "online",
-      checkSchedule
-    );
-
-    window.addEventListener(
-      "pageshow",
-      () => {
-        checkSchedule();
-
-        if (
-          !programmeActive &&
-          !presentationRunning
-        ) {
-          runPresentation();
-        }
-      }
-    );
-
     window.addEventListener(
       "load",
       () => {
         createParticles();
 
+        soundtrack.load();
+
         updateClock();
-
         updateUpcomingTicker();
-
-        /*
-          Prepare the soundtrack without autoplaying it.
-        */
-
-        soundtrack.loop = true;
-        soundtrack.volume = CONFIG.songVolume;
-        soundtrack.muted = false;
-        soundtrack.defaultMuted = false;
-
-        volumeSlider.value =
-          String(CONFIG.songVolume);
-
-        syncSoundUI();
-
-        updateTVBroadcastSession(
-          "PHRINUSOMYIS TV",
-          false
-        );
-
-        requestTVScreenWakeLock();
-
+        updateAudioButton();
         checkSchedule();
-
         runPresentation();
       }
     );
 
     document.addEventListener(
-      "fullscreenchange",
+      "visibilitychange",
       () => {
-        $("fullscreen-button").setAttribute(
-          "aria-label",
-          document.fullscreenElement
-            ? "Exit fullscreen"
-            : "Enter fullscreen"
-        );
+        if (
+          !document.hidden &&
+          !programmeActive &&
+          !presentationRunning
+        ) {
+          checkSchedule();
+          runPresentation();
+        }
       }
     );
 
