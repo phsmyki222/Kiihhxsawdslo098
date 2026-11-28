@@ -4,8 +4,29 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#050507">
-<meta name="description" content="PHRINUSOMYIS TV — international sports broadcasting.">
+<meta name="description" content="PHRINUSOMYIS TV — international sports broadcasting channel.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PHRINUSOMYIS TV">
+<meta name="mobile-web-app-capable" content="yes">
 <title>PHRINUSOMYIS TV</title>
+
+<link rel="manifest" href='data:application/manifest+json,{"name":"PHRINUSOMYIS TV","short_name":"PHRINUSOMYIS TV","start_url":"/","scope":"/","display":"fullscreen","orientation":"any","background_color":"#050507","theme_color":"#050507","categories":["entertainment","sports","television"]}'>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TelevisionChannel",
+  "name": "PHRINUSOMYIS TV",
+  "description": "International sports broadcasting channel of PHRINUSOMYIS.",
+  "broadcastServiceTier": "Free",
+  "inLanguage": "en",
+  "parentService": {
+    "@type": "BroadcastService",
+    "name": "PHRINUSOMYIS"
+  }
+}
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -815,7 +836,7 @@ button{color:inherit}
 </head>
 
 <body>
-<main id="tv">
+<main id="tv" data-channel="PHRINUSOMYIS TV" data-medium="television">
 
   <audio id="broadcast-audio" src="/loveyou.mp3" preload="auto" loop playsinline></audio>
 
@@ -1053,6 +1074,34 @@ let failedProgrammeKey = null;
 let audioCtx = null;
 let gainNode = null;
 let audioGraphReady = false;
+let wakeLockSentinel = null;
+
+
+/* =========================================================
+   TV BROADCAST IDENTITY (MEDIA SESSION & WAKE LOCK)
+   ========================================================= */
+
+function updateTVBroadcastSession(nowPlayingTitle="PHRINUSOMYIS TV BROADCAST", isPlaying=true){
+  if("mediaSession" in navigator){
+    try{
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: nowPlayingTitle,
+        artist: "PHRINUSOMYIS",
+        album: "PHRINUSOMYIS TV CHANNEL"
+      });
+      navigator.mediaSession.playbackState = isPlaying ? "playing" : "paused";
+    }catch(e){}
+  }
+}
+
+async function requestTVScreenWakeLock(){
+  if(!("wakeLock" in navigator) || document.hidden) return;
+  try{
+    if(!wakeLockSentinel || wakeLockSentinel.released){
+      wakeLockSentinel = await navigator.wakeLock.request("screen");
+    }
+  }catch(e){}
+}
 
 
 /* =========================================================
@@ -1220,6 +1269,7 @@ async function showStorySlide(item,generation){
   if(generation !== presentationGeneration || programmeActive) return;
 
   setStageMode("story");
+  updateTVBroadcastSession(item.title, !soundtrack.paused);
 
   $("story-kicker").textContent = item.kicker;
   $("story-title").textContent = item.title;
@@ -1247,6 +1297,7 @@ async function showComingSoon(generation){
   if(generation !== presentationGeneration || programmeActive) return;
 
   setStageMode("coming");
+  updateTVBroadcastSession("PHRINUSOMYIS TV — COMING SOON", !soundtrack.paused);
 
   await wait(10000);
 
@@ -1274,6 +1325,7 @@ async function runPresentation(){
       if(programmeActive || generation !== presentationGeneration) break;
 
       setStageMode("letters");
+      updateTVBroadcastSession("PHRINUSOMYIS TV", !soundtrack.paused);
 
       $("network-mark").classList.remove("visible");
       $("eyebrow").classList.remove("show");
@@ -1469,6 +1521,7 @@ async function startProgramme(item){
   $("network-mark").classList.remove("visible");
 
   setStageMode("video");
+  updateTVBroadcastSession(item.title, true);
   $("video-caption").textContent = item.title;
 
   clearVideo();
@@ -1623,9 +1676,7 @@ function initWebAudio(){
       source.connect(gainNode);
       gainNode.connect(audioCtx.destination);
       audioGraphReady = true;
-    }catch(e){
-      // Fallback to native HTMLMediaElement output if already connected
-    }
+    }catch(e){}
   }
 
   if(audioCtx.state === "suspended"){
@@ -1660,8 +1711,16 @@ function syncSoundUI(){
        </svg>`;
 }
 
-soundtrack.addEventListener("play", syncSoundUI);
-soundtrack.addEventListener("pause", syncSoundUI);
+soundtrack.addEventListener("play", () => {
+  syncSoundUI();
+  updateTVBroadcastSession("PHRINUSOMYIS TV BROADCAST", true);
+});
+soundtrack.addEventListener("pause", () => {
+  syncSoundUI();
+  if(!programmeActive){
+    updateTVBroadcastSession("PHRINUSOMYIS TV BROADCAST", false);
+  }
+});
 soundtrack.addEventListener("volumechange", syncSoundUI);
 
 async function startSong(interactive=false){
@@ -1816,6 +1875,7 @@ $("volume").addEventListener("change",changeVolume);
 $("fullscreen-button").addEventListener("click",toggleFullscreen);
 
 document.addEventListener("pointerdown", () => {
+  requestTVScreenWakeLock();
   if(!programmeActive){
     initWebAudio();
     if(soundtrack.paused){
@@ -1825,6 +1885,7 @@ document.addEventListener("pointerdown", () => {
 }, { passive: true });
 
 document.addEventListener("keydown",e => {
+  requestTVScreenWakeLock();
   if(!programmeActive){
     initWebAudio();
     if(soundtrack.paused){
@@ -1859,6 +1920,7 @@ video.addEventListener("error",() => {
 
 document.addEventListener("visibilitychange",() => {
   if(!document.hidden){
+    requestTVScreenWakeLock();
     checkSchedule();
 
     if(!programmeActive){
@@ -1893,6 +1955,8 @@ window.addEventListener("load",() => {
   createParticles();
   updateClock();
   updateUpcomingTicker();
+  updateTVBroadcastSession("PHRINUSOMYIS TV", false);
+  requestTVScreenWakeLock();
 
   checkSchedule();
   startSong(false);
