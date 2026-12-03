@@ -298,19 +298,22 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--theme-accent);o
 #eyebrow{margin-bottom:16px;color:#c3b8b8;font-size:clamp(8px,1.2vw,12px);font-weight:600;letter-spacing:.45em;text-transform:uppercase;opacity:0;transform:translateY(15px);transition:all 1s ease}
 #eyebrow.show{opacity:1;transform:translateY(0)}
 #letters{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:clamp(4px,.75vw,14px);max-width:100%;padding:0 10px;perspective:1200px}
-.letter{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;padding:0 2px;font-family:"Barlow Condensed",Impact,sans-serif;font-size:clamp(22px,6.4vw,104px);line-height:1;font-weight:900;color:transparent;background:linear-gradient(180deg,#fff 0%,#c7c9d0 20%,#f6f6f8 35%,#747781 52%,#e5e5e9 67%,#555861 85%,#f7f7f7 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(4px 10px 6px var(--theme-soft)) drop-shadow(0 12px 12px rgba(0,0,0,.85));opacity:0}
-.letter:nth-child(1){background:linear-gradient(180deg,#ff7575 0%,#e61919 35%,#8f0000 72%,#ff4d4d 100%);-webkit-background-clip:text;background-clip:text}
-.letter:nth-child(2){background:linear-gradient(180deg,#ffbd7a 0%,#f56a00 35%,#9e3800 72%,#ff9436 100%);-webkit-background-clip:text;background-clip:text}
-.letter:nth-child(3){background:linear-gradient(180deg,#fff29e 0%,#f5b800 35%,#996d00 72%,#ffd633 100%);-webkit-background-clip:text;background-clip:text}
-.letter:nth-child(4){background:linear-gradient(180deg,#94ff94 0%,#19d619 35%,#007000 72%,#52ff52 100%);-webkit-background-clip:text;background-clip:text}
-.letter:nth-child(5){background:linear-gradient(180deg,#a3f7ff 0%,#00c8e6 35%,#006d85 72%,#4de8ff 100%);-webkit-background-clip:text;background-clip:text}
-.letter:nth-child(6){background:linear-gradient(180deg,#8fbfff 0%,#1a66ff 35%,#002e9e 72%,#5c9eff 100%);-webkit-background-clip:text;background-clip:text}
-.letter:nth-child(7){background:linear-gradient(180deg,#d6a3ff 0%,#8a19ff 35%,#45008c 72%,#b866ff 100%);-webkit-background-clip:text;background-clip:text}
-.letter:nth-child(8){background:linear-gradient(180deg,#ffdbe9 0%,#ff75b5 35%,#ad2b68 72%,#ffadd2 100%);-webkit-background-clip:text;background-clip:text}
-.letter:nth-child(9){background:linear-gradient(180deg,#ffa3e8 0%,#f500b8 35%,#8f006b 72%,#ff4dd2 100%);-webkit-background-clip:text;background-clip:text}
-.letter:nth-child(10){background:linear-gradient(180deg,#a3fff2 0%,#00cbb8 35%,#007066 72%,#4df5e4 100%);-webkit-background-clip:text;background-clip:text}
-.letter:nth-child(11){background:linear-gradient(180deg,#e4c2ff 0%,#a64dff 35%,#5414a3 72%,#cc8aff 100%);-webkit-background-clip:text;background-clip:text}
-.letter:nth-child(12){background:linear-gradient(180deg,#fff4a3 0%,#f5c400 35%,#997500 72%,#ffdb4d 100%);-webkit-background-clip:text;background-clip:text}
+.letter,.ph-word-letter{display:inline-block;color:transparent;-webkit-background-clip:text;background-clip:text}
+.letter{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;padding:0 2px;font-family:"Barlow Condensed",Impact,sans-serif;font-size:clamp(22px,6.4vw,104px);line-height:1;font-weight:900;filter:drop-shadow(4px 10px 6px var(--theme-soft)) drop-shadow(0 12px 12px rgba(0,0,0,.85));opacity:0}
+.ph-word{display:inline-flex;align-items:baseline;flex-wrap:nowrap;white-space:nowrap;font-weight:800;filter:drop-shadow(0 2px 8px rgba(0,0,0,.65))}
+.story-title .ph-word{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:900;filter:drop-shadow(0 12px 18px rgba(0,0,0,.65))}
+.ph-c1{background-image:linear-gradient(180deg,#ff7575 0%,#e61919 35%,#8f0000 72%,#ff4d4d 100%)}
+.ph-c2{background-image:linear-gradient(180deg,#ffbd7a 0%,#f56a00 35%,#9e3800 72%,#ff9436 100%)}
+.ph-c3{background-image:linear-gradient(180deg,#fff29e 0%,#f5b800 35%,#996d00 72%,#ffd633 100%)}
+.ph-c4{background-image:linear-gradient(180deg,#94ff94 0%,#19d619 35%,#007000 72%,#52ff52 100%)}
+.ph-c5{background-image:linear-gradient(180deg,#a3f7ff 0%,#00c8e6 35%,#006d85 72%,#4de8ff 100%)}
+.ph-c6{background-image:linear-gradient(180deg,#8fbfff 0%,#1a66ff 35%,#002e9e 72%,#5c9eff 100%)}
+.ph-c7{background-image:linear-gradient(180deg,#d6a3ff 0%,#8a19ff 35%,#45008c 72%,#b866ff 100%)}
+.ph-c8{background-image:linear-gradient(180deg,#ffdbe9 0%,#ff75b5 35%,#ad2b68 72%,#ffadd2 100%)}
+.ph-c9{background-image:linear-gradient(180deg,#ffa3e8 0%,#f500b8 35%,#8f006b 72%,#ff4dd2 100%)}
+.ph-c10{background-image:linear-gradient(180deg,#a3fff2 0%,#00cbb8 35%,#007066 72%,#4df5e4 100%)}
+.ph-c11{background-image:linear-gradient(180deg,#e4c2ff 0%,#a64dff 35%,#5414a3 72%,#cc8aff 100%)}
+.ph-c12{background-image:linear-gradient(180deg,#fff4a3 0%,#f5c400 35%,#997500 72%,#ffdb4d 100%)}
 #letters.assemble .letter{animation:letterArrival 1.45s cubic-bezier(.15,.8,.18,1) forwards;animation-delay:var(--delay)}
 @keyframes letterArrival{0%{opacity:0;transform:translate3d(var(--x),var(--y),-600px) rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz)) scale(.45);filter:blur(10px) brightness(1.8)}65%{opacity:1;filter:blur(0) brightness(1.4)}80%{transform:translate3d(0,-8px,20px) rotateX(0) rotateY(0) rotateZ(0) scale(1.05)}100%{opacity:1;transform:translate3d(0,0,0) rotateX(0) rotateY(0) rotateZ(0) scale(1);filter:drop-shadow(4px 10px 6px var(--theme-soft)) drop-shadow(0 12px 12px rgba(0,0,0,.85))}}
 #letters.complete{animation:wordBreath 6s ease-in-out infinite}
@@ -716,6 +719,31 @@ function formatUTCDate(value){
   return new Intl.DateTimeFormat("en-GB", { timeZone:"UTC", weekday:"short", day:"2-digit", month:"short", year:"numeric" }).format(new Date(value)).toUpperCase();
 }
 
+function renderColoredPhrinusomyis(target, text){
+  target.innerHTML = "";
+  const regex = /PHRINUSOMYIS/gi;
+  let lastIndex = 0;
+  let match;
+  while((match = regex.exec(text)) !== null){
+    if(match.index > lastIndex){
+      target.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+    }
+    const wordSpan = document.createElement("span");
+    wordSpan.className = "ph-word";
+    [...match[0]].forEach((ch, idx) => {
+      const chSpan = document.createElement("span");
+      chSpan.className = `ph-word-letter ph-c${idx + 1}`;
+      chSpan.textContent = ch;
+      wordSpan.appendChild(chSpan);
+    });
+    target.appendChild(wordSpan);
+    lastIndex = match.index + match[0].length;
+  }
+  if(lastIndex < text.length){
+    target.appendChild(document.createTextNode(text.slice(lastIndex)));
+  }
+}
+
 function applyTheme(index){
   try{
     const theme = THEMES[index % THEMES.length];
@@ -787,7 +815,7 @@ function buildWord(word){
       return;
     }
     const letter = document.createElement("span");
-    letter.className = "letter";
+    letter.className = `letter ph-c${(visibleIndex % 12) + 1}`;
     letter.textContent = character;
     const direction = directions[visibleIndex % directions.length];
     Object.entries(direction).forEach(([name,value]) => {
@@ -814,10 +842,10 @@ async function assembleWord(word, generation){
 
 async function showStorySlide(item, generation){
   if(generation !== presentationGeneration || broadcastState === STATES.STARTING || broadcastState === STATES.ACTIVE){ return; }
-  $("story-kicker").textContent = item.kicker;
-  $("story-title").textContent = item.title;
-  $("story-description").textContent = item.description;
-  $("story-footer").textContent = item.footer;
+  renderColoredPhrinusomyis($("story-kicker"), item.kicker);
+  renderColoredPhrinusomyis($("story-title"), item.title);
+  renderColoredPhrinusomyis($("story-description"), item.description);
+  renderColoredPhrinusomyis($("story-footer"), item.footer);
   setStageMode("story");
   cameraMove(item.camera);
   await wait(item.duration);
