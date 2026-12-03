@@ -211,7 +211,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--theme-accent);o
 #eyebrow.show{opacity:1;transform:translateY(0)}
 #letters{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:clamp(4px,.75vw,14px);max-width:100%;padding:0 10px;perspective:1200px}
 .letter,.ph-word-letter{display:inline-block;color:transparent;-webkit-background-clip:text;background-clip:text}
-.letter{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;padding:0 2px;font-family:"Barlow Condensed",Impact,sans-serif;font-size:clamp(22px,6.4vw,104px);line-height:1;font-weight:900;filter:drop-shadow(4px 10px 6px var(--theme-soft)) drop-shadow(0 12px 12px rgba(0,0,0,.85));opacity:0}
+.letter{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;padding:0 2px;font-family:"Barlow Condensed",Impact,sans-serif;font-size:clamp(22px,6.4vw,104px);line-height:1;font-weight:900;filter:brightness(1.08) saturate(1.12) drop-shadow(0 4px 5px rgba(0,0,0,.95)) drop-shadow(0 12px 12px rgba(0,0,0,.85));opacity:0}
 .ph-word{display:inline-flex;align-items:baseline;flex-wrap:nowrap;white-space:nowrap;font-weight:800;filter:drop-shadow(0 2px 8px rgba(0,0,0,.65))}
 .story-title .ph-word{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:900;filter:none}
 .ph-c1{background-image:linear-gradient(180deg,#ff7575 0%,#e61919 35%,#8f0000 72%,#ff4d4d 100%)}
@@ -227,7 +227,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--theme-accent);o
 .ph-c11{background-image:linear-gradient(180deg,#e4c2ff 0%,#a64dff 35%,#5414a3 72%,#cc8aff 100%)}
 .ph-c12{background-image:linear-gradient(180deg,#fff4a3 0%,#f5c400 35%,#997500 72%,#ffdb4d 100%)}
 #letters.assemble .letter{animation:letterArrival 1.45s cubic-bezier(.15,.8,.18,1) forwards;animation-delay:var(--delay)}
-@keyframes letterArrival{0%{opacity:0;transform:translate3d(var(--x),var(--y),-600px) rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz)) scale(.45);filter:blur(10px) brightness(1.8)}65%{opacity:1;filter:blur(0) brightness(1.4)}80%{transform:translate3d(0,-8px,20px) rotateX(0) rotateY(0) rotateZ(0) scale(1.05)}100%{opacity:1;transform:translate3d(0,0,0) rotateX(0) rotateY(0) rotateZ(0) scale(1);filter:drop-shadow(4px 10px 6px var(--theme-soft)) drop-shadow(0 12px 12px rgba(0,0,0,.85))}}
+@keyframes letterArrival{0%{opacity:0;transform:translate3d(var(--x),var(--y),-600px) rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz)) scale(.45);filter:blur(10px) brightness(1.8)}65%{opacity:1;filter:blur(0) brightness(1.4)}80%{transform:translate3d(0,-8px,20px) rotateX(0) rotateY(0) rotateZ(0) scale(1.05)}100%{opacity:1;transform:translate3d(0,0,0) rotateX(0) rotateY(0) rotateZ(0) scale(1);filter:brightness(1.08) saturate(1.12) drop-shadow(0 4px 5px rgba(0,0,0,.95)) drop-shadow(0 12px 12px rgba(0,0,0,.85))}}
 #letters.complete{animation:wordBreath 6s ease-in-out infinite}
 @keyframes wordBreath{50%{transform:translateZ(20px) scale(1.015)}}
 #brand-rule{width:0;height:1px;margin:25px auto 19px;background:linear-gradient(90deg,transparent,#d5d5d9,var(--theme-rule),transparent);box-shadow:0 0 15px var(--theme-shadow);transition:width 1.5s ease,background 4s ease,box-shadow 4s ease}
@@ -456,7 +456,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--theme-accent);o
   <input id="volume" type="range" min="0" max="1" step="0.01" value="0.85" aria-label="Broadcast volume">
 </div>
 
-<button id="fullscreen-button" type="button" aria-label="Enter fullscreen" title="Fullscreen">
+<button id="fullscreen-button" type="button" aria-label="Enter fullscreen" title="Enter fullscreen">
   <svg viewBox="0 0 24 24" aria-hidden="true">
     <path d="M8 3H3v5"></path>
     <path d="M16 3h5v5"></path>
@@ -743,6 +743,7 @@ let presentationRunning = false;
 let presentationGeneration = 0;
 let hls = null;
 let programmeAttemptToken = 0;
+let suppressVideoErrors = false;
 let messageTimer = null;
 let themeIndex = 0;
 let themeTimer = null;
@@ -797,27 +798,29 @@ function formatUTCDate(value){
 }
 
 function renderColoredPhrinusomyis(target, text){
+  if(!target){ return; }
+  const safeText = typeof text === "string" ? text : "";
   target.innerHTML = "";
   const regex = /PHRINUSOMYIS/gi;
   let lastIndex = 0;
   let match;
-  while((match = regex.exec(text)) !== null){
+  while((match = regex.exec(safeText)) !== null){
     if(match.index > lastIndex){
-      target.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+      target.appendChild(document.createTextNode(safeText.slice(lastIndex, match.index)));
     }
     const wordSpan = document.createElement("span");
     wordSpan.className = "ph-word";
-    [...match[0]].forEach((ch, idx) => {
-      const chSpan = document.createElement("span");
-      chSpan.className = `ph-word-letter ph-c${idx + 1}`;
-      chSpan.textContent = ch;
-      wordSpan.appendChild(chSpan);
+    [...match[0]].forEach((character, index) => {
+      const characterSpan = document.createElement("span");
+      characterSpan.className = `ph-word-letter ph-c${index + 1}`;
+      characterSpan.textContent = character.toUpperCase();
+      wordSpan.appendChild(characterSpan);
     });
     target.appendChild(wordSpan);
     lastIndex = match.index + match[0].length;
   }
-  if(lastIndex < text.length){
-    target.appendChild(document.createTextNode(text.slice(lastIndex)));
+  if(lastIndex < safeText.length){
+    target.appendChild(document.createTextNode(safeText.slice(lastIndex)));
   }
 }
 
@@ -893,7 +896,7 @@ function buildWord(word){
     }
     const letter = document.createElement("span");
     letter.className = `letter ph-c${(visibleIndex % 12) + 1}`;
-    letter.textContent = character;
+    letter.textContent = character.toUpperCase();
     const direction = directions[visibleIndex % directions.length];
     Object.entries(direction).forEach(([name,value]) => {
       letter.style.setProperty("--" + name, value);
@@ -1156,10 +1159,12 @@ function destroyHLS(){
 }
 
 function clearVideo(){
+  suppressVideoErrors = true;
   try{ video.pause(); }catch(error){}
   destroyHLS();
   video.removeAttribute("src");
   try{ video.load(); }catch(error){}
+  setTimeout(() => { suppressVideoErrors = false; }, 0);
 }
 
 function waitForVideoReady(token, timeout=25000){
@@ -1189,6 +1194,7 @@ async function attachProgrammeMedia(item, token){
     hls = new window.Hls({ enableWorker:true, lowLatencyMode:true, backBufferLength:30 });
     hls.on(window.Hls.Events.ERROR, (event, data) => {
       if(data && data.fatal && token === programmeAttemptToken){
+        destroyHLS();
         failProgramme(item, "THE SCHEDULED STREAM IS UNAVAILABLE");
       }
     });
@@ -1254,11 +1260,13 @@ function completeProgramme(item){
 
 function failProgramme(item, messageText){
   const key = item ? programmeKey(item) : activeProgrammeKey;
+  if(broadcastState === STATES.FAILED || broadcastState === STATES.RETURNING){ return; }
   if(key){ failedProgrammeKeys.add(key); }
+  const failedToken = programmeAttemptToken;
   broadcastState = STATES.FAILED;
   showMessage(messageText, 3500);
   setTimeout(() => {
-    if(broadcastState === STATES.FAILED || activeProgrammeKey === key){
+    if(broadcastState === STATES.FAILED && programmeAttemptToken === failedToken){
       returnToStandby(STATES.FAILED);
     }
   }, 3500);
@@ -1277,6 +1285,9 @@ function returnToStandby(reason){
   updateAudioButton();
   if(!presentationRunning){ runPresentation(); }
   if(reason !== STATES.FAILED){ hideMessage(); }
+  if(Number(volumeSlider.value) > 0){
+    startSoundtrack().catch(error => { console.warn("Soundtrack could not resume:", error); });
+  }
 }
 
 function pruneProgrammeHistory(){
@@ -1346,18 +1357,30 @@ function bindEvents(){
   video.addEventListener("volumechange", updateAudioButton);
   video.addEventListener("ended", () => {
     const current = findCurrentProgramme();
-    if(current){ completeProgramme(current); }else{ completeProgramme(null); }
+    if(!current){ completeProgramme(null); return; }
+    const scheduledEnd = safeDate(current.end);
+    const stillScheduled = scheduledEnd !== null && Date.now() < scheduledEnd;
+    if(stillScheduled){
+      failProgramme(current, "PROGRAMME ENDED BEFORE ITS SCHEDULED TIME");
+      return;
+    }
+    completeProgramme(current);
   });
   video.addEventListener("error", () => {
+    if(suppressVideoErrors){ return; }
     if(broadcastState === STATES.STARTING || broadcastState === STATES.ACTIVE){
       failProgramme(findCurrentProgramme(), "PROGRAMME SIGNAL INTERRUPTED");
     }
   });
   document.addEventListener("keydown", event => {
+    const target = event.target;
+    const isEditing = target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement || target?.isContentEditable;
+    if(isEditing){ return; }
+    const key = event.key.toLowerCase();
     if(event.key === "Escape"){ closeGuide(); }
-    if(event.key.toLowerCase() === "m"){ toggleSound(); }
-    if(event.key.toLowerCase() === "f"){ toggleFullscreen(); }
-    if(event.key.toLowerCase() === "g"){
+    if(key === "m"){ toggleSound(); }
+    if(key === "f"){ toggleFullscreen(); }
+    if(key === "g"){
       if(guidePanel.classList.contains("open")){ closeGuide(); }else{ openGuide(); }
     }
   });
@@ -1372,7 +1395,10 @@ function bindEvents(){
   window.addEventListener("online", checkSchedule);
   window.addEventListener("pageshow", checkSchedule);
   document.addEventListener("fullscreenchange", () => {
-    $("fullscreen-button").setAttribute("aria-label", document.fullscreenElement ? "Exit fullscreen" : "Enter fullscreen");
+    const fullscreenButton = $("fullscreen-button");
+    const label = document.fullscreenElement ? "Exit fullscreen" : "Enter fullscreen";
+    fullscreenButton.setAttribute("aria-label", label);
+    fullscreenButton.setAttribute("title", label);
   });
 }
 
@@ -1381,6 +1407,7 @@ function initialise(){
   initialised = true;
   createParticles();
   bindEvents();
+  if(CONFIG.songURL){ soundtrack.src = CONFIG.songURL; }
   soundtrack.loop = true;
   soundtrack.volume = CONFIG.songVolume;
   soundtrack.muted = false;
